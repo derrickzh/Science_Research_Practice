@@ -1,0 +1,9 @@
+{
+	"id": "todo-dashboard",
+	"name": "Todo Dashboard",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Consolidates to-dos scattered across your vault into a single dashboard view, grouped by due date. Works on desktop and mobile.",
+	"author": "derrickzh",
+	"isDesktopOnly": false
+}
