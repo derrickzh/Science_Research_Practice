@@ -1,6 +1,8 @@
 import { App, Plugin, PluginSettingTab, Setting, WorkspaceLeaf, debounce } from "obsidian";
 import { TodoDashboardSettings, DEFAULT_SETTINGS } from "./settings";
-import { TodoDashboardView, VIEW_TYPE_TODO_DASHBOARD } from "./view";
+import { TodoDashboardView, VIEW_TYPE_TODO_DASHBOARD, topLevelTag, UNCATEGORIZED } from "./view";
+import { collectTasks } from "./parser";
+import { CategoryPickerModal } from "./categoryModal";
 
 export default class TodoDashboardPlugin extends Plugin {
 	settings!: TodoDashboardSettings;
@@ -18,6 +20,31 @@ export default class TodoDashboardPlugin extends Plugin {
 			id: "open-todo-dashboard",
 			name: "Open Todo Dashboard",
 			callback: () => this.activateView(),
+		});
+
+		this.addCommand({
+			id: "open-todo-category",
+			name: "Open Todo Category Tab...",
+			callback: async () => {
+				const tasks = await collectTasks(this.app, this.settings);
+				const categories = new Set<string>();
+				let hasUncategorized = false;
+				for (const task of tasks) {
+					if (task.tags.length === 0) {
+						hasUncategorized = true;
+						continue;
+					}
+					for (const tag of task.tags) categories.add(topLevelTag(tag));
+				}
+				const list = Array.from(categories).sort((a, b) => a.localeCompare(b));
+				if (hasUncategorized) list.push(UNCATEGORIZED);
+
+				if (list.length === 0) {
+					return;
+				}
+
+				new CategoryPickerModal(this.app, list, (category) => this.activateCategoryView(category)).open();
+			},
 		});
 
 		this.addSettingTab(new TodoDashboardSettingTab(this.app, this));
@@ -44,11 +71,31 @@ export default class TodoDashboardPlugin extends Plugin {
 
 	async activateView(): Promise<void> {
 		const { workspace } = this.app;
-		let leaf: WorkspaceLeaf | null = workspace.getLeavesOfType(VIEW_TYPE_TODO_DASHBOARD)[0] ?? null;
+		let leaf: WorkspaceLeaf | null =
+			workspace.getLeavesOfType(VIEW_TYPE_TODO_DASHBOARD).find((l) => {
+				const view = l.view;
+				return view instanceof TodoDashboardView && !view.category;
+			}) ?? null;
 
 		if (!leaf) {
 			leaf = workspace.getLeaf("tab");
 			await leaf.setViewState({ type: VIEW_TYPE_TODO_DASHBOARD, active: true });
+		}
+
+		workspace.revealLeaf(leaf);
+	}
+
+	async activateCategoryView(category: string): Promise<void> {
+		const { workspace } = this.app;
+		let leaf: WorkspaceLeaf | null =
+			workspace.getLeavesOfType(VIEW_TYPE_TODO_DASHBOARD).find((l) => {
+				const view = l.view;
+				return view instanceof TodoDashboardView && view.category?.toLowerCase() === category.toLowerCase();
+			}) ?? null;
+
+		if (!leaf) {
+			leaf = workspace.getLeaf("tab");
+			await leaf.setViewState({ type: VIEW_TYPE_TODO_DASHBOARD, active: true, state: { category } });
 		}
 
 		workspace.revealLeaf(leaf);
@@ -94,6 +141,28 @@ class TodoDashboardSettingTab extends PluginSettingTab {
 						for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_TODO_DASHBOARD)) {
 							const view = leaf.view;
 							if (view instanceof TodoDashboardView) view.render();
+						}
+					})
+			);
+
+		new Setting(containerEl)
+			.setName("Pinned categories")
+			.setDesc(
+				"Comma-separated top-level tags (e.g. hockey, academics, misc) shown as quick-launch buttons " +
+					"at the top of the main dashboard. Each opens that category in its own tab. You can also open " +
+					"any category as a tab via the command palette (\"Open Todo Category Tab...\") or the " +
+					"external-link icon next to a group when grouped by Tag."
+			)
+			.addText((text) =>
+				text
+					.setPlaceholder("hockey, academics, misc")
+					.setValue(this.plugin.settings.pinnedCategories)
+					.onChange(async (value) => {
+						this.plugin.settings.pinnedCategories = value;
+						await this.plugin.saveSettings();
+						for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_TODO_DASHBOARD)) {
+							const view = leaf.view;
+							if (view instanceof TodoDashboardView && !view.category) view.render();
 						}
 					})
 			);

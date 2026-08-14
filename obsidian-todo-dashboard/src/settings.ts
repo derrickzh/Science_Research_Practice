@@ -7,6 +7,7 @@ export interface TodoDashboardSettings {
 	showCompleted: boolean;
 	upcomingWindowDays: number;
 	groupMode: GroupMode;
+	pinnedCategories: string; // comma-separated top-level tags shown as quick-launch chips
 }
 
 export const DEFAULT_SETTINGS: TodoDashboardSettings = {
@@ -16,4 +17,5 @@ export const DEFAULT_SETTINGS: TodoDashboardSettings = {
 	showCompleted: false,
 	upcomingWindowDays: 7,
 	groupMode: "due",
+	pinnedCategories: "",
 };

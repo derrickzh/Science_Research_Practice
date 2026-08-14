@@ -11,6 +11,25 @@ No separate server, database, or account. The vault itself is the "memory" —
 this plugin just reads and renders it. Checking a box in the dashboard edits
 the original checkbox in the original note, and vice versa.
 
+## Category tabs
+
+Besides the main dashboard, you can open a **category tab** — a filtered
+view showing only tasks tagged under one top-level tag (e.g. `#hockey`,
+`#yale/academics/courses` groups under "yale"), broken down by due date.
+Ways to open one:
+
+- **Group by Tag** in settings, then click the small external-link icon
+  next to any group heading on the main dashboard.
+- Command palette → **"Open Todo Category Tab..."** → pick a category.
+- **Pinned categories** (Settings → Todo Dashboard) — a comma-separated
+  list of categories (e.g. `hockey, academics, misc`) that shows up as
+  quick-launch chips at the top of the main dashboard.
+
+Each category tab has its own quick-add box that automatically tags new
+to-dos with that category. Tabs persist across Obsidian restarts like any
+other pane. A "back to dashboard" button in the tab header returns to the
+main consolidated view.
+
 ## What it recognizes
 
 Plain Markdown checkboxes:
@@ -74,6 +93,7 @@ phone — sync back through the normal vault sync, no extra step.
 | Setting | Purpose |
 |---|---|
 | Group by | `Due date` groups Overdue/Due today/Upcoming/Later/No date. `Tag / category` groups by each task's top-level tag instead — e.g. `#yale/academics/courses` groups under "Yale", `#hockey` under "Hockey"; untagged tasks land in Uncategorized. |
+| Pinned categories | Comma-separated categories shown as quick-launch chips on the main dashboard (see Category tabs above). |
 | Included folders | Comma-separated folders to scan. Empty = whole vault. |
 | Excluded folders | Comma-separated folders to skip (defaults to `Templates`). |
 | Inbox file | Where quick-add entries get appended. Default `Inbox.md`. |
