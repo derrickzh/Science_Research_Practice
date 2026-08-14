@@ -3,6 +3,7 @@ export type GroupMode = "due" | "tag";
 export interface TodoDashboardSettings {
 	includedFolders: string; // comma-separated; empty = whole vault
 	excludedFolders: string; // comma-separated
+	excludedFiles: string; // comma-separated file names (with or without .md), matched by exact name
 	inboxFile: string;
 	showCompleted: boolean;
 	upcomingWindowDays: number;
@@ -13,6 +14,7 @@ export interface TodoDashboardSettings {
 export const DEFAULT_SETTINGS: TodoDashboardSettings = {
 	includedFolders: "",
 	excludedFolders: "Templates",
+	excludedFiles: "AGENTS.md, CLAUDE.md",
 	inboxFile: "Inbox.md",
 	showCompleted: false,
 	upcomingWindowDays: 7,

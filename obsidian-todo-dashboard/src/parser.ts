@@ -53,6 +53,21 @@ function isExcluded(path: string, settings: TodoDashboardSettings): boolean {
 	return excluded.some((folder) => path === folder || path.startsWith(folder.replace(/\/$/, "") + "/"));
 }
 
+function isExcludedFile(file: TFile, settings: TodoDashboardSettings): boolean {
+	const excluded = settings.excludedFiles
+		.split(",")
+		.map((f) => f.trim().toLowerCase())
+		.filter((f) => f.length > 0);
+	return excluded.includes(file.name.toLowerCase()) || excluded.includes(file.basename.toLowerCase());
+}
+
+function getFrontmatterTags(app: App, file: TFile): string[] {
+	const raw = app.metadataCache.getFileCache(file)?.frontmatter?.tags;
+	if (!raw) return [];
+	const arr = Array.isArray(raw) ? raw : [raw];
+	return arr.map((t) => String(t).replace(/^#/, "").trim()).filter((t) => t.length > 0);
+}
+
 function isIncluded(path: string, settings: TodoDashboardSettings): boolean {
 	const included = settings.includedFolders
 		.split(",")
@@ -69,7 +84,9 @@ export async function collectTasks(app: App, settings: TodoDashboardSettings): P
 	for (const file of files) {
 		if (!isIncluded(file.path, settings)) continue;
 		if (isExcluded(file.path, settings)) continue;
+		if (isExcludedFile(file, settings)) continue;
 
+		const noteTags = getFrontmatterTags(app, file);
 		const content = await app.vault.cachedRead(file);
 		const lines = content.split("\n");
 
@@ -80,7 +97,7 @@ export async function collectTasks(app: App, settings: TodoDashboardSettings): P
 			const [, indent, mark, rest] = match;
 			const checked = mark.toLowerCase() === "x";
 			const dueMatch = DUE_RE.exec(rest);
-			const tags = Array.from(rest.matchAll(TAG_RE)).map((m) => m[1]);
+			const inlineTags = Array.from(rest.matchAll(TAG_RE)).map((m) => m[1]);
 
 			tasks.push({
 				file,
@@ -91,7 +108,7 @@ export async function collectTasks(app: App, settings: TodoDashboardSettings): P
 				text: stripMetadata(rest),
 				due: dueMatch ? dueMatch[1] : null,
 				priority: parsePriority(rest),
-				tags,
+				tags: inlineTags.length > 0 ? inlineTags : noteTags,
 			});
 		});
 	}

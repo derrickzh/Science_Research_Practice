@@ -188,6 +188,19 @@ class TodoDashboardSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
+			.setName("Excluded files")
+			.setDesc(
+				"Comma-separated file names to always skip, matched anywhere in the vault regardless of folder " +
+					"(e.g. AGENTS.md, CLAUDE.md) — useful for keeping instructional/example checkboxes out of the dashboard."
+			)
+			.addText((text) =>
+				text.setValue(this.plugin.settings.excludedFiles).onChange(async (value) => {
+					this.plugin.settings.excludedFiles = value;
+					await this.plugin.saveSettings();
+				})
+			);
+
+		new Setting(containerEl)
 			.setName("Inbox file")
 			.setDesc("New to-dos added from the dashboard's quick-add box are appended to this note.")
 			.addText((text) =>

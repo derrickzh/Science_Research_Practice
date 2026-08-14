@@ -53,6 +53,18 @@ metadata on the same line:
 Tasks with no `📅` date land in **No date**; tasks with a past date land in
 **Overdue** automatically.
 
+Tags can be written either inline on the checkbox line (`- [ ] Task #hockey`)
+or as a **note-level property** (the Properties panel's `tags` field /
+frontmatter). If a task line has no inline `#tag`, it inherits its note's
+frontmatter tags automatically — so tagging a whole note (e.g. "Errands" as
+`#errands`) categorizes every checkbox in it without retyping the tag on
+every line.
+
+Completed tasks (`- [x]`) always sort to the bottom — in Due date mode
+they're their own Completed group at the end; in Tag mode they're pulled out
+of their category groups into a single Completed group at the very bottom
+of the dashboard, rather than sitting mixed into their category.
+
 ## Install (manual — no Obsidian account/store needed)
 
 1. In your vault, create the folder `.obsidian/plugins/todo-dashboard/`.
@@ -96,8 +108,9 @@ phone — sync back through the normal vault sync, no extra step.
 | Pinned categories | Comma-separated categories shown as quick-launch chips on the main dashboard (see Category tabs above). |
 | Included folders | Comma-separated folders to scan. Empty = whole vault. |
 | Excluded folders | Comma-separated folders to skip (defaults to `Templates`). |
+| Excluded files | Comma-separated file names to always skip, anywhere in the vault (defaults to `AGENTS.md, CLAUDE.md`) — keeps instructional/example checkboxes in those files off the dashboard. |
 | Inbox file | Where quick-add entries get appended. Default `Inbox.md`. |
-| Show completed tasks | In Due date mode, adds a Completed group at the bottom. In Tag mode, completed tasks show inline (struck through) within their category. |
+| Show completed tasks | Adds a Completed group at the very bottom of the dashboard (Due date and Tag modes alike). Off by default. |
 | Upcoming window (days) | How many days out counts as "Upcoming" vs "Later". Only used in Due date mode. |
 
 ## Development

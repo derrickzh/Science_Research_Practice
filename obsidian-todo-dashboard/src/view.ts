@@ -53,10 +53,15 @@ function addToGroup(map: Map<string, TaskItem[]>, key: string, task: TaskItem): 
 	map.get(key)!.push(task);
 }
 
+const COMPLETED = "Completed";
+
 function buildTagGroups(tasks: TaskItem[], showCompleted: boolean): Map<string, TaskItem[]> {
 	const groups = new Map<string, TaskItem[]>();
 	for (const task of tasks) {
-		if (task.checked && !showCompleted) continue;
+		if (task.checked) {
+			if (showCompleted) addToGroup(groups, COMPLETED, task);
+			continue;
+		}
 		if (task.tags.length === 0) {
 			addToGroup(groups, UNCATEGORIZED, task);
 			continue;
@@ -208,6 +213,8 @@ export class TodoDashboardView extends ItemView {
 		} else if (groupMode === "tag") {
 			groups = buildTagGroups(tasks, this.plugin.settings.showCompleted);
 			orderedNames = Array.from(groups.keys()).sort((a, b) => {
+				if (a === COMPLETED) return 1;
+				if (b === COMPLETED) return -1;
 				if (a === UNCATEGORIZED) return 1;
 				if (b === UNCATEGORIZED) return -1;
 				return a.localeCompare(b);
@@ -245,7 +252,7 @@ export class TodoDashboardView extends ItemView {
 				text: `${groupName} (${groupTasks.length})`,
 			});
 
-			if (showOpenTabButtons) {
+			if (showOpenTabButtons && groupName !== COMPLETED) {
 				const openBtn = titleRow.createEl("button", {
 					cls: "todo-dashboard-open-tab",
 					attr: { "aria-label": `Open ${groupName} as its own tab` },
