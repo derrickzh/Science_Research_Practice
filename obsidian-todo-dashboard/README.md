@@ -73,11 +73,12 @@ phone — sync back through the normal vault sync, no extra step.
 
 | Setting | Purpose |
 |---|---|
+| Group by | `Due date` groups Overdue/Due today/Upcoming/Later/No date. `Tag / category` groups by each task's top-level tag instead — e.g. `#yale/academics/courses` groups under "Yale", `#hockey` under "Hockey"; untagged tasks land in Uncategorized. |
 | Included folders | Comma-separated folders to scan. Empty = whole vault. |
 | Excluded folders | Comma-separated folders to skip (defaults to `Templates`). |
 | Inbox file | Where quick-add entries get appended. Default `Inbox.md`. |
-| Show completed tasks | Adds a collapsed Completed group at the bottom. |
-| Upcoming window (days) | How many days out counts as "Upcoming" vs "Later". |
+| Show completed tasks | In Due date mode, adds a Completed group at the bottom. In Tag mode, completed tasks show inline (struck through) within their category. |
+| Upcoming window (days) | How many days out counts as "Upcoming" vs "Later". Only used in Due date mode. |
 
 ## Development
 

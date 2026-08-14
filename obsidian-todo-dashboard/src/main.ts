@@ -78,6 +78,27 @@ class TodoDashboardSettingTab extends PluginSettingTab {
 		containerEl.createEl("h2", { text: "Todo Dashboard settings" });
 
 		new Setting(containerEl)
+			.setName("Group by")
+			.setDesc(
+				"Due date groups by Overdue/Today/Upcoming/etc. Tag groups by each task's top-level tag " +
+					"(e.g. #yale/academics/courses groups under \"yale\"); untagged tasks land in Uncategorized."
+			)
+			.addDropdown((dropdown) =>
+				dropdown
+					.addOption("due", "Due date")
+					.addOption("tag", "Tag / category")
+					.setValue(this.plugin.settings.groupMode)
+					.onChange(async (value) => {
+						this.plugin.settings.groupMode = value as "due" | "tag";
+						await this.plugin.saveSettings();
+						for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_TODO_DASHBOARD)) {
+							const view = leaf.view;
+							if (view instanceof TodoDashboardView) view.render();
+						}
+					})
+			);
+
+		new Setting(containerEl)
 			.setName("Included folders")
 			.setDesc("Comma-separated folder paths to scan. Leave empty to scan the whole vault.")
 			.addText((text) =>
