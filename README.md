@@ -27,7 +27,7 @@ screen-recording reads as an intentional product shot.
 
 | Screen | What it does |
 | --- | --- |
-| **Room** | The wall of 25 machines as a horizontally scrollable strip of stacked pairs, plus a live status banner, a "disagreeing readings" section, and the pickup queue |
+| **Room** | The wall of 25 stacked washer/dryer pairs (50 machines) as a horizontally scrollable strip, plus a live status banner, a "disagreeing readings" section, and the pickup queue |
 | **My Laundry** | Your active cycles with a live countdown and progress ring, the handoff preference editor, mocked lock-screen push notifications, and the owner-confirmation prompt |
 | **Help Out** | The queue of loads whose owners have explicitly asked for help, with their written instructions, and the full scan-and-confirm helper flow |
 | **Standings** | Karma balance, three positively framed leaderboards, class-year team standings, a live countdown to the monthly reset, and last month's Hall of Fame |
@@ -35,9 +35,9 @@ screen-recording reads as an intentional product shot.
 
 ### The room
 
-One straight wall, dryers stacked on washers. Thirteen bays: twelve hold a washer with a dryer on
-top, the thirteenth holds a washer with an open shelf beside the folding table. 13 + 12 = **25
-machines**. Washers and dryers are numbered left to right within their own row.
+One straight wall, dryers stacked on washers. **25 bays**, each holding a washer with a dryer
+stacked on top — **25 pairs, 50 machines**. Washers and dryers are numbered left to right within
+their own row (W1–W25 on the bottom, D1–D25 on top).
 
 ### Machine states
 

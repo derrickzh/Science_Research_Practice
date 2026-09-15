@@ -5,11 +5,10 @@ export const MIN = 60 * 1000
 // ---------------------------------------------------------------------------
 // Room layout
 // ---------------------------------------------------------------------------
-// The room is one straight wall: 13 washer bays, 12 of which have a dryer
-// stacked on top (the last bay sits next to the folding table and has an open
-// shelf instead of a dryer). 13 + 12 = 25 machines total.
-export const WASHER_COLUMNS = 13
-export const DRYER_COLUMNS = 12
+// The room is one straight wall: 25 bays, each a washer with a dryer stacked
+// on top. 25 pairs = 50 machines total.
+export const WASHER_COLUMNS = 25
+export const DRYER_COLUMNS = 25
 
 export const WASHER_CYCLE_MIN = 32
 export const DRYER_CYCLE_MIN = 45
@@ -112,6 +111,24 @@ const washerPlan = [
   },
   { num: 12, state: 'open' },
   { num: 13, state: 'running', owner: 'u_lemur', endsIn: 2 },
+  { num: 14, state: 'running', owner: 'u_ibis', endsIn: 30 },
+  { num: 15, state: 'open' },
+  { num: 16, state: 'running', owner: 'u_puffin', endsIn: 3 },
+  { num: 17, state: 'running', owner: 'u_quokka', endsIn: 22 },
+  { num: 18, state: 'open' },
+  {
+    num: 19,
+    state: 'finished',
+    owner: 'u_narwhal',
+    doneAgo: 6,
+    handoff: { mode: 'dryer', dryerSetting: 'high', notes: 'Sheets and towels — high heat is fine.' },
+  },
+  { num: 20, state: 'running', owner: 'u_meerkat', endsIn: 15 },
+  { num: 21, state: 'open' },
+  { num: 22, state: 'running', owner: 'u_wombat', endsIn: 28 },
+  { num: 23, state: 'running', owner: 'u_pelican', endsIn: 10 },
+  { num: 24, state: 'open' },
+  { num: 25, state: 'finished', owner: 'u_hedgehog', doneAgo: 3, handoff: { mode: 'no_touch', dryerSetting: null, notes: '' } },
 ]
 
 const dryerPlan = [
@@ -148,6 +165,32 @@ const dryerPlan = [
   },
   { num: 11, state: 'running', owner: 'u_hedgehog', endsIn: 19 },
   { num: 12, state: 'running', owner: 'u_quokka', endsIn: 8 },
+  { num: 13, state: 'running', owner: 'u_ferret', endsIn: 20 },
+  { num: 14, state: 'open' },
+  { num: 15, state: 'running', owner: 'u_lemur', endsIn: 7 },
+  { num: 16, state: 'running', owner: 'u_meerkat', endsIn: 33 },
+  { num: 17, state: 'open' },
+  {
+    num: 18,
+    state: 'finished',
+    owner: 'u_quokka',
+    doneAgo: 9,
+    handoff: { mode: 'table', dryerSetting: null, notes: "Table's fine, thanks!" },
+  },
+  { num: 19, state: 'running', owner: 'u_narwhal', endsIn: 16 },
+  { num: 20, state: 'running', owner: 'u_ibis', endsIn: 4 },
+  { num: 21, state: 'open' },
+  { num: 22, state: 'running', owner: 'u_puffin', endsIn: 24 },
+  { num: 23, state: 'finished', owner: 'u_wombat', doneAgo: 5, handoff: { mode: 'no_touch', dryerSetting: null, notes: '' } },
+  { num: 24, state: 'running', owner: 'u_badger', endsIn: 12 },
+  {
+    num: 25,
+    state: 'broken',
+    brokenReason: "Won't start — the outlet's reset button keeps tripping.",
+    report: { state: 'broken', by: 'u_capybara', ago: 60 },
+    sensorAgo: 75,
+    sensorSays: 'open',
+  },
 ]
 
 function buildMachine(plan, kind, t0) {

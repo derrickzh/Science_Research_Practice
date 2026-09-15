@@ -112,21 +112,6 @@ function MachineTile({ machine, onOpen, isFocus }) {
   )
 }
 
-function ShelfSlot() {
-  return (
-    <div className="flex h-[112px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-cream-300 bg-cream-100/50 px-2 text-center">
-      <span className="text-[17px] opacity-45" aria-hidden="true">
-        🧺
-      </span>
-      <span className="mt-1 text-[9px] font-extrabold uppercase leading-tight tracking-wider text-clay-400">
-        Folding
-        <br />
-        table
-      </span>
-    </div>
-  )
-}
-
 export default function MachineStrip() {
   const { state, dispatch, machines } = useApp()
   const scrollerRef = useRef(null)
@@ -149,7 +134,7 @@ export default function MachineStrip() {
     <div>
       <div className="mb-1.5 flex items-center justify-between px-0.5">
         <span className="text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-clay-400">
-          The wall · 25 machines
+          The wall · 25 pairs · 50 machines
         </span>
         <span className="text-[10.5px] font-bold text-clay-400">scroll →</span>
       </div>
@@ -172,9 +157,7 @@ export default function MachineStrip() {
                       isFocus={focusId === dryer.id}
                       onOpen={() => dispatch({ type: 'OPEN_SHEET', machineId: dryer.id })}
                     />
-                  ) : (
-                    <ShelfSlot />
-                  )}
+                  ) : null}
                 </div>
                 <div ref={(el) => washer && (tileRefs.current[washer.id] = el)}>
                   {washer ? (
