@@ -2,9 +2,11 @@
 
 An interactive prototype of **Rack** — a laundry coordination app for a Yale residential college.
 
-Yale already has machine-status tracking through a vendor app. Rack is a prototype of the layer
-nobody has built: the *social* one. The abandoned load, the awkwardness of moving a stranger's
-clothes, and the norms that make a shared laundry room work.
+Rack is a prototype of the layer nobody has built for a shared laundry room: the *social* one. The
+abandoned load, the awkwardness of moving a stranger's clothes, and the norms that make it work.
+None of the machines are wired up — there is no vendor sensor hardware in this prototype, on the
+theory that the college isn't installing any. Every status in Rack comes from a cycle someone
+started in the app, or from a student standing in the room reporting what they see.
 
 > There are no punitive mechanics anywhere in Rack. No reporting to administrators, no "worst
 > offender" boards, no public shaming. The only karma deduction in the entire app is a handoff the
@@ -52,12 +54,13 @@ Colour is never the only signal — every state carries a distinct glyph and a t
 
 ### Status provenance
 
-Every machine shows **where its status came from**: vendor `Sensor` with a last-updated timestamp,
-or `Reported by <Alias> '<year>, X min ago`. A student standing in the room overrides the sensor for
-display — but the disagreement is never resolved silently. Conflicting machines carry a `⚠ ?` badge
-in the strip, a dedicated "Disagreeing readings" section on the Room tab, and a detail sheet showing
-the sensor reading struck through and marked stale beside the highlighted student report. Sensor
-data older than ten minutes is marked stale even when nobody has contradicted it.
+Rack has no machines wired in. Every card shows **where its status came from**: Rack's own record
+(built from a cycle started in the app, or from an earlier report, with a last-confirmed timestamp)
+or `Reported by <Alias> '<year>, X min ago`. A student standing in the room can correct Rack's
+record for display — but the disagreement is never resolved silently. Conflicting machines carry a
+`⚠ ?` badge in the strip, a dedicated "Disagreeing readings" section on the Room tab, and a detail
+sheet showing Rack's own record struck through beside the highlighted student report. A record
+nobody has confirmed in over ten minutes is marked unconfirmed even when nothing contradicts it.
 
 ### The handoff system
 
@@ -75,11 +78,13 @@ for one move, not for the rest of the night.
 
 ### Proximity lock
 
-Viewing works from anywhere. Every state-changing action — claiming, setting a handoff, helping,
-confirming, flagging a machine broken — requires being in the room and scanning the machine's QR
-sticker (a pure UI simulation; no camera is ever accessed). Toggle the header between **In laundry
-room** and **Remote**: remote does not hide the buttons, it disables them with a dashed border and
-an inline explanation.
+Viewing works from anywhere. Every action that touches a machine — claiming, helping, confirming a
+handoff, flagging one broken — requires being in the room and scanning the machine's QR sticker (a
+pure UI simulation; no camera is ever accessed). Toggle the header between **In laundry room** and
+**Remote**: remote does not hide the buttons, it disables them with a dashed border and an inline
+explanation. The one exception is your own handoff preference: editing what you're asking for is
+just a statement of intent, not a physical action, so it stays editable — from My Laundry or a
+machine's detail sheet — whether you're in the room or not.
 
 ### Identity
 

@@ -87,7 +87,7 @@ export default function RoomView() {
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13.5px] font-extrabold text-amber-950">{machineLabel(m)}</span>
                     <span className="block text-[11.5px] font-semibold leading-snug text-amber-800">
-                      Sensor still says <span className="line-through">{STATE_META[src.sensorState].label.toLowerCase()}</span> ·{' '}
+                      Rack still has it as <span className="line-through">{STATE_META[src.recordState].label.toLowerCase()}</span> ·{' '}
                       {displayName(reporter)} says {STATE_META[src.reportState].label.toLowerCase()}
                     </span>
                   </span>

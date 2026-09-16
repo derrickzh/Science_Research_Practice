@@ -20,15 +20,15 @@ export default function PhoneFrame({ children }) {
             Laundry in a residential college is not a hardware problem. It is a social one.
           </p>
           <p className="mt-3 text-[13.5px] font-semibold leading-relaxed text-clay-400">
-            The machines already tell you whether they are running. What nobody has built is the
-            layer that makes it OK to move a stranger's clothes: stated permission, written
-            instructions, and a way to say thank you.
+            No machine here is wired up, and none needs to be. What nobody has built is the layer
+            that makes it OK to move a stranger's clothes: stated permission, written instructions,
+            and a way to say thank you.
           </p>
           <dl className="mt-6 space-y-3">
             {[
               ['Handoff preferences', 'Set once, when you start the load.'],
               ['Proximity-gated actions', 'Look from anywhere, act only in the room.'],
-              ['Honest status', 'Sensor and student reports, side by side.'],
+              ['Honest status', "No sensors — Rack's own record and student reports, side by side."],
               ['No punishment', 'Karma, a buttery, and nothing punitive anywhere.'],
             ].map(([t, d]) => (
               <div key={t} className="border-l-2 border-yale/25 pl-3">

@@ -23,7 +23,10 @@ export const KARMA = {
 
 export const PROMPT_PICKUP_WINDOW_MIN = 10
 export const URGENT_AFTER_MIN = 15
-export const SENSOR_STALE_AFTER_MIN = 10
+// Rack has no machines wired in. Every status either comes from a cycle
+// someone started in the app, or from a student's report — if nobody has
+// confirmed a machine in a while, Rack says so instead of guessing.
+export const RECORD_STALE_AFTER_MIN = 10
 
 // ---------------------------------------------------------------------------
 // People
@@ -67,11 +70,16 @@ export const SPARE_ALIASES = ALIAS_POOL.filter((a) => !TAKEN_ALIASES.includes(a)
 // Each entry is expressed as minute offsets from "now" at load time so the
 // seeded room always looks like the same Sunday-night snapshot.
 //
+// Rack has no sensors in the machines. Everything below is either a cycle
+// started through the app (`owner` + `endsIn`/`doneAgo`), or what Rack still
+// has on file from before anyone corrected it (`recordAgo`/`recordSays`),
+// contrasted against a fresher human `report`.
+//
 // `endsIn`      minutes until the cycle finishes (running machines)
 // `doneAgo`     minutes since the cycle finished (finished machines)
-// `sensorAgo`   minutes since the vendor sensor last refreshed
-// `sensorSays`  what the sensor currently claims (only when it disagrees)
-// `report`      a student standing in the room overriding the sensor
+// `recordAgo`   minutes since Rack's own record was last set
+// `recordSays`  what Rack's own record still claims (only when it disagrees)
+// `report`      a student standing in the room, correcting Rack's record
 const washerPlan = [
   { num: 1, state: 'running', owner: 'u_otter', endsIn: 18 },
   { num: 2, state: 'open' },
@@ -87,9 +95,9 @@ const washerPlan = [
       dryerSetting: 'low',
       notes: 'No heat on the black hoodie please — hang it on the rack. Everything else is fine on low.',
     },
-    // Conflict #1: the vendor sensor never saw the cycle end.
-    sensorAgo: 47,
-    sensorSays: 'running',
+    // Conflict #1: Rack's own record never heard that the cycle ended.
+    recordAgo: 47,
+    recordSays: 'running',
     report: { state: 'finished', by: 'u_marmot', ago: 22 },
   },
   { num: 5, state: 'open' },
@@ -104,9 +112,10 @@ const washerPlan = [
     state: 'running',
     owner: 'u_ibis',
     endsIn: 21,
-    // Conflict #3: sensor thinks it is free, a student says it is mid-cycle.
-    sensorAgo: 18,
-    sensorSays: 'open',
+    // Conflict #3: Rack's record still thinks it's free, a student in the
+    // room says it's mid-cycle — someone loaded it without checking in.
+    recordAgo: 18,
+    recordSays: 'open',
     report: { state: 'running', by: 'u_hedgehog', ago: 3 },
   },
   { num: 12, state: 'open' },
@@ -142,25 +151,27 @@ const dryerPlan = [
     handoff: { mode: 'table', dryerSetting: null, notes: 'Folding table is fine — I am two minutes out.' },
   },
   { num: 4, state: 'running', owner: 'u_wombat', endsIn: 14 },
-  // Stale sensor, but nobody has contradicted it — shown dimmed, not conflicting.
-  { num: 5, state: 'running', owner: 'u_puffin', endsIn: 33, sensorAgo: 14 },
+  { num: 5, state: 'running', owner: 'u_puffin', endsIn: 33 },
   { num: 6, state: 'running', owner: 'u_badger', endsIn: 5 },
   {
     num: 7,
     state: 'broken',
     brokenReason: 'Drum screeches and will not spin dry — vent is packed with lint.',
     report: { state: 'broken', by: 'u_marmot', ago: 96 },
-    sensorAgo: 120,
-    sensorSays: 'open',
+    // Nobody claimed this one through the app, so Rack's record still just
+    // assumes it's open — stuck that way since nobody corrected it before.
+    recordAgo: 120,
+    recordSays: 'open',
   },
   { num: 8, state: 'running', owner: 'u_capybara', endsIn: 38 },
   { num: 9, state: 'open' },
   {
     num: 10,
     state: 'open',
-    // Conflict #2: sensor is stuck on a cycle that ended half an hour ago.
-    sensorAgo: 31,
-    sensorSays: 'running',
+    // Conflict #2: Rack's record is stuck on a cycle that ended half an hour
+    // ago — nobody tapped "picked up," so it never caught up with reality.
+    recordAgo: 31,
+    recordSays: 'running',
     report: { state: 'open', by: 'u_ferret', ago: 6 },
   },
   { num: 11, state: 'running', owner: 'u_hedgehog', endsIn: 19 },
@@ -188,8 +199,8 @@ const dryerPlan = [
     state: 'broken',
     brokenReason: "Won't start — the outlet's reset button keeps tripping.",
     report: { state: 'broken', by: 'u_capybara', ago: 60 },
-    sensorAgo: 75,
-    sensorSays: 'open',
+    recordAgo: 75,
+    recordSays: 'open',
   },
 ]
 
@@ -234,11 +245,11 @@ function buildMachine(plan, kind, t0) {
     movedFromId: null,
     brokenReason: plan.brokenReason || null,
     isDemoTarget: !!plan.demoTarget,
-    // Status provenance
-    sensor: {
-      state: plan.sensorSays || plan.state,
-      updatedAt: t0 - (plan.sensorAgo != null ? plan.sensorAgo : 1 + ((plan.num * 37) % 4)) * MIN,
-      frozen: plan.sensorSays != null || plan.sensorAgo != null,
+    // Status provenance — what Rack itself has on file, no hardware involved.
+    appRecord: {
+      state: plan.recordSays || plan.state,
+      updatedAt: t0 - (plan.recordAgo != null ? plan.recordAgo : 1 + ((plan.num * 37) % 4)) * MIN,
+      frozen: plan.recordSays != null || plan.recordAgo != null,
     },
     report: plan.report
       ? { state: plan.report.state, byId: plan.report.by, at: t0 - plan.report.ago * MIN }

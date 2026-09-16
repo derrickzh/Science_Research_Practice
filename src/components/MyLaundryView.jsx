@@ -112,6 +112,7 @@ function ActiveLoad({ machine }) {
               </button>
               <GatedButton
                 note={false}
+                requireProximity={false}
                 wrapperClassName="flex-[1.4]"
                 onClick={() => {
                   dispatch({ type: 'UPDATE_HANDOFF', machineId: machine.id, handoff: draft })
@@ -121,12 +122,16 @@ function ActiveLoad({ machine }) {
                 Save
               </GatedButton>
             </div>
+            <p className="mt-2 text-center text-[11px] font-semibold text-clay-400">
+              Stating your preference doesn't touch the machine — this works from anywhere.
+            </p>
           </div>
         ) : (
           <div className="mt-3 space-y-2">
             <GatedButton
               variant="quiet"
               note={false}
+              requireProximity={false}
               data-testid="edit-handoff"
               onClick={() => {
                 setDraft(machine.handoff || { mode: 'no_touch', dryerSetting: null, notes: '' })

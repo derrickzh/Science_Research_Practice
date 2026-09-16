@@ -104,7 +104,7 @@ function firstOpenDryer(state, excludeId) {
   return state.machines.find((m) => m.kind === 'dryer' && m.state === 'open' && m.id !== excludeId)
 }
 
-function freshSensor(state, machineState) {
+function freshRecord(state, machineState) {
   return { state: machineState, updatedAt: state.virtualNow, frozen: false }
 }
 
@@ -130,7 +130,7 @@ function performHandoff(state, { machineId, helperId, targetDryerId }) {
     finishedAt: null,
     handoff: null,
     handoffStatus: 'none',
-    sensor: freshSensor(state, 'open'),
+    appRecord: freshRecord(state, 'open'),
     // The helper's action is itself a student report — the freshest data there is.
     report: { state: 'open', byId: helperId, at: state.virtualNow },
   })
@@ -148,7 +148,7 @@ function performHandoff(state, { machineId, helperId, targetDryerId }) {
       // until its owner says otherwise.
       handoff: { mode: 'no_touch', dryerSetting: null, notes: '' },
       handoffStatus: 'none',
-      sensor: freshSensor(state, 'running'),
+      appRecord: freshRecord(state, 'running'),
       report: { state: 'running', byId: helperId, at: state.virtualNow },
     })
   }
@@ -274,7 +274,7 @@ function reducer(state, action) {
             state: 'finished',
             finishedAt: m.endsAt,
             handoffStatus: hasOpenPref ? 'open' : 'locked',
-            sensor: { state: 'finished', updatedAt: now, frozen: false },
+            appRecord: { state: 'finished', updatedAt: now, frozen: false },
             report: null,
           }
         }),
@@ -292,14 +292,15 @@ function reducer(state, action) {
         }
       }
 
-      // 2. Keep healthy vendor sensors in sync; the frozen ones are the point
-      //    of the credibility problem and are deliberately left alone.
+      // 2. Keep Rack's own record in sync with reality as students interact
+      //    with the app; the frozen ones are the point of the credibility
+      //    problem and are deliberately left stale for the demo.
       next = {
         ...next,
         machines: next.machines.map((m) => {
-          if (m.sensor.frozen) return m
-          if (m.sensor.state === m.state && now - m.sensor.updatedAt < 2 * MIN) return m
-          return { ...m, sensor: { state: m.state, updatedAt: now, frozen: false } }
+          if (m.appRecord.frozen) return m
+          if (m.appRecord.state === m.state && now - m.appRecord.updatedAt < 2 * MIN) return m
+          return { ...m, appRecord: { state: m.state, updatedAt: now, frozen: false } }
         }),
       }
 
@@ -431,7 +432,7 @@ function reducer(state, action) {
         cycleMin,
         handoff: action.handoff,
         handoffStatus: 'none',
-        sensor: freshSensor(state, 'running'),
+        appRecord: freshRecord(state, 'running'),
         report: { state: 'running', byId: state.currentUserId, at: state.virtualNow },
       })
       next = { ...next, users: bumpUser(next.users, next.currentUserId, (u) => ({ loadsThisMonth: u.loadsThisMonth + 1 })) }
@@ -446,7 +447,9 @@ function reducer(state, action) {
     }
 
     case 'UPDATE_HANDOFF': {
-      if (!state.inRoom) return state
+      // Setting your own handoff preference is just stating your wishes — it
+      // doesn't touch a machine, so it works from anywhere, unlike claiming,
+      // helping, or flagging one.
       const m = state.machines.find((x) => x.id === action.machineId)
       if (!m || m.ownerId !== state.currentUserId) return state
       const openPref = action.handoff.mode !== 'no_touch'
@@ -477,7 +480,7 @@ function reducer(state, action) {
         finishedAt: null,
         handoff: null,
         handoffStatus: 'none',
-        sensor: freshSensor(state, 'open'),
+        appRecord: freshRecord(state, 'open'),
         report: { state: 'open', byId: state.currentUserId, at: state.virtualNow },
       })
       next = { ...next, users: bumpUser(next.users, next.currentUserId, (u) => ({ karma: u.karma + delta })) }
@@ -506,7 +509,7 @@ function reducer(state, action) {
         finishedAt: null,
         handoff: null,
         handoffStatus: 'none',
-        sensor: freshSensor(state, 'broken'),
+        appRecord: freshRecord(state, 'broken'),
         report: { state: 'broken', byId: state.currentUserId, at: state.virtualNow },
       })
       next = { ...next, users: bumpUser(next.users, next.currentUserId, (u) => ({ karma: u.karma + KARMA.FLAG_BROKEN })) }
@@ -524,7 +527,7 @@ function reducer(state, action) {
       const next = withMachine(state, action.machineId, {
         state: 'open',
         brokenReason: null,
-        sensor: freshSensor(state, 'open'),
+        appRecord: freshRecord(state, 'open'),
         report: { state: 'open', byId: state.currentUserId, at: state.virtualNow },
       })
       return pushToast(next, { tone: 'good', title: 'Back in service', body: 'Thanks for keeping the room current.' })
@@ -587,7 +590,7 @@ function reducer(state, action) {
         cycleMin: WASHER_CYCLE_MIN,
         handoff: { mode: 'dryer', dryerSetting: 'medium', notes: 'Anything cotton on medium is great. Thank you!' },
         handoffStatus: 'none',
-        sensor: freshSensor(state, 'running'),
+        appRecord: freshRecord(state, 'running'),
         report: null,
       })
       next = {

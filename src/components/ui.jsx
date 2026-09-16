@@ -44,10 +44,11 @@ export function GatedButton({
   disabledHint,
   full = true,
   wrapperClassName = '',
+  requireProximity = true,
   ...rest
 }) {
   const { state } = useApp()
-  const blocked = !state.inRoom
+  const blocked = requireProximity && !state.inRoom
   const isDisabled = blocked || disabled
   const hint = blocked ? "Switch to 'In laundry room' to do this" : disabledHint
 

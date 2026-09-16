@@ -23,7 +23,7 @@ function MachineTile({ machine, onOpen, isFocus }) {
         <div className="pointer-events-none absolute -top-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1">
           {src.conflict ? (
             <span
-              title="Sensor and student report disagree"
+              title="Rack's own record and a student report disagree"
               className="animate-urgent-pulse whitespace-nowrap rounded-full border border-amber-500 bg-cream-50 px-1.5 py-[1px] text-[9px] font-extrabold text-amber-800 shadow-soft"
             >
               ⚠ ?
@@ -98,14 +98,14 @@ function MachineTile({ machine, onOpen, isFocus }) {
         <span
           className={[
             'mt-auto w-full truncate whitespace-nowrap text-[8.5px] font-bold leading-tight',
-            src.hasReport ? 'text-yale/80' : src.sensorStale ? 'italic opacity-50' : 'opacity-55',
+            src.hasReport ? 'text-yale/80' : src.recordStale ? 'italic opacity-50' : 'opacity-55',
           ].join(' ')}
         >
           {src.hasReport
             ? '● student'
-            : src.sensorStale
-              ? 'sensor · stale'
-              : `sensor · ${src.sensorAge < 1 ? 'now' : `${src.sensorAge}m`}`}
+            : src.recordStale
+              ? 'unconfirmed'
+              : `Rack · ${src.recordAge < 1 ? 'now' : `${src.recordAge}m`}`}
           </span>
       </button>
     </div>

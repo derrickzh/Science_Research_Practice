@@ -186,6 +186,7 @@ export default function MachineSheet() {
                 </button>
                 <GatedButton
                   note={false}
+                  requireProximity={false}
                   wrapperClassName="flex-[1.4]"
                   onClick={() => {
                     dispatch({ type: 'UPDATE_HANDOFF', machineId: machine.id, handoff: draft })
@@ -195,9 +196,12 @@ export default function MachineSheet() {
                   Save preference
                 </GatedButton>
               </div>
+              <p className="mt-2 text-center text-[11px] font-semibold text-clay-400">
+                Stating your preference doesn't touch the machine — this works from anywhere.
+              </p>
             </div>
           ) : (
-            <GatedButton variant="quiet" onClick={startEdit} note={false} data-testid="edit-pref">
+            <GatedButton variant="quiet" requireProximity={false} onClick={startEdit} note={false} data-testid="edit-pref">
               ✎ Change handoff preference
             </GatedButton>
           )
@@ -245,7 +249,8 @@ export default function MachineSheet() {
       </div>
 
       <p className="mt-4 text-center text-[11px] font-semibold leading-relaxed text-clay-400">
-        Sensor last refreshed {agoText(machine.sensor.updatedAt, now)} · Rack never reports anyone to the college.
+        Rack last confirmed this {agoText(machine.appRecord.updatedAt, now)} — no sensors, just check-ins. Never
+        reported to the college.
       </p>
     </Sheet>
   )

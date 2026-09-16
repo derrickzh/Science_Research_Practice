@@ -1,4 +1,4 @@
-import { MIN, SENSOR_STALE_AFTER_MIN, URGENT_AFTER_MIN } from './seed.js'
+import { MIN, RECORD_STALE_AFTER_MIN, URGENT_AFTER_MIN } from './seed.js'
 
 export const STATE_META = {
   open: {
@@ -95,27 +95,29 @@ export function agoText(ts, now) {
 }
 
 /**
- * Where this machine's status came from, and whether the vendor sensor and the
- * student standing in the room disagree. Student reports win for display, but
- * the disagreement is always surfaced rather than quietly resolved.
+ * Where this machine's status came from. Rack has no machines wired in — a
+ * status is either tracked automatically because a cycle was started in the
+ * app, or it's whatever Rack still has on file from before anyone corrected
+ * it, contrasted against a fresher student report. Reports win for display,
+ * but a disagreement is always surfaced rather than quietly resolved.
  */
 export function statusSource(m, now) {
-  const sensorAge = minutesSince(m.sensor.updatedAt, now)
-  const sensorStale = sensorAge >= SENSOR_STALE_AFTER_MIN
+  const recordAge = minutesSince(m.appRecord.updatedAt, now)
+  const recordStale = recordAge >= RECORD_STALE_AFTER_MIN
   const hasReport = !!m.report
-  const sensorState = m.sensor.state
+  const recordState = m.appRecord.state
   const reportState = hasReport ? m.report.state : null
-  const conflict = hasReport && sensorState !== reportState
+  const conflict = hasReport && recordState !== reportState
   return {
-    sensorState,
-    sensorAge,
-    sensorStale,
+    recordState,
+    recordAge,
+    recordStale,
     hasReport,
     reportState,
     reportedById: hasReport ? m.report.byId : null,
     reportAge: hasReport ? minutesSince(m.report.at, now) : null,
     conflict,
-    primary: hasReport ? 'student' : 'sensor',
+    primary: hasReport ? 'student' : 'app',
   }
 }
 
