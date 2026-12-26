@@ -2,48 +2,60 @@
 
 What the app cannot show or quiz, and why. Nothing here is guessed at in the app.
 
-## Filled from other open models
+## Filled from other open sources
 
-| Gap in the Z-Anatomy nervous system file | Filled from | Shown where |
-|---|---|---|
-| Front of the cingulate gyrus, insula, subcallosal area, inferior temporal sulcus, sulcus of the corpus callosum, transverse temporal sulci | Brain for Blender, the surface Z-Anatomy's cortex was made from | Main brain |
-| Pituitary gland (both lobes), pineal gland | Z-Anatomy visceral file, same body | Main brain |
-| Internal capsule, interventricular foramen | BodyParts3D, fitted to the body | Main brain |
-| Spinal cord segments C1 to S5 | Human Reference Atlas male spinal cord | Own unit, third model |
-| Substantia nigra, subthalamic nucleus, nucleus accumbens, septal nuclei, middle and inferior cerebellar peduncles, nuclei of the thalamus, amygdala and hypothalamus, segments of the globus pallidus, claustrum, cerebellar nuclei, horns of the lateral ventricle | Human Reference Atlas brain | Own unit, second model |
+Everything below now sits in the **one main brain**. There is no separate second or third model any more.
 
-## No open mesh found
+| Gap in the Z-Anatomy nervous system file | Filled from |
+|---|---|
+| Front of the cingulate gyrus, insula, subcallosal area, inferior temporal sulcus, sulcus of the corpus callosum, transverse temporal sulci | Brain for Blender (one real person, both hemispheres) |
+| Pituitary gland (both lobes), pineal gland | Z-Anatomy visceral file, same body |
+| Internal capsule, interventricular foramen | BodyParts3D |
+| Substantia nigra, red nucleus, subthalamic nucleus, nucleus accumbens, septal nuclei, habenula, claustrum, segments of the globus pallidus, parts of the caudate and lateral ventricle, nuclei of the thalamus, amygdala and hypothalamus, pretectum, basilar part and tegmentum of the pons, tegmentum of the midbrain | Allen human brain atlas, original half-millimeter scan |
+| Periaqueductal gray, ventral tegmental area, raphe nuclei, pedunculopontine nucleus, basal nucleus, dentate gyrus, subiculum, CA1 to CA3 | MASSP 2.0, 50 people at 7 tesla |
+| Dentate, emboliform with globose, and fastigial nuclei | Diedrichsen cerebellar atlas, 23 people |
+| Medial lemniscus, middle and inferior cerebellar peduncles, and 24 more white matter tracts | HCP1065 fiber paths, 1,065 people |
+| Spinal cord segments C1 to S5 | Main body's own cord, divided in the proportions of the Human Reference Atlas cord |
 
-- **Phrenic nerve and the rest of the cervical plexus.** The groups exist in Z-Anatomy but are empty, also in its newer release.
-- **Medial and lateral cords of the brachial plexus.** Only the posterior cord has a mesh. The source runs the divisions straight into the arm nerves, so cutting out the cords would be a guess.
+## No open source found
+
+- **Phrenic nerve and the rest of the cervical plexus.** The groups exist in Z-Anatomy but are empty, also in its newer release. The other models found online are commercial, or drawn by hand and marked approximate.
+- **Medial and lateral cords of the brachial plexus.** The source runs the divisions straight into the arm nerves, so cutting out the cords would be a guess.
 - **Inferior gluteal nerve** and the **lumbosacral trunk.**
-- **Medial lemniscus** and **reticular formation.** In pathway mode the medial lemniscus will be a labeled text step.
 - **Trigeminal ganglion** and the small parasympathetic ganglia of the head.
 - **Cranial arachnoid, pia and dura**, apart from the falx and tentorium.
 - **Coccygeal segment of the cord.** The cord model stops at S5.
-- **Dentate, interposed and fastigial nuclei one by one.** The cerebellar nuclei are one mesh per side.
 - **Spinal nerves one by one**, and **branches of the vagus and sympathetic trunk**. Each is one mesh.
+- **Compact and reticular parts of the substantia nigra**, separately.
 
-## In a model but not quizzed
+## A source exists, but this build could not reach it or confirm its license
+
+- **Locus coeruleus, parabrachial nuclei, reticular formation nuclei, laterodorsal tegmental nucleus:** Harvard Ascending Arousal Network Atlas 2.0 (Dryad).
+- **Lateral lemniscus, medial and posterior longitudinal fasciculi, central tegmental tract:** older HCP842 atlas (Zenodo). Its license is not stated in the copy I could reach.
+
+## In a source but not quizzed
 
 | Piece | Why |
 |---|---|
-| Frontomarginal, transverse frontopolar and subcentral gyri, polar part of the superior temporal gyrus on its own, middle frontal, suborbital, first intermediate, anterior occipital and transverse collateral sulci | They are drawn, but the international term lists have no name for them. They belong to one atlas |
+| Frontomarginal, transverse frontopolar and subcentral gyri, polar part of the superior temporal gyrus on its own, middle frontal, suborbital, first intermediate, anterior occipital and transverse collateral sulci | They are drawn, but the international term lists have no name for them |
 | Dorsal and mid parts of the cingulate gyrus | Same reason. They are quizzed together as the cingulate gyrus |
-| Parts of the hippocampus (head, body, tail) in the second model | Same reason |
+| Frontal aslant, parietal aslant and middle longitudinal tracts | No standard term. Not drawn |
+| HCP "extreme capsule" and "reticular tract" | The bundles are not the same thing as the standard terms. Not drawn |
 | Z-Anatomy `Sympathetic nerves` | Lumps short branches along the trunk |
 | Inner closing surface of each hemisphere | Not a structure. It covers the place where the cortex ends |
-| HRA `posteroventral_putamen`, `atrium_of_lateral_ventricle`, `paracingulate_gyrus`, `rostral_gyrus`, `frontomarginal_gyrus`, `frontal_pole`, `perirhinal_gyrus`, `optic_radiation` | Labels do not match where the meshes are. Not used at all |
 
 ## Shown, with a limit
 
-- **Left and right:** the cortex has two real, different hemispheres. The midbrain, deep nuclei and most nerves in Z-Anatomy are one side mirrored, so they do not show natural left-right differences.
+- **Placement of the filled-in deep parts:** they come from other people's brains and are fitted to this one. Expect them to be 1 to 2 mm off, and up to about 5 mm at the ends of long thin shapes. See `docs/alignment.md` and `docs/placement.md`.
+- **Averages:** the MASSP, cerebellar nuclei and tract shapes are averages over many people, so they are smoother than one real brain. The fastigial nucleus varies so much that its place is approximate.
+- **Tracts:** diffusion scans show where fibers run together. They cannot show single fibers, exact endings, or direction. The medial lemniscus is cut at the thalamus, because the source path runs on into the cortex.
+- **Left and right:** the cortex, tracts, and averaged nuclei have two different halves. The rest is one side mirrored.
+- **Cranial nerve nuclei in the brainstem and tracts in the cord** are still simplified shapes from Z-Anatomy. No open scan shows them one by one.
+- **Nerve roots** leave the cord level with their vertebrae. In a real body the lower roots slope down, because the cord is shorter than the spine. The segments are placed correctly, so they do not line up with these roots.
 - **Cingulate sulcus:** only its marginal branch is separate. The rest is part of the cingulate gyrus piece.
 - **Paracentral lobule:** one piece, counted with the frontal lobe, although its back half is parietal.
 - **Lunate, transverse occipital and long insular pieces** each include a small neighbor. The note on the part says which.
 - **Cuneate fasciculus:** stops about 10 cm down the cord in the source.
-- **Thalamus** in the main brain is one mesh. Its nuclei are in the second model.
-- **Brainstem nuclei and spinal tracts** are simplified shapes in the source. Small tracts are drawn as tiny dots, while real tracts overlap and have no sharp edges. I checked their order and position, but had no second open model to measure them against.
 
 ## Content
 

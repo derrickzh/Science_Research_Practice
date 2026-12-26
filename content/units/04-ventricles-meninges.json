@@ -1,6 +1,6 @@
 {"id": "ventricles-meninges", "order": 4, "title": "Ventricles and meninges", "layer": "meninges", "model": "body", "context": [], "ghost": ["lobes-gyri", "sulci", "brainstem"],
   "parts": [
-    {"name": "Lateral ventricle", "level": 1, "src": ["Lateral ventricle"], "syn": ["lateral ventricles"], "ta": "5639"},
+    {"name": "Lateral ventricle", "level": 1, "src": ["Frontal horn", "Body of lateral ventricle", "Atrium of lateral ventricle", "Occipital horn", "Temporal horn"], "syn": ["lateral ventricles"], "ta": "5639", "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon"]},
     {"name": "Third ventricle", "level": 1, "src": ["Third ventricle"], "syn": ["3rd ventricle"], "ta": "5769"},
     {"name": "Fourth ventricle", "level": 1, "src": ["Fourth ventricle"], "syn": ["4th ventricle"], "ta": "5966"},
     {"name": "Aqueduct of midbrain", "level": 1, "src": ["Aqueduct of midbrain"], "syn": ["cerebral aqueduct", "aqueduct of Sylvius", "Sylvian aqueduct"], "ta": "5910"},
@@ -10,5 +10,10 @@
     {"name": "Septum pellucidum", "level": 2, "src": ["Septum pellucidum"], "ta": "5647"},
     {"name": "Central canal", "focus": [147, 157.5], "thin": true, "level": 2, "src": ["Central canal", "Central canal'"], "syn": ["central canal of spinal cord"], "ta": "6127"},
     {"name": "Spinal dura", "level": 2, "src": ["Spinal dura"], "syn": ["spinal dura mater", "dural sac", "thecal sac"], "ta": "5382"},
-    {"name": "Interventricular foramen", "level": 2, "src": ["BP Interventricular foramen"], "ta": "5641", "syn": ["foramen of Monro", "interventricular foramen of Monro", "foramina of Monro"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]}
-  ] }
+    {"name": "Interventricular foramen", "level": 2, "src": ["BP Interventricular foramen"], "ta": "5641", "syn": ["foramen of Monro", "interventricular foramen of Monro", "foramina of Monro"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]},
+    {"name": "Frontal horn", "level": 2, "src": ["Frontal horn"], "ta": "5640", "syn": ["anterior horn of lateral ventricle", "frontal horn of lateral ventricle"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]},
+    {"name": "Body of lateral ventricle", "level": 2, "src": ["Body of lateral ventricle"], "ta": "5642", "syn": ["central part of lateral ventricle"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]},
+    {"name": "Occipital horn", "level": 2, "src": ["Occipital horn"], "ta": "5644", "syn": ["posterior horn of lateral ventricle", "occipital horn of lateral ventricle"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]},
+    {"name": "Temporal horn", "level": 2, "src": ["Temporal horn"], "ta": "5645", "syn": ["inferior horn of lateral ventricle", "temporal horn of lateral ventricle"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]},
+    {"name": "Atrium of lateral ventricle", "level": 3, "src": ["Atrium of lateral ventricle"], "ta": "5643", "syn": ["atrium", "trigone of lateral ventricle"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]}
+  ]}

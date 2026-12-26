@@ -4,17 +4,18 @@ Written by `npm run assets`. Do not edit.
 
 | File | Unit | Parts | Meshes | Triangles in source | Triangles kept | Size |
 |---|---|--:|--:|--:|--:|--:|
-| lobes-gyri.glb | Lobes and gyri | 40 | 82 | 438,327 | 69,649 | 593 KB |
-| sulci.glb | Major sulci | 25 | 68 | 272,337 | 34,328 | 344 KB |
-| deep-limbic.glb | Deep brain and limbic system | 30 | 43 | 869,030 | 28,930 | 215 KB |
-| ventricles-meninges.glb | Ventricles and meninges | 11 | 15 | 81,087 | 18,601 | 140 KB |
-| brainstem.glb | Brainstem and cranial nerve nuclei | 31 | 58 | 96,482 | 28,376 | 225 KB |
-| cerebellum.glb | Cerebellum | 25 | 31 | 140,417 | 33,608 | 223 KB |
-| spinal-cord.glb | Spinal cord: gray matter, tracts and roots | 37 | 43 | 524,250 | 60,501 | 452 KB |
-| cranial-nerves.glb | Cranial nerves I to XII | 28 | 54 | 422,354 | 53,214 | 354 KB |
-| brachial-plexus.glb | Brachial plexus and upper limb nerves | 50 | 106 | 251,712 | 48,591 | 404 KB |
-| lumbosacral-plexus.glb | Lumbosacral plexus and lower limb nerves | 38 | 80 | 233,280 | 36,407 | 301 KB |
-| deep-nuclei.glb | Deep brain nuclei and ventricle parts (second model) | 41 | 100 | 77,744 | 28,200 | 289 KB |
-| cord-segments.glb | Spinal cord segments (third model) | 34 | 30 | 19,448 | 7,744 | 93 KB |
-| overview.glb | Whole body overview | 9 | 9 | 2,398,088 | 49,755 | 287 KB |
-| **Total** | | **390** | | | **497,904** | **3.92 MB** |
+| lobes-gyri.glb | Lobes and gyri | 40 | 82 | 438,327 | 138,907 | 934 KB |
+| sulci.glb | Major sulci | 25 | 68 | 272,337 | 67,862 | 511 KB |
+| deep-limbic.glb | Deep brain and limbic system | 30 | 44 | 871,008 | 50,310 | 324 KB |
+| ventricles-meninges.glb | Ventricles and meninges | 16 | 23 | 244,539 | 91,708 | 506 KB |
+| brainstem.glb | Brainstem and cranial nerve nuclei | 42 | 77 | 250,170 | 114,450 | 684 KB |
+| cerebellum.glb | Cerebellum | 31 | 40 | 265,365 | 101,102 | 569 KB |
+| spinal-cord.glb | Spinal cord: gray matter, tracts and roots | 37 | 43 | 524,250 | 127,692 | 790 KB |
+| cranial-nerves.glb | Cranial nerves I to XII | 28 | 54 | 422,354 | 129,779 | 723 KB |
+| brachial-plexus.glb | Brachial plexus and upper limb nerves | 50 | 106 | 251,712 | 112,245 | 704 KB |
+| lumbosacral-plexus.glb | Lumbosacral plexus and lower limb nerves | 38 | 80 | 233,280 | 105,423 | 629 KB |
+| deep-nuclei.glb | Nuclei of the thalamus, basal ganglia and hypothalamus | 40 | 80 | 463,004 | 140,992 | 841 KB |
+| cord-segments.glb | Spinal cord segments | 34 | 30 | 24,481 | 9,694 | 103 KB |
+| tracts.glb | White matter tracts | 25 | 46 | 2,487,656 | 258,712 | 1372 KB |
+| overview.glb | Whole body overview | 9 | 9 | 2,398,088 | 43,341 | 252 KB |
+| **Total** | | **436** | | | **1,492,217** | **8.94 MB** |

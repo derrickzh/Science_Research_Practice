@@ -30,4 +30,4 @@
     {"name": "Internal capsule", "level": 1, "src": ["BP Internal capsule"], "ta": "5576", "syn": ["capsula interna"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "White matter of telencephalon"]},
     {"name": "Lamina terminalis", "level": 3, "src": ["Lamina terminalis"], "ta": "5776", "path": ["Central nervous system", "Brain", "Cerebrum", "Diencephalon", "Third ventricle"]},
     {"name": "Tuber cinereum", "level": 3, "src": ["Tuber cinereum"], "ta": "5673", "path": ["Central nervous system", "Brain", "Cerebrum", "Diencephalon", "Hypothalamus"]}
-  ] }
+  ]}

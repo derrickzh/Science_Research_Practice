@@ -8,14 +8,14 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 import { loadFbx } from './fbx.mjs';
-import { recutSegments } from './cord-segments.mjs';
+import { cordSegments } from './cord-segments.mjs';
 import { loadCortex } from './cortex.mjs';
 import { weld, weldWithNormals, simplify, cutAndCap, creaseNormals, mergeGeos } from './geometry.mjs';
 
 // --sizes: quick budget check. Skips the camera search and writes to a scratch folder.
 const SIZES_ONLY = process.argv.includes('--sizes');
-const FBX = 'raw/NervousSystem100.fbx', VISCERAL = 'raw/VisceralSystem100.fbx', HRA = ['raw/Allen_M_Brain.glb', 'raw/VH_M_Spinal_Cord.glb'], CORTEX = 'raw/cortex/pial_Destrieux_obj', BP = 'raw/bodyparts3d', OUT = SIZES_ONLY ? 'raw/sizes' : 'public/assets';
-const LIMIT = { tris: 500_000, bytes: 1.5e6 };
+const FBX = 'raw/NervousSystem100.fbx', VISCERAL = 'raw/VisceralSystem100.fbx', HRA = ['raw/VH_M_Spinal_Cord.glb'], MNI = 'raw/mni/Allen_Human.nii.gz', CORTEX = 'raw/cortex/pial_Destrieux_obj', BP = 'raw/bodyparts3d', OUT = SIZES_ONLY ? 'raw/sizes' : 'public/assets';
+const LIMIT = { tris: 1_600_000, bytes: 1.5e6 };
 const fail = (title, list) => { console.error(`\nASSET BUILD FAILED: ${title}\n  - ${list.join('\n  - ')}`); process.exit(1); };
 const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const clean = (s) => s.trim().replace(/\s+/g, ' ');
@@ -23,27 +23,30 @@ const base = (s) => clean(s).replace(/\.[rlg]$/, '');
 
 // ---------- budgets: ratio of triangles kept, max error in cm, floor per mesh ----------
 const BUDGET = {
-  'deep-limbic': { ratio: 0.4, error: 0.02, floor: 360 }, 'ventricles-meninges': { ratio: 0.28, error: 0.03, floor: 400 },
-  brainstem: { ratio: 0.28, error: 0.02, floor: 200 }, cerebellum: { ratio: 0.25, error: 0.03, floor: 450 },
-  'spinal-cord': { ratio: 0.11, error: 0.015, floor: 300 }, 'cranial-nerves': { ratio: 0.13, error: 0.03, floor: 260 },
-  'brachial-plexus': { ratio: 0.2, error: 0.03, floor: 120 }, 'lumbosacral-plexus': { ratio: 0.155, error: 0.04, floor: 120 },
+  'deep-limbic': { ratio: 0.8, error: 0.01, floor: 800 }, 'ventricles-meninges': { ratio: 0.7, error: 0.015, floor: 800 },
+  brainstem: { ratio: 0.7, error: 0.01, floor: 400 }, cerebellum: { ratio: 0.6, error: 0.015, floor: 900 },
+  'spinal-cord': { ratio: 0.24, error: 0.01, floor: 500 }, 'cranial-nerves': { ratio: 0.32, error: 0.012, floor: 600 },
+  'brachial-plexus': { ratio: 0.45, error: 0.012, floor: 300 }, 'lumbosacral-plexus': { ratio: 0.45, error: 0.015, floor: 300 },
   'cord-segments': { ratio: 0.4, error: 0.03, floor: 160 },
-  'deep-nuclei': { ratio: 0.3, error: 0.025, floor: 180 },
+  atlas: { ratio: 0.3, error: 0.01, floor: 600 }, tract: { ratio: 0.085, error: 0.03, floor: 2500 },
 };
-const CORTEX_TRIS = 45_000, WHITE_TRIS = 2_500; // per hemisphere
+const CORTEX_TRIS = 100_000, WHITE_TRIS = 2_500; // per hemisphere
 const CREASE = { nerves: 85, cord: 60 };
 const cap = (max, error) => ({ max, error });
-const OVERRIDE = { 'Hippocampal commissure': cap(600, 0.02), 'Globus pallidus': cap(900, 0.02), 'Optic tract': cap(500, 0.02), 'Ganglia of sympathetic trunk': cap(1500, 0.03), 'Olfactory nerve (I)': cap(1300, 0.03), 'Superior cerebellar peduncle': cap(800, 0.02), 'Falx cerebri': cap(1600, 0.03), 'Spinal dura': cap(4500, 0.05), 'Dorsal digital branches of radial nerve': cap(1500, 0.03), 'Inferior alveolar nerve': cap(1300, 0.03),
-  'BP Internal capsule': { ratio: 0.03, error: 0.02, floor: 1600 }, 'BP Interventricular foramen': { ratio: 0.15, error: 0.01, floor: 300 }, 'White matter of spinal cord': { ratio: 0.45, error: 0.006, floor: 5000 }, 'Intercostal nerves': cap(4200, 0.05), 'Vagus nerve (X)': { ratio: 0.16, error: 0.02, floor: 3000 }, 'Allen_corpus_callosum': { ratio: 0.2, error: 0.03, floor: 800 }, 'Allen_claustrum': { ratio: 0.3, error: 0.02, floor: 700 } };
+const OVERRIDE = { 'Hippocampal commissure': cap(1800, 0.01), 'Globus pallidus': cap(2700, 0.01), 'Optic tract': cap(1500, 0.01), 'Ganglia of sympathetic trunk': cap(4500, 0.015), 'Olfactory nerve (I)': cap(3900, 0.015), 'Superior cerebellar peduncle': cap(2400, 0.01), 'Falx cerebri': cap(4800, 0.015), 'Spinal dura': cap(13500, 0.025), 'Dorsal digital branches of radial nerve': cap(4500, 0.015), 'Inferior alveolar nerve': cap(3900, 0.015),
+  'BP Internal capsule': { ratio: 0.03, error: 0.02, floor: 1600 }, 'BP Interventricular foramen': { ratio: 0.15, error: 0.01, floor: 300 }, 'White matter of spinal cord': { ratio: 0.45, error: 0.006, floor: 5000 }, 'Intercostal nerves': cap(12600, 0.025), 'Vagus nerve (X)': { ratio: 0.35, error: 0.01, floor: 6000 } };
 // Cord meshes are open tubes. Cut them in the upper cervical cord and cap them, inner layers a hair higher.
 const CUT_Y = 152;
 const cutStep = (n) => /^White matter of spinal/.test(n) ? 0 : /horn of spinal|Lateral intermediate/.test(n) ? 0.012 : /proprius$|reticular process/.test(n) && !/^Nucleus/.test(n) ? 0.024 : /nucleus|^Nucleus|canal/i.test(n) ? 0.048 : 0.036;
 
 // ---------- 1. parse ----------
-for (const f of [FBX, VISCERAL, ...HRA, CORTEX, BP]) if (!fs.existsSync(f)) fail('missing raw file', [`${f} (see raw/README.md for the download link)`]);
+for (const f of [FBX, VISCERAL, ...HRA, MNI, CORTEX, BP]) if (!fs.existsSync(f)) fail('missing raw file', [`${f} (see raw/README.md for the download link)`]);
 const EXCLUDE = [
   [/^Cross Section /, 'cross-section helper'], [/^Medulla-path$/, 'path helper'], [/\.[jt]$/, 'label helper'],
   [/^White matter of telencephalon/, 'cerebral white matter, replaced by the matching surface of the full cortex model'],
+  [/^Lateral ventricle/, 'replaced by the scanned ventricle, which comes in its five parts'],
+  [/^Red nucleus/, 'replaced: a plain capsule about 6 mm from where two scan atlases put the red nucleus'],
+  [/^Habenula/, 'replaced: a midline piece where the habenular commissure runs; the habenula is paired'],
   [/^Lentiform nucleus/, 'mislabelled: it has the shape of the internal capsule; the part uses putamen and globus pallidus'],
 ];
 const { root, restored } = loadFbx(FBX);
@@ -117,7 +120,7 @@ for (const list of src.values()) if (list[0].hra && list.length === 2) { list.so
   for (let t = 0; t < w.pos.length; t += 9) if (Math.max(w.pos[t + 1], w.pos[t + 4], w.pos[t + 7]) > CUT_Y) for (let k = 0; k < 9; k += 3) { const y = w.pos[t + k + 1]; pos.push(w.pos[t + k], Math.max(y, CUT_Y - 0.02), w.pos[t + k + 2]); nor.push(w.nor[t + k], w.nor[t + k + 1], w.nor[t + k + 2]); }
   src.set('Upper cervical cord', [{ side: 'm', pos: new Float32Array(pos), nor: new Float32Array(nor), name: 'White matter of spinal cord' }]); nodePath.set('Upper cervical cord', nodePath.get('White matter of spinal cord'));
 }
-recutSegments(src);
+for (const c of cordSegments(src, 153.9)) { src.set(c.name, [{ side: 'm', pos: c.pos, nor: c.nor, name: `White matter of spinal cord, ${c.name.slice(13)}` }]); nodePath.set(c.name, ['Central nervous system', 'Spinal cord']); }
 // The pituitary and pineal gland are filed under the viscera, in the same body space.
 loadFbx(VISCERAL).root.traverse((o) => {
   const name = clean(o.userData.source ?? ''); if (!o.isMesh || !['Pineal gland', 'Adenohypophysis', 'Neurohypophysis'].includes(name)) return;
@@ -133,6 +136,10 @@ for (const [name, ids] of [['Internal capsule', ['FMA72908', 'FMA72909']], ['Int
     return { side: ids.length === 1 ? 'm' : sx > 0 ? 'l' : 'r', pos, name: id, smooth: true }; }); // side from position: some of the source's own tags are swapped
   if (list.length === 2 && list[0].side === list[1].side) fail('side clash', [name]); src.set(`BP ${name}`, list);
 }
+// Scan-based atlases, warped into this brain. content/atlas-parts.json says which labels or fiber paths make each piece.
+{ const list = Object.entries(JSON.parse(fs.readFileSync('content/atlas-parts.json'))), n = Math.min(4, os.availableParallelism()), share = Array.from({ length: n }, () => []); list.sort((a, b) => !!b[1].tract - !!a[1].tract).forEach((e, i) => share[i % n].push(e));
+  const done = (await Promise.all(share.map((d) => new Promise((ok, no) => { const w = new Worker(new URL('./atlas-worker.mjs', import.meta.url), { workerData: d }); w.once('message', ok); w.once('error', no); })))).flat().sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  for (const [name, meshes] of done) { if (src.has(name)) fail('atlas piece would replace a mesh', [name]); src.set(name, meshes.map((m) => ({ ...m, raw: m.geo, geo: undefined }))); } }
 // Cortex: already simplified as one surface per hemisphere, then split by region.
 const LOBE = Object.entries(JSON.parse(fs.readFileSync('content/cortex-regions.json'))).filter(([, l]) => Array.isArray(l)).flatMap(([lobe, l]) => l.map((x) => [x, lobe]));
 for (const { region, side, geo, before } of loadCortex({ tris: CORTEX_TRIS, whiteTris: WHITE_TRIS })) { if (!src.has(region)) src.set(region, []); src.get(region).push({ side, geo, before, name: region }); nodePath.set(region, ['Central nervous system', 'Brain', 'Cerebrum', 'Telencephalon']); }
@@ -180,11 +187,11 @@ const bySource = new Map();
 const smoothNormals = (g) => { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(g.pos, 3)); b.setIndex(new THREE.BufferAttribute(g.idx, 1)); b.computeVertexNormals(); return { ...g, nor: b.attributes.normal.array }; };
 const isTract = (b, uid) => b !== 'Upper cervical cord' && (uid === 'spinal-cord' || b === 'Central canal') && !/root of spinal|ganglion|Ganglia|Sympath|Intercostal|Cauda/.test(b);
 for (const [b, uid] of home) for (const m of src.get(b)) {
-  const id = slug(b.replace(/^Allen_/, 'allen ')) + (m.side === 'm' ? '' : `.${m.side}`) + (b.endsWith("'") ? '-upper' : '');
+  const id = slug(b) + (m.side === 'm' ? '' : `.${m.side}`) + (b.endsWith("'") ? '-upper' : '');
   if (meshes.has(id)) fail('mesh id clash', [id]);
   if (m.geo) { meshes.set(id, { id, base: b, side: m.side, unit: uid, layer: units.find((u) => u.id === uid).layer, geo: m.geo, before: m.before }); if (!bySource.has(b)) bySource.set(b, []); bySource.get(b).push(id); continue; }
-  const tract = isTract(b, uid), bud = OVERRIDE[b] ?? BUDGET[uid];
-  let g = tract ? weld(m.pos) : m.smooth ? smoothNormals(weld(m.pos, 2e-3)) : weldWithNormals(m.pos, m.nor, m.hra ? 2e-3 : 1e-3); const before = m.pos.length / 9;
+  const tract = isTract(b, uid), bud = OVERRIDE[b] ?? (m.raw ? BUDGET[m.tract ? 'tract' : 'atlas'] : BUDGET[uid]);
+  let g = m.raw ? smoothNormals(m.raw) : tract ? weld(m.pos) : m.smooth ? smoothNormals(weld(m.pos, 2e-3)) : weldWithNormals(m.pos, m.nor, m.hra ? 2e-3 : 1e-3); const before = m.before ?? m.pos.length / 9;
   if (tract) { // cut first, then simplify with the rim locked, so the cross-section stays crisp
     const c = cutAndCap(g, CUT_Y + cutStep(b)); g = c.geo;
     if (!c.caps || c.open) fail('cord cut did not close', [`${b}: loops ${c.loops}, open ${c.open}, caps ${c.caps}`]);
@@ -231,7 +238,7 @@ for (const u of units) {
       jobs.push({ id: p.id, targets: lefts.map((m) => m.id), prefer: prefer.map((v) => v.toArray()), dirs: p.cam ? [p.cam] : null, noCore: !!p.noCore });
       view = { target: sph.center.toArray().map((v) => +v.toFixed(2)), radius: +Math.max(sph.radius * (sph.radius < 1.5 ? 1.3 : sph.radius > 4 ? 0.75 : 1), MIN_RADIUS[u.layer] ?? 0.9).toFixed(2) };
     }
-    const path = p.path ? p.path : p.parent ? [p.parent] : (nodePath.get(p.sources[0]) ?? ['Allen human brain atlas']);
+    const path = p.path ? p.path : p.parent ? [p.parent] : nodePath.get(p.sources[0]);
     parts.push({ id: p.id, name: p.name, synonyms: p.syn ?? [], terms: [p.ta].flat().map((c) => ({ code: c, list: c[0] === 'A' ? 'TA98' : 'TA2', latin: TERMS[c].la })), level: p.level, unit: u.id, side: paired ? 'paired' : 'midline', parentPath: path, sources: p.sources, meshes: mids, camera: view, ...(u.layer === 'nerves' || p.view === 'side' || p.thin ? { thin: true } : {}), ...(p.note ? { note: p.note } : {}) });
   }
   if (!SIZES_ONLY && jobs.length) viewJobs.push({ core: (u.core ?? []).flatMap((b) => bySource.get(b)), meshes: [...new Map([...u.solid, ...jobs.flatMap((j) => j.targets.map((i) => meshes.get(i)))].map((m) => [m.id, { id: m.id, geo: m.geo }])).values()], solid: u.solid.filter((m) => !half(u) || m.side !== 'r').map((m) => m.id), right: half(u) ? u.solid.filter((m) => m.side === 'r').map((m) => m.id) : [], jobs });

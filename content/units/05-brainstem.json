@@ -1,4 +1,4 @@
-{"id": "brainstem", "order": 5, "title": "Brainstem and cranial nerve nuclei", "layer": "brainstem", "model": "body", "context": [],
+{"id": "brainstem", "order": 5, "title": "Brainstem and cranial nerve nuclei", "layer": "brainstem", "model": "body", "context": [], "hiddenByDefault": ["Tegmentum of midbrain", "Basilar part of pons", "Tegmentum of pons"],
   "parts": [
     {"name": "Midbrain", "level": 1, "src": ["Midbrain", "Base of peduncle", "Superior colliculus", "Inferior colliculus"], "syn": ["mesencephalon"], "ta": "5874"},
     {"name": "Pons", "level": 1, "src": ["Pons"], "ta": "5921"},
@@ -30,5 +30,16 @@
     {"name": "Nucleus of accessory nerve", "level": 3, "src": ["Nucleus of accessory nerve"], "syn": ["accessory nucleus", "spinal accessory nucleus", "CN XI nucleus"], "ta": "6082"},
     {"name": "Interpeduncular fossa", "level": 3, "src": ["Interpeduncular fossa"], "ta": "5875"},
     {"name": "Brachium of superior colliculus", "level": 3, "src": ["Brachium of superior colliculus"], "ta": "5914", "syn": ["superior brachium", "brachium of the superior colliculus"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain", "Tectum of midbrain"]},
-    {"name": "Brachium of inferior colliculus", "level": 3, "src": ["Brachium of inferior colliculus"], "ta": "5918", "syn": ["inferior brachium", "brachium of the inferior colliculus"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain", "Tectum of midbrain"]}
-  ] }
+    {"name": "Brachium of inferior colliculus", "level": 3, "src": ["Brachium of inferior colliculus"], "ta": "5918", "syn": ["inferior brachium", "brachium of the inferior colliculus"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain", "Tectum of midbrain"]},
+    {"name": "Substantia nigra", "level": 1, "src": ["Substantia nigra"], "syn": ["SN"], "ta": "5881", "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain"]},
+    {"name": "Inferior olivary complex", "level": 3, "src": ["Inferior olivary complex"], "ta": "6021", "syn": ["inferior olive", "inferior olivary nucleus"], "path": ["Central nervous system", "Brain", "Brainstem", "Medulla oblongata"]},
+    {"name": "Periaqueductal gray substance", "level": 1, "src": ["Periaqueductal gray substance"], "ta": "A14.1.06.321", "syn": ["periaqueductal gray", "PAG", "central gray substance", "central gray"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain"], "note": "Average shape and place across many scanned people, not one person."},
+    {"name": "Nuclei of anterior tegmental area", "level": 2, "src": ["Nuclei of anterior tegmental area"], "ta": "5896", "syn": ["ventral tegmental area", "VTA", "anterior tegmental area"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain"], "note": "Average shape and place across many scanned people, not one person."},
+    {"name": "Pedunculopontine tegmental nucleus", "level": 3, "src": ["Pedunculopontine tegmental nucleus"], "ta": "5895", "syn": ["pedunculopontine nucleus", "PPN", "PPT"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain"], "note": "Average shape and place across many scanned people, not one person."},
+    {"name": "Posterior raphe nucleus", "level": 2, "src": ["Posterior raphe nucleus"], "ta": "5957", "syn": ["dorsal raphe nucleus", "dorsal raphe", "DRN"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain"], "note": "Average shape and place across many scanned people, not one person."},
+    {"name": "Median raphe nucleus", "level": 3, "src": ["Median raphe nucleus"], "ta": "5956", "syn": ["superior central nucleus", "median raphe"], "path": ["Central nervous system", "Brain", "Brainstem", "Pons"], "note": "Average shape and place across many scanned people, not one person."},
+    {"name": "Tegmentum of midbrain", "level": 2, "src": ["Tegmentum of midbrain"], "ta": "5885", "syn": ["midbrain tegmentum"], "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain"]},
+    {"name": "Basilar part of pons", "level": 2, "src": ["Basilar part of pons"], "ta": "5925", "syn": ["basal pons", "base of pons", "basis pontis"], "path": ["Central nervous system", "Brain", "Brainstem", "Pons"]},
+    {"name": "Tegmentum of pons", "level": 2, "src": ["Tegmentum of pons"], "ta": "5929", "syn": ["pontine tegmentum"], "path": ["Central nervous system", "Brain", "Brainstem", "Pons"]},
+    {"name": "Pretectum", "level": 3, "src": ["Pretectum"], "ta": "5739", "syn": ["pretectal area", "pretectal region"], "path": ["Central nervous system", "Brain", "Cerebrum", "Diencephalon"]}
+  ]}

@@ -1,5 +1,23 @@
 # Decisions
 
+## Checkpoint 1, third pass: one brain, scan data, full detail
+
+**The deep brain is now in the main brain.** Your brief said not to merge the second brain unless the alignment is proven. It now is: I fitted standard brain space (MNI) to this brain with a smooth warp based on 24 deep shapes, 19 gyri and the cerebellum. When a structure is left out of the fit, it still lands a median 1.6 mm from its true surface. Details in `docs/alignment.md`. Units 11 and 12 are no longer separate models.
+
+**Scan data instead of cut-down meshes.** The Human Reference Atlas version of the Allen brain had already been reduced by its publisher (the substantia nigra had 118 triangles). The shapes now come from the original half-millimeter label volume.
+
+**Two Z-Anatomy shapes were wrong and are replaced.** Its red nucleus is a plain capsule about 6 mm from where the other structures say it should be. The Allen and MASSP atlases agree with each other on that nucleus to 0.4 mm. Its "habenula" is a midline piece, where the habenular commissure runs.
+
+**The lateral ventricle** now comes from the scan in five parts, so two versions don't overlap.
+
+**New unit 13, White matter tracts.** Only bundles with a standard term. A tract's surface encloses the space where enough of its traced fiber paths run together.
+
+**Triangle limit raised from 500,000 to 1.6 million in total.** You asked for no simplifying where possible. Every unit file is still under your 1.5 MB, and units load one at a time, so the total matters less than the size of each unit. Very fine source meshes are still reduced, with an error cap of 0.1 to 0.3 mm for most parts, more for long nerves and cortex. If a phone struggles at checkpoint 6, this is the first number to lower.
+
+**Cord segments** use the main body's cord. The length of each segment comes from the Human Reference Atlas cord.
+
+**Private use matters here.** The cerebellar atlas is non-commercial, and the Allen atlas has its own terms of use. Both are fine for a private tool, but not for a product.
+
 ## Checkpoint 1, second pass: accuracy, missing pieces, names
 
 **One naming standard.** Every name shown is the English term from *Terminologia Anatomica 2* (TA2, 2019), in US spelling. Where TA2 has no term, the 1998 edition (TA98) is used. If neither has one, the piece is drawn but not quizzed. Each part carries its code and Latin name in `parts.json`. The common names, such as amygdala, fusiform gyrus or cerebral aqueduct, stay as accepted answers. The build fails if a name does not match its code. A few terms are bare in the lists ("trunks"), so the part spells out the owner and says so in `taName`. The segments of the cord are numbered members of a standard series.
@@ -10,7 +28,7 @@
 
 | Source label | What it really is | Fix |
 |---|---|---|
-| `Septal nuclei` | Lamina terminalis (0.2 mm apart) | Relabeled. The septal nuclei now come from the second model |
+| `Septal nuclei` | Lamina terminalis (0.2 mm apart) | Relabeled. The septal nuclei now come from the Allen atlas |
 | `Lentiform nucleus` | A shell shaped like the internal capsule | Dropped. The part uses the putamen and globus pallidus |
 | `Superior colliculus`, `Inferior colliculus` | Colliculus plus its brachium | Split into two parts each |
 | `Hypothalamus` | Includes the tuber cinereum | Tuber cinereum is now also its own part |
@@ -19,7 +37,7 @@
 
 **Lateral occipitotemporal gyrus** is the standard name used for the fusiform gyrus. Older books draw the borders differently, so "fusiform gyrus" is also accepted.
 
-**Cord segments were cut again.** Their edges were ragged steps in the source. The levels are the same, but each border is now a flat cut. They stay a separate model, because that body is not the main one.
+**Cord segments were cut again.** Their edges were ragged steps in the source. The levels are the same, but each border is now a flat cut. (Third pass: they now sit in the main body.)
 
 ## Checkpoint 1: assets
 
@@ -31,11 +49,9 @@
 | `Motor root of trigeminal nerve` | Motor nucleus of trigeminal nerve | A small oval inside the pons, beside that column |
 | `Superior subscapular nerve` | Superior subscapular nerve | Filed under the lumbar plexus by mistake. It is at the shoulder |
 
-**The HRA file came from GitHub, not NIH.** This environment blocks `3d.nih.gov`. The same model, HRA v1.3, is in the HuBMAP consortium's own release repository.
-
 **The second brain is not merged.** I did not try to align the two brains. They differ in shape, and a small error would put a nucleus in the wrong place.
 
-**HRA left and right come from position.** Its L and R tags are mirrored relative to its axes. The two halves mirror each other, so nothing is lost.
+**Left and right come from position, not from source labels**, because some sources tag them the wrong way round.
 
 **A part can use many meshes, and share them.** Lobes, the vermis, the lentiform nucleus and whole nerves are sets.
 
@@ -45,7 +61,7 @@
 
 **Medial views hide the right half,** like a textbook midsagittal section.
 
-**Two extra groups.** Spinal roots, intercostal nerves and the sympathetic trunk are in the spinal cord unit. Units 11 and 12 hold the second and third models.
+**Two extra groups.** Spinal roots, intercostal nerves and the sympathetic trunk are in the spinal cord unit. 
 
 **Thin nerves are thickened on screen** in the viewer. The geometry is not changed.
 

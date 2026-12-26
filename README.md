@@ -6,8 +6,9 @@ A private 3D trainer for the human nervous system. Work in progress: checkpoint 
 
 ```
 npm install
-npm run assets:fetch     # download the source models into raw/ (about 110 MB, only needed to rebuild)
+npm run assets:fetch     # download the source models into raw/ (about 145 MB, only needed to rebuild)
 npm run assets           # rebuild public/assets from raw/ and content/units
+npm run check:placement  # do the fitted-in parts sit inside the right structures?
 npm run check:visible    # draw every part in a real browser and count its visible pixels
 ```
 
@@ -31,7 +32,10 @@ See `GAPS.md` for what is missing, `DECISIONS.md` for choices made, and `docs/as
 ## Sources and licenses
 
 - **Z-Anatomy** nervous system model, CC BY-SA 4.0. https://github.com/LluisV/Z-Anatomy. Simplified, renamed and split into units here. The files made from it stay under CC BY-SA 4.0.
-- **Human Reference Atlas, Allen brain (male), v1.3**, CC BY 4.0. https://3d.nih.gov/entries/20960. Based on the Allen Human Reference Atlas 3D, 2020. Simplified here, and only some structures are used.
+- **Allen Human Reference Atlas 3D, 2020**, Allen Institute for Brain Science, Allen Institute terms of use. Ding et al. 2016, J Comp Neurol 524:3127. Copy from https://github.com/frankyeh/data-atlas.
+- **MASSP 2.0 younger atlas** by Bazin, Alkemade, Miletic and Forstmann, CC BY 4.0. Copy from TemplateFlow.
+- **Cerebellar atlas** by Diedrichsen et al. 2009 and 2011, CC BY-NC 3.0 (non-commercial). https://github.com/DiedrichsenLab/cerebellar_atlases
+- **HCP1065 tractography atlas**, Yeh 2022, Nat Commun 13:4933, CC BY-SA 4.0. https://github.com/data-others/tract. Data were provided in part by the Human Connectome Project, WU-Minn Consortium.
 - **Z-Anatomy** visceral model (pituitary and pineal gland only), CC BY-SA 4.0. Same repository.
 - **Human Reference Atlas, male spinal cord, v1.3**, CC BY 4.0. https://github.com/hubmapconsortium/ccf-releases. Segment borders re-cut here.
 - **Brain for Blender** by Anderson Winkler, CC BY-SA 3.0. https://brainder.org/brain-for-blender. Cortex regions after Destrieux et al. 2010, NeuroImage 53:1-15. Blended, moved and simplified here.

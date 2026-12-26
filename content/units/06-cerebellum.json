@@ -24,5 +24,11 @@
     {"name": "Inferior semilunar lobule", "level": 3, "src": ["Inferior semilunar lobule"], "syn": ["crus II", "crus 2"], "ta": "5814"},
     {"name": "Gracile lobule", "level": 3, "src": ["Gracile lobule"], "ta": "5815"},
     {"name": "Biventral lobule", "level": 3, "src": ["Biventral lobule"], "syn": ["biventer lobule"], "ta": "5816"},
-    {"name": "Peduncle of flocculus", "level": 3, "src": ["Peduncle of flocculus"], "syn": ["flocculus peduncle"], "ta": "5844"}
-  ] }
+    {"name": "Peduncle of flocculus", "level": 3, "src": ["Peduncle of flocculus"], "syn": ["flocculus peduncle"], "ta": "5844"},
+    {"name": "Middle cerebellar peduncle", "level": 1, "src": ["Middle cerebellar peduncle"], "ta": "5848", "syn": ["MCP", "brachium pontis"], "path": ["Central nervous system", "Brain", "Cerebellum"]},
+    {"name": "Inferior cerebellar peduncle", "level": 2, "src": ["Inferior cerebellar peduncle"], "ta": "5850", "syn": ["ICP", "restiform body"], "path": ["Central nervous system", "Brain", "Cerebellum"]},
+    {"name": "Cerebellar nuclei", "level": 1, "src": ["Dentate nucleus", "Emboliform and globose nuclei", "Fastigial nucleus"], "ta": "5835", "syn": ["deep cerebellar nuclei"], "path": ["Central nervous system", "Brain", "Cerebellum"]},
+    {"name": "Dentate nucleus", "level": 2, "src": ["Dentate nucleus"], "ta": "5836", "syn": ["dentate"], "path": ["Central nervous system", "Brain", "Cerebellum", "Cerebellar nuclei"], "note": "Average shape and place across many scanned people, not one person."},
+    {"name": "Emboliform and globose nuclei", "level": 3, "src": ["Emboliform and globose nuclei"], "ta": ["5838", "5839"], "syn": ["interposed nuclei", "interposed nucleus", "globose and emboliform nuclei", "nucleus interpositus"], "path": ["Central nervous system", "Brain", "Cerebellum", "Cerebellar nuclei"], "taName": "Two standard terms: scans cannot tell the two apart.", "note": "Average shape and place across many scanned people, not one person."},
+    {"name": "Fastigial nucleus", "level": 3, "src": ["Fastigial nucleus"], "ta": "5840", "syn": ["fastigial"], "path": ["Central nervous system", "Brain", "Cerebellum", "Cerebellar nuclei"], "note": "Average place across 23 people. They varied a lot, so treat the position as approximate."}
+  ]}
