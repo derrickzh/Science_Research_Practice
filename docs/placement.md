@@ -22,8 +22,18 @@ Written by `npm run check:placement`. Share of points inside, or within 1.5 mm o
 | Nuclei of anterior tegmental area | Midbrain | 100% |
 | Posterior raphe nucleus | Midbrain | 100% |
 | Tegmentum of midbrain | Midbrain | 100% |
+| Reticular formation of midbrain | Midbrain | 78% |
 | Basilar part of pons | Pons | 99% |
 | Tegmentum of pons | Pons | 95% |
+| Caerulean nucleus | Pons | 100% |
+| Parabrachial nuclei | Pons | 100% |
+| Rostral pontine reticular nucleus | Pons | 100% |
+| Lateroposterior tegmental nucleus | Pons | 100% |
+| Lateral lemniscus | Midbrain, Pons | 99% |
+| Medial longitudinal fasciculus | Midbrain, Pons, Medulla oblongata | 100% |
+| Central tegmental tract | Midbrain, Pons, Medulla oblongata | 100% |
+| Posterior longitudinal fasciculus | Midbrain, Pons, Medulla oblongata, Hypothalamus, Thalamus | 100% |
+| Spinal lemniscus | Midbrain, Pons, Medulla oblongata, Hypothalamus, Thalamus | 96% |
 | Inferior olivary complex | Medulla oblongata | 100% |
 | Lateral segment of globus pallidus | Globus pallidus | 90% |
 | Medial segment of globus pallidus | Globus pallidus | 77% |

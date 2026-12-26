@@ -156,7 +156,7 @@ function PartCard({ part, close, open, data, inUnit }: { part: Part; close: () =
       </>}
       {inside.length > 0 && <><h3>Made up of</h3><p className="chips">{inside.map((p) => <button type="button" key={p.id} onClick={() => open(p)}>{p.name}</button>)}</p></>}
       {part.note && <p className="aside">{part.note}</p>}
-      {card && <p className="source">Source: <a href={card.source.url} target="_blank" rel="noreferrer">{card.source.title}</a></p>}
+      {card && <p className="source">{card.sources.length > 1 ? 'Sources: ' : 'Source: '}{card.sources.map((s, i) => <span key={s.url}>{i > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></span>)}</p>}
       {inUnit && <Button kind="main" onClick={() => go(`/practice/${next.id}/${part.id}`)}>Practice this</Button>}
     </article>
   );

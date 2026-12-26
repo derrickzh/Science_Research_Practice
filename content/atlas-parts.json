@@ -86,5 +86,15 @@
   "Medial forebrain bundle": {"tract": ["ProjectionBrainstem_MedialForebrainBundle*"], "share": 0.12},
   "Frontal forceps": {"tract": ["Commissure_CorpusCallosum_ForcepsMinor"], "mid": true, "share": 0.12},
   "Occipital forceps": {"tract": ["Commissure_CorpusCallosum_ForcepsMajor"], "mid": true, "share": 0.12},
-  "Tapetum": {"tract": ["Commissure_CorpusCallosum_Tapetum"], "mid": true, "share": 0.12}
+  "Tapetum": {"tract": ["Commissure_CorpusCallosum_Tapetum"], "mid": true, "share": 0.12},
+  "Caerulean nucleus": {"file": "aan/AAN_LC_MNI152_1mm_v2p0.nii"},
+  "Parabrachial nuclei": {"file": "aan/AAN_PBC_MNI152_1mm_v2p0.nii"},
+  "Lateroposterior tegmental nucleus": {"file": "aan/AAN_LDTg_MNI152_1mm_v2p0.nii"},
+  "Reticular formation of midbrain": {"file": "aan/AAN_mRt_MNI152_1mm_v2p0.nii"},
+  "Rostral pontine reticular nucleus": {"file": "aan/AAN_PnO_MNI152_1mm_v2p0.nii"},
+  "Lateral lemniscus": {"file": "hcp842/Lateral_Lemniscus_*.nii.gz", "z": [-40, 99]},
+  "Medial longitudinal fasciculus": {"file": "hcp842/Medial_Longitudinal_Fasciculus_*.nii.gz"},
+  "Posterior longitudinal fasciculus": {"file": "hcp842/Dorsal_Longitudinal_Fasciculus_*.nii.gz"},
+  "Central tegmental tract": {"file": "hcp842/Central_Tegmental_Tract_*.nii.gz"},
+  "Spinal lemniscus": {"file": "hcp842/Spinothalamic_Tract_*.nii.gz"}
 }

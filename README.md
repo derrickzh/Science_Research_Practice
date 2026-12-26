@@ -18,7 +18,7 @@ This opens the app in your browser. The models are already in the repository, so
 ```
 npm test                 # unit tests: answers, rounds, active time, cards
 npm run e2e              # plays full rounds in a real browser and checks every part can be seen
-npm run assets:fetch     # download the source models into raw/ (about 145 MB, only needed to rebuild)
+npm run assets:fetch     # download the source models into raw/ (about 180 MB, only needed to rebuild)
 npm run assets           # rebuild public/assets from raw/ and content/units
 npm run check:placement  # do the fitted-in parts sit inside the right structures?
 npm run check:visible    # draw every part in a real browser and count its visible pixels
@@ -41,7 +41,7 @@ Then run `npm run assets`. It stops with a list if a part has no mesh, a mesh ha
 
 See `GAPS.md` for what is missing, `DECISIONS.md` for choices made, and `docs/asset-sizes.md` for sizes.
 
-To open a unit in the app, add cards in `content/cards/<unit>.json` (one per part: `what`, `does`, `link`, `source`, `verified`) and its id to `OPEN_UNITS` in `src/data/atlas.ts`. A test fails if a part has no card. Set `verified` to `true` only after checking the text against its source.
+To open a unit in the app, add cards in `content/cards/<unit>.json` (one per part: `what`, `does`, `link`, `sources`, `verified`) and its id to `OPEN_UNITS` in `src/data/atlas.ts`. A test fails if a part has no card. Set `verified` to `true` only after checking the text against its source.
 
 ## Sources and licenses
 
@@ -50,6 +50,8 @@ To open a unit in the app, add cards in `content/cards/<unit>.json` (one per par
 - **MASSP 2.0 younger atlas** by Bazin, Alkemade, Miletic and Forstmann, CC BY 4.0. Copy from TemplateFlow.
 - **Cerebellar atlas** by Diedrichsen et al. 2009 and 2011, CC BY-NC 3.0 (non-commercial). https://github.com/DiedrichsenLab/cerebellar_atlases
 - **HCP1065 tractography atlas**, Yeh 2022, Nat Commun 13:4933, CC BY-SA 4.0. https://github.com/data-others/tract. Data were provided in part by the Human Connectome Project, WU-Minn Consortium.
+- **HCP842 tractography atlas**, Yeh et al. 2018, NeuroImage 178:57, CC BY-SA 4.0. https://zenodo.org/records/3627772.
+- **Harvard Ascending Arousal Network Atlas 2.0**, Edlow and Kinney 2023, public domain (CC0). https://doi.org/10.5061/dryad.zw3r228d2, downloaded from https://zenodo.org/records/8161638.
 - **Z-Anatomy** visceral model (pituitary and pineal gland only), CC BY-SA 4.0. Same repository.
 - **Human Reference Atlas, male spinal cord, v1.3**, CC BY 4.0. https://github.com/hubmapconsortium/ccf-releases. Segment borders re-cut here.
 - **Brain for Blender** by Anderson Winkler, CC BY-SA 3.0. https://brainder.org/brain-for-blender. Cortex regions after Destrieux et al. 2010, NeuroImage 53:1-15. Blended, moved and simplified here.

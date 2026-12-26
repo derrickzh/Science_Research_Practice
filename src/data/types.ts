@@ -12,7 +12,7 @@ export interface Part {
 export interface Unit { id: string; order: number; title: string; layer: LayerId; files: string[]; solid: string[] }
 export interface MeshInfo { unit: string; side: 'l' | 'r' | 'm'; source: string; layer: LayerId }
 export interface Atlas { units: Unit[]; parts: Part[]; meshes: Record<string, MeshInfo> }
-export interface Card { what: string; does: string; link: string; source: { title: string; url: string }; verified: boolean }
+export interface Card { what: string; does: string; link: string; sources: { title: string; url: string }[]; verified: boolean }
 
 export const LEVELS: { id: Level; name: string; hint: string }[] = [
   { id: 1, name: 'Basics', hint: 'intro course' },

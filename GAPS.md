@@ -15,6 +15,8 @@ Everything below now sits in the **one main brain**. There is no separate second
 | Periaqueductal gray, ventral tegmental area, raphe nuclei, pedunculopontine nucleus, basal nucleus, dentate gyrus, subiculum, CA1 to CA3 | MASSP 2.0, 50 people at 7 tesla |
 | Dentate, emboliform with globose, and fastigial nuclei | Diedrichsen cerebellar atlas, 23 people |
 | Medial lemniscus, middle and inferior cerebellar peduncles, and 24 more white matter tracts | HCP1065 fiber paths, 1,065 people |
+| Locus coeruleus, parabrachial nuclei, reticular formation of the midbrain, rostral pontine reticular nucleus, laterodorsal tegmental nucleus | Harvard Ascending Arousal Network Atlas 2.0 |
+| Lateral and spinal lemniscus, medial and posterior longitudinal fasciculi, central tegmental tract | HCP842 fiber paths, 842 people |
 | Spinal cord segments C1 to S5 | Main body's own cord, divided in the proportions of the Human Reference Atlas cord |
 
 ## No open source found
@@ -28,10 +30,11 @@ Everything below now sits in the **one main brain**. There is no separate second
 - **Spinal nerves one by one**, and **branches of the vagus and sympathetic trunk**. Each is one mesh.
 - **Compact and reticular parts of the substantia nigra**, separately.
 
-## A source exists, but this build could not reach it or confirm its license
+## Partly filled
 
-- **Locus coeruleus, parabrachial nuclei, reticular formation nuclei, laterodorsal tegmental nucleus:** Harvard Ascending Arousal Network Atlas 2.0 (Dryad).
-- **Lateral lemniscus, medial and posterior longitudinal fasciculi, central tegmental tract:** older HCP842 atlas (Zenodo). Its license is not stated in the copy I could reach.
+- **Reticular formation:** the midbrain part and the upper pontine nucleus are in. The lower pons and the medulla have no open model, so there is no single "reticular formation" part.
+- **Lateral lemniscus:** drawn from the lower pons up. The source path runs on into the medulla, where this tract does not go, so I cut it there.
+- **Rubrospinal tract in the brainstem:** the HCP842 atlas has a path for it, but I have not checked or added it. The spinal cord part is in unit 7.
 
 ## In a source but not quizzed
 
@@ -59,4 +62,4 @@ Everything below now sits in the **one main brain**. There is no separate second
 
 ## Content
 
-Cards exist for the deep brain and limbic unit (30). In 12 of them the text is not yet checked against the source itself, and the app says so: fornix, mamillary body, lentiform nucleus, habenula, anterior commissure, medial geniculate body, stria terminalis, stria medullaris thalami, posterior commissure, hippocampal commissure, lamina terminalis, tuber cinereum. The open textbook does not cover them, and this session could not open the papers. The other units have no cards yet.
+Cards exist for the deep brain and limbic unit (30), all checked against their sources. The other units have no cards yet.

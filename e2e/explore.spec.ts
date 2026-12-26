@@ -23,8 +23,8 @@ test('click selects without moving the camera, double-click goes closer, drag tu
   await page.getByRole('button', { name: 'Practice this' }).click(); await expect(page.getByLabel('Type Putamen')).toBeFocused();
 });
 
-test('an unverified card says so, a verified one does not', async ({ page }) => {
-  await page.goto('/#/explore/tuber-cinereum'); await expect(page.locator('.unverified')).toBeVisible(); await page.goto('/#/explore/hippocampus'); await expect(page.locator('.card h2')).toHaveText('Hippocampus'); await expect(page.locator('.unverified')).toHaveCount(0);
+test('the card shows its sources, and no unverified tag when it is verified', async ({ page }) => {
+  await page.goto('/#/explore/anterior-commissure'); await expect(page.locator('.card h2')).toHaveText('Anterior commissure'); await expect(page.locator('.source a')).toHaveCount(3); await expect(page.locator('.unverified')).toHaveCount(0);
 });
 
 test('look, level and sound are remembered', async ({ page }) => {

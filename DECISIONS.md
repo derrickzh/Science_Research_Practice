@@ -20,8 +20,11 @@
 
 **Clicking selects, double-clicking goes there.** A click on the model never moves the camera. The tree, search and links do.
 
-**Cards.** A card is marked verified only if I found each of its statements in the open textbook itself. Reading a search summary of a paper does not count.
+**Cards.** A card is marked verified only after I found its statements in the full text of the source: the OpenStax book, or an open paper listed on the card. Reading a search summary does not count. Statements about where a part sits were also checked against the model. Twelve cards were rewritten this way, because the first drafts said more than the sources did.
 
+**Last brainstem pieces.** Five nuclei come from the Harvard arousal atlas and five tracts from the HCP842 atlas. Each shape is drawn so that its volume matches the source. Dryad blocks automated downloads, so the arousal atlas comes from its authors' own copy on Zenodo.
+
+**Locus coeruleus is listed as "Caerulean nucleus"**, its name in the 2019 standard. Typing "locus coeruleus" or "LC" counts as correct. Likewise "laterodorsal tegmental nucleus" is listed as "Lateroposterior tegmental nucleus".
 
 ## Checkpoint 1, third pass: one brain, scan data, full detail
 

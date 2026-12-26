@@ -34,7 +34,7 @@ const BUDGET = {
 const CORTEX_TRIS = 100_000, WHITE_TRIS = 2_500; // per hemisphere
 const CREASE = { nerves: 85, cord: 60 };
 const cap = (max, error) => ({ max, error });
-const OVERRIDE = { 'Hippocampal commissure': cap(1800, 0.01), 'Globus pallidus': cap(2700, 0.01), 'Optic tract': cap(1500, 0.01), 'Ganglia of sympathetic trunk': cap(4500, 0.015), 'Olfactory nerve (I)': cap(3900, 0.015), 'Superior cerebellar peduncle': cap(2400, 0.01), 'Falx cerebri': cap(4800, 0.015), 'Spinal dura': cap(13500, 0.025), 'Dorsal digital branches of radial nerve': cap(4500, 0.015), 'Inferior alveolar nerve': cap(3900, 0.015),
+const OVERRIDE = { 'Spinal lemniscus': cap(3600, 0.02), 'Lateral lemniscus': cap(1800, 0.02), 'Medial longitudinal fasciculus': cap(1800, 0.02), 'Posterior longitudinal fasciculus': cap(1800, 0.02), 'Central tegmental tract': cap(2200, 0.02), 'Hippocampal commissure': cap(1800, 0.01), 'Globus pallidus': cap(2700, 0.01), 'Optic tract': cap(1500, 0.01), 'Ganglia of sympathetic trunk': cap(4500, 0.015), 'Olfactory nerve (I)': cap(3900, 0.015), 'Superior cerebellar peduncle': cap(2400, 0.01), 'Falx cerebri': cap(4800, 0.015), 'Spinal dura': cap(13500, 0.025), 'Dorsal digital branches of radial nerve': cap(4500, 0.015), 'Inferior alveolar nerve': cap(3900, 0.015),
   'BP Internal capsule': { ratio: 0.03, error: 0.02, floor: 1600 }, 'BP Interventricular foramen': { ratio: 0.15, error: 0.01, floor: 300 }, 'White matter of spinal cord': { ratio: 0.45, error: 0.006, floor: 5000 }, 'Intercostal nerves': cap(12600, 0.025), 'Vagus nerve (X)': { ratio: 0.35, error: 0.01, floor: 6000 } };
 // Cord meshes are open tubes. Cut them in the upper cervical cord and cap them, inner layers a hair higher.
 const CUT_Y = 152;

@@ -1,15 +1,22 @@
 // Structures cut straight from scan-based atlases in the standard MNI space, then warped into the main brain.
-// Allen human brain (0.5 mm), MASSP 2.0 (7 T, 50 people), the Diedrichsen cerebellar atlas and the HCP1065 fiber paths.
+// Allen human brain (0.5 mm), MASSP 2.0 (7 T, 50 people), the Diedrichsen cerebellar atlas, the HCP1065 and HCP842 fiber paths and the Harvard arousal network atlas.
 import fs from 'node:fs'; import zlib from 'node:zlib';
 const DIR = 'raw/mni', SETS = { allen: 'Allen_Human.nii.gz', massp: 'MASSP20.nii.gz', cerebellum: 'cerebellum.nii' }, FASTIGIAL = 'cerebellum-prob.nii';
 const read = (f) => { const b = fs.readFileSync(`${DIR}/${f}`); return f.endsWith('.gz') ? zlib.gunzipSync(b) : b; };
 
+/** The position of a NIfTI volume when it is stored as a rotation instead of a matrix. */
+function quaternion(b) {
+  const f = (o) => b.readFloatLE(o), [x, y, z] = [f(256), f(260), f(264)], w = Math.sqrt(Math.max(0, 1 - x * x - y * y - z * z)), s = [f(80), f(84), f(88) * (f(76) < 0 ? -1 : 1)];
+  const R = [[w * w + x * x - y * y - z * z, 2 * (x * y - w * z), 2 * (x * z + w * y)], [2 * (x * y + w * z), w * w + y * y - x * x - z * z, 2 * (y * z - w * x)], [2 * (x * z - w * y), 2 * (y * z + w * x), w * w + z * z - x * x - y * y]];
+  return R.map((r, i) => [...r.map((v, j) => v * s[j]), f(268 + i * 4)]);
+}
+
 /** NIfTI-1 label volume: { dim, data, toMni([i,j,k]) } */
 function readNifti(f) {
-  const b = read(f), dim = [42, 44, 46].map((o) => b.readInt16LE(o)), type = b.readInt16LE(70), off = b.readFloatLE(108), n = dim[0] * dim[1] * dim[2];
-  const get = { 2: (i) => b[off + i], 4: (i) => b.readInt16LE(off + i * 2), 8: (i) => b.readInt32LE(off + i * 4), 16: (i) => b.readFloatLE(off + i * 4), 256: (i) => b.readInt8(off + i) }[type]; if (!get || b.readInt16LE(254) <= 0) throw new Error(`${f}: unsupported NIfTI file`);
+  const b = read(f), dim = [42, 44, 46].map((o) => b.readInt16LE(o)), type = b.readInt16LE(70), off = b.readFloatLE(108) || 352, n = dim[0] * dim[1] * dim[2];
+  const get = { 2: (i) => b[off + i], 4: (i) => b.readInt16LE(off + i * 2), 8: (i) => b.readInt32LE(off + i * 4), 16: (i) => b.readFloatLE(off + i * 4), 256: (i) => b.readInt8(off + i) }[type]; if (!get || (b.readInt16LE(254) <= 0 && b.readInt16LE(252) <= 0)) throw new Error(`${f}: unsupported NIfTI file`);
   const data = new Uint8Array(n); for (let i = 0; i < n; i++) data[i] = get(i);
-  const m = [0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => b.readFloatLE(280 + r * 16 + c * 4)));
+  const m = b.readInt16LE(254) > 0 ? [0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => b.readFloatLE(280 + r * 16 + c * 4))) : quaternion(b);
   return { dim, data, toMni: (p) => m.map((r) => r[0] * p[0] + r[1] * p[1] + r[2] * p[2] + r[3]) };
 }
 
@@ -67,11 +74,15 @@ function fastigial() {
   for (const k of [32, 33]) { let max = 0; for (let i = 0; i < n; i++) max = Math.max(max, b[off + k * n + i]); for (let i = 0; i < n; i++) if (b[off + k * n + i] > max / 2) V.data[i] = k; }
   return V;
 }
+/** The threshold at which the smoothed shape has as much volume as the voxels it came from, so thin shapes do not shrink away. */
+const sameSize = (v, cells) => Math.max(0.12, v.filter((x) => x > 0.05).sort().at(-cells) ?? 0.12);
 /** One structure from a label volume. spec: { set, labels | l+r, blur, split } */
 export function fromLabels(spec) {
-  if (!vols.has(spec.set)) vols.set(spec.set, spec.set === 'fastigial' ? fastigial() : readNifti(SETS[spec.set])); const V = vols.get(spec.set), [X, Y, Z] = V.dim, out = [];
+  const out = [];
   for (const side of spec.mid ? ['m'] : ['l', 'r']) {
-    const want = new Set(spec.labels ?? spec[side]), ok = (i, x, y, z) => want.has(V.data[i]) && (side === 'm' || !spec.labels || (V.toMni([x, y, z])[0] < 0) === (side === 'l'));
+    const key = spec.file ? spec.file.replace('*', side.toUpperCase()) : spec.set; if (!vols.has(key)) vols.set(key, key === 'fastigial' ? fastigial() : readNifti(SETS[key] ?? key)); // file: one structure per volume, * for L or R
+    const V = vols.get(key), [X, Y, Z] = V.dim, [bottom, top] = spec.z ?? [-Infinity, Infinity];
+    const want = new Set(spec.file ? [1] : spec.labels ?? spec[side]), ok = (i, x, y, z) => want.has(V.data[i]) && (!spec.z || (V.toMni([x, y, z])[2] >= bottom && V.toMni([x, y, z])[2] <= top)) && (side === 'm' || !(spec.labels || spec.file) || (V.toMni([x, y, z])[0] < 0) === (side === 'l'));
     const h = [X, Y, Z].map((q) => new Uint32Array(q)); let n = 0;
     for (let z = 0, i = 0; z < Z; z++) for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++, i++) if (ok(i, x, y, z)) { n++; h[0][x]++; h[1][y]++; h[2][z]++; }
     if (!n) throw new Error(`no voxels for ${JSON.stringify(spec)}`);
@@ -79,8 +90,8 @@ export function fromLabels(spec) {
     const up = spec.set === 'allen' ? 1 : 2, pad = 4, d = [0, 1, 2].map((j) => (hi[j] - lo[j] + 1 + 2 * pad) * up), v = new Float32Array(d[0] * d[1] * d[2]); // 1 mm labels are blurred on a 0.5 mm grid
     for (let z = 0, i = 0; z < d[2]; z++) for (let y = 0; y < d[1]; y++) for (let x = 0; x < d[0]; x++, i++) { const q = [x, y, z].map((c, j) => Math.floor(c / up) - pad + lo[j]); if (q.every((c, j) => c >= 0 && c < V.dim[j]) && ok(q[0] + X * (q[1] + Y * q[2]), ...q)) v[i] = 1; }
     blur(v, d, spec.blur ?? (up === 1 ? 0.9 : 1.3));
-    const iso = spec.iso ?? (n * (up === 1 ? 1 : 8) < 500 ? 0.4 : 0.5); // blurring shrinks thin shapes a little
-    out.push({ ...finish(surface(v, d, iso), (p) => V.toMni(p.map((c, j) => (c + 0.5) / up - 0.5 - pad + lo[j])), side, spec.share ?? 0.2), name: `${spec.set} ${[...want].join('+')}` });
+    const iso = spec.file ? sameSize(v, n * up ** 3) : spec.iso ?? (n * (up === 1 ? 1 : 8) < 500 ? 0.4 : 0.5); // blurring shrinks thin shapes a little
+    out.push({ ...finish(surface(v, d, iso), (p) => V.toMni(p.map((c, j) => (c + 0.5) / up - 0.5 - pad + lo[j])), side, spec.share ?? 0.2), name: spec.file ?? `${spec.set} ${[...want].join('+')}` });
   }
   return out;
 }
