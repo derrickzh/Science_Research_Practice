@@ -1,0 +1,13 @@
+{ "id": "ventricles-meninges", "order": 4, "title": "Ventricles and meninges", "layer": "meninges", "model": "body", "context": [], "ghost": ["lobes-gyri", "sulci", "brainstem"],
+  "parts": [
+    { "name": "Lateral ventricle", "level": 1, "src": ["Lateral ventricle"], "syn": ["lateral ventricles"] },
+    { "name": "Third ventricle", "level": 1, "src": ["Third ventricle"], "syn": ["3rd ventricle"] },
+    { "name": "Fourth ventricle", "level": 1, "src": ["Fourth ventricle"], "syn": ["4th ventricle"] },
+    { "name": "Cerebral aqueduct", "level": 1, "src": ["Aqueduct of midbrain"], "syn": ["aqueduct of midbrain", "aqueduct of Sylvius", "Sylvian aqueduct"] },
+    { "name": "Choroid plexus", "level": 1, "src": ["Choroid plexus"], "syn": ["choroid plexus of lateral ventricle"] },
+    { "name": "Falx cerebri", "level": 1, "src": ["Falx cerebri"], "syn": ["cerebral falx"] },
+    { "name": "Tentorium cerebelli", "level": 1, "src": ["Tentorium cerebelli"], "syn": ["cerebellar tentorium"] },
+    { "name": "Septum pellucidum", "level": 2, "src": ["Septum pellucidum"] },
+    { "name": "Central canal", "focus": [147, 157.5], "thin": true, "level": 2, "src": ["Central canal", "Central canal'"], "syn": ["central canal of spinal cord"] },
+    { "name": "Spinal dura mater", "level": 2, "src": ["Spinal dura"], "syn": ["spinal dura", "dural sac", "thecal sac"] }
+  ] }
