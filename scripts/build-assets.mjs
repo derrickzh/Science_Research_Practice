@@ -8,11 +8,13 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 import { loadFbx } from './fbx.mjs';
+import { recutSegments } from './cord-segments.mjs';
+import { loadCortex } from './cortex.mjs';
 import { weld, weldWithNormals, simplify, cutAndCap, creaseNormals, mergeGeos } from './geometry.mjs';
 
 // --sizes: quick budget check. Skips the camera search and writes to a scratch folder.
 const SIZES_ONLY = process.argv.includes('--sizes');
-const FBX = 'raw/NervousSystem100.fbx', HRA = 'raw/Allen_M_Brain.glb', OUT = SIZES_ONLY ? 'raw/sizes' : 'public/assets';
+const FBX = 'raw/NervousSystem100.fbx', VISCERAL = 'raw/VisceralSystem100.fbx', HRA = ['raw/Allen_M_Brain.glb', 'raw/VH_M_Spinal_Cord.glb'], CORTEX = 'raw/cortex/pial_Destrieux_obj', BP = 'raw/bodyparts3d', OUT = SIZES_ONLY ? 'raw/sizes' : 'public/assets';
 const LIMIT = { tris: 500_000, bytes: 1.5e6 };
 const fail = (title, list) => { console.error(`\nASSET BUILD FAILED: ${title}\n  - ${list.join('\n  - ')}`); process.exit(1); };
 const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -21,31 +23,53 @@ const base = (s) => clean(s).replace(/\.[rlg]$/, '');
 
 // ---------- budgets: ratio of triangles kept, max error in cm, floor per mesh ----------
 const BUDGET = {
-  'lobes-gyri': { ratio: 0.55, error: 0.04, floor: 200 }, sulci: { ratio: 0.38, error: 0.04, floor: 130 },
   'deep-limbic': { ratio: 0.4, error: 0.02, floor: 360 }, 'ventricles-meninges': { ratio: 0.28, error: 0.03, floor: 400 },
   brainstem: { ratio: 0.28, error: 0.02, floor: 200 }, cerebellum: { ratio: 0.25, error: 0.03, floor: 450 },
   'spinal-cord': { ratio: 0.11, error: 0.015, floor: 300 }, 'cranial-nerves': { ratio: 0.13, error: 0.03, floor: 260 },
-  'brachial-plexus': { ratio: 0.2, error: 0.03, floor: 120 }, 'lumbosacral-plexus': { ratio: 0.18, error: 0.04, floor: 120 },
+  'brachial-plexus': { ratio: 0.2, error: 0.03, floor: 120 }, 'lumbosacral-plexus': { ratio: 0.155, error: 0.04, floor: 120 },
+  'cord-segments': { ratio: 0.4, error: 0.03, floor: 160 },
   'deep-nuclei': { ratio: 0.3, error: 0.025, floor: 180 },
 };
+const CORTEX_TRIS = 45_000, WHITE_TRIS = 2_500; // per hemisphere
 const CREASE = { nerves: 85, cord: 60 };
-const OVERRIDE = { 'White matter of telencephalon': { ratio: 0.045, error: 0.12, floor: 5000 }, 'White matter of spinal cord': { ratio: 0.45, error: 0.006, floor: 5000 }, 'Intercostal nerves': { ratio: 0.12, error: 0.03, floor: 2000 }, 'Vagus nerve (X)': { ratio: 0.16, error: 0.02, floor: 3000 }, 'Allen_corpus_callosum': { ratio: 0.2, error: 0.03, floor: 800 }, 'Allen_claustrum': { ratio: 0.3, error: 0.02, floor: 700 } };
+const cap = (max, error) => ({ max, error });
+const OVERRIDE = { 'Hippocampal commissure': cap(600, 0.02), 'Globus pallidus': cap(900, 0.02), 'Optic tract': cap(500, 0.02), 'Ganglia of sympathetic trunk': cap(1500, 0.03), 'Olfactory nerve (I)': cap(1300, 0.03), 'Superior cerebellar peduncle': cap(800, 0.02), 'Falx cerebri': cap(1600, 0.03), 'Spinal dura': cap(4500, 0.05), 'Dorsal digital branches of radial nerve': cap(1500, 0.03), 'Inferior alveolar nerve': cap(1300, 0.03),
+  'BP Internal capsule': { ratio: 0.03, error: 0.02, floor: 1600 }, 'BP Interventricular foramen': { ratio: 0.15, error: 0.01, floor: 300 }, 'White matter of spinal cord': { ratio: 0.45, error: 0.006, floor: 5000 }, 'Intercostal nerves': cap(4200, 0.05), 'Vagus nerve (X)': { ratio: 0.16, error: 0.02, floor: 3000 }, 'Allen_corpus_callosum': { ratio: 0.2, error: 0.03, floor: 800 }, 'Allen_claustrum': { ratio: 0.3, error: 0.02, floor: 700 } };
 // Cord meshes are open tubes. Cut them in the upper cervical cord and cap them, inner layers a hair higher.
 const CUT_Y = 152;
 const cutStep = (n) => /^White matter of spinal/.test(n) ? 0 : /horn of spinal|Lateral intermediate/.test(n) ? 0.012 : /proprius$|reticular process/.test(n) && !/^Nucleus/.test(n) ? 0.024 : /nucleus|^Nucleus|canal/i.test(n) ? 0.048 : 0.036;
 
 // ---------- 1. parse ----------
-for (const f of [FBX, HRA]) if (!fs.existsSync(f)) fail('missing raw file', [`${f} (see raw/README.md for the download link)`]);
+for (const f of [FBX, VISCERAL, ...HRA, CORTEX, BP]) if (!fs.existsSync(f)) fail('missing raw file', [`${f} (see raw/README.md for the download link)`]);
 const EXCLUDE = [
   [/^Cross Section /, 'cross-section helper'], [/^Medulla-path$/, 'path helper'], [/\.[jt]$/, 'label helper'],
-  [/^Lentiform nucleus/, 'duplicate shell around putamen and globus pallidus; the part uses those two meshes'],
+  [/^White matter of telencephalon/, 'cerebral white matter, replaced by the matching surface of the full cortex model'],
+  [/^Lentiform nucleus/, 'mislabelled: it has the shape of the internal capsule; the part uses putamen and globus pallidus'],
 ];
 const { root, restored } = loadFbx(FBX);
+// Z-Anatomy's cortex is an edited, mirrored copy of one hemisphere with pieces missing. scripts/cortex.mjs loads the original instead.
+const OLD_CORTEX = new Set(JSON.parse(fs.readFileSync('content/replaced-meshes.json')).names);
 const src = new Map(); // base name -> [{side, pos, path}]
 const excluded = {};
 const nodePath = new Map(); // base -> ancestor base names
 let rawTris = 0, rawMeshes = 0;
 const skip = (why) => { excluded[why] = (excluded[why] ?? 0) + 1; };
+// Some objects hold several structures as loose pieces. b = the piece's box, t = the triangle's centre.
+const SPLIT = {
+  'Olfactory nerve (I)': (b, t) => b.max.z - b.min.z < 2 ? 'Olfactory nerve (I)' : t.z > 4.9 ? 'Olfactory bulb' : 'Olfactory tract', // strands = nerve; the solid piece widens into the bulb at z = 4.9 cm
+  'Superior colliculus': (b) => Math.max(Math.abs(b.min.x), Math.abs(b.max.x)) > 1.2 ? 'Brachium of superior colliculus' : 'Superior colliculus',
+  'Inferior colliculus': (b) => Math.max(Math.abs(b.min.x), Math.abs(b.max.x)) > 1.2 ? 'Brachium of inferior colliculus' : 'Inferior colliculus',
+  Hypothalamus: (b) => b.max.y < 161.6 ? 'Tuber cinereum' : 'Hypothalamus',
+};
+const RELABEL = { 'Septal nuclei': 'Lamina terminalis' }; // same place and shape as the lamina terminalis, 0.2 mm from the BodyParts3D one; the septal nuclei lie above the anterior commissure
+function split(pos, rule) {
+  const { pos: wp } = weld(pos), at = new Map(), up = []; for (let i = 0; i < wp.length; i += 3) at.set([0, 1, 2].map((j) => Math.round(wp[i + j] * 1e3)).join(), i / 3), up.push(i / 3);
+  const find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, n = pos.length / 9, v = []; for (let t = 0; t < n * 3; t++) v.push(at.get([0, 1, 2].map((j) => Math.round(pos[t * 3 + j] * 1e3)).join()));
+  for (let t = 0; t < n; t++) { up[find(v[t * 3])] = find(v[t * 3 + 1]); up[find(v[t * 3 + 1])] = find(v[t * 3 + 2]); }
+  const box = new Map(), P = new THREE.Vector3(), out = {}; v.forEach((i, k) => { const r = find(i); if (!box.has(r)) box.set(r, new THREE.Box3()); box.get(r).expandByPoint(P.fromArray(pos, k * 3)); });
+  for (let t = 0; t < n; t++) { P.set(0, 0, 0); for (let k = 0; k < 9; k++) P.setComponent(k % 3, P.getComponent(k % 3) + pos[t * 9 + k] / 3); (out[rule(box.get(find(v[t * 3])), P)] ??= []).push(t); }
+  return out;
+}
 root.traverse((o) => {
   if (!o.isMesh) return;
   const name = clean(o.userData.source), n = o.geometry.attributes.position.count;
@@ -53,17 +77,18 @@ root.traverse((o) => {
   const anc = []; for (let p = o.parent; p && p !== root; p = p.parent) anc.unshift(clean(p.userData.source));
   if (anc.includes('Sense organs.g')) return skip('eye and ear (separate topic)');
   const ex = EXCLUDE.find(([re]) => re.test(name)); if (ex) return skip(ex[1]);
+  if (OLD_CORTEX.has(base(name))) return skip('cortex, replaced by the full two-hemisphere surface');
   if (!n) return skip('empty mesh');
   const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
   const pos = g.attributes.position.clone().applyMatrix4(o.matrixWorld).array;
   const nor = g.attributes.normal.clone().applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(o.matrixWorld)).array;
   if (o.matrixWorld.determinant() < 0) for (const a of [pos, nor]) for (let i = 0; i < a.length; i += 9) for (let j = 0; j < 3; j++) { const t = a[i + 3 + j]; a[i + 3 + j] = a[i + 6 + j]; a[i + 6 + j] = t; } // mirrored: fix winding
   let side = /\.r$/.test(name) ? 'r' : /\.l$/.test(name) ? 'l' : 'm';
-  const mats = Array.isArray(o.material) ? o.geometry.groups.flatMap((gr) => o.material[gr.materialIndex]?.name.startsWith('Brain') ? [[gr.start, gr.start + gr.count]] : []) : [];
-  const b = base(name);
-  if (!src.has(b)) src.set(b, []);
-  src.get(b).push({ side, pos, nor, inner: mats, name });
-  nodePath.set(b, anc.map(base));
+  const b = base(name), put = (b, pos, nor) => { if (!src.has(b)) src.set(b, []); src.get(b).push({ side, pos: Float32Array.from(pos), nor: Float32Array.from(nor), name }); nodePath.set(b, anc.map((a) => base(a).replace(/\.$/, ''))); };
+if (RELABEL[b]) return put(RELABEL[b], pos, nor);
+  if (!SPLIT[b]) return put(b, pos, nor);
+  const q = split(pos, SPLIT[b]); if (Object.keys(q).length < 2) fail('nothing to split', [name]);
+  for (const [k, tri] of Object.entries(q)) put(k, tri.flatMap((t) => [...pos.subarray(t * 9, t * 9 + 9)]), tri.flatMap((t) => [...nor.subarray(t * 9, t * 9 + 9)]));
 });
 if (restored < 800) fail('could not read original names from the FBX', [`only ${restored} restored`]);
 // Some right-hand meshes lost their suffix. Left is +x.
@@ -71,8 +96,8 @@ for (const [b, list] of src) if (list.length > 1 && list.some((m) => m.side === 
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 await MeshoptEncoder.ready; await MeshoptDecoder.ready;
-const hra = await io.read(HRA); let hraTris = 0;
-for (const node of hra.getRoot().listNodes()) {
+let hraTris = 0;
+for (const file of HRA) for (const node of (await io.read(file)).getRoot().listNodes()) {
   if (!node.getMesh()) continue;
   const m = new THREE.Matrix4().fromArray(node.getWorldMatrix()), arr = [], nrm = [], nm = new THREE.Matrix3().getNormalMatrix(m), v = new THREE.Vector3();
   for (const p of node.getMesh().listPrimitives()) {
@@ -83,9 +108,35 @@ for (const node of hra.getRoot().listNodes()) {
   const b = node.getName().replace(/_[LR]$/, ''); let sx = 0; for (let i = 0; i < arr.length; i += 3) sx += arr[i];
   if (!src.has(b)) src.set(b, []);
   // The file's own L/R tags are mirrored relative to its axes, so side comes from position (left is +x).
-  src.get(b).push({ side: /_[LR]$/.test(node.getName()) ? null : 'm', sx: sx / (arr.length / 3), pos: new Float32Array(arr), nor: new Float32Array(nrm), inner: [], name: node.getName(), hra: true });
+  src.get(b).push({ side: /_[LR]$/.test(node.getName()) ? null : 'm', sx: sx / (arr.length / 3), pos: new Float32Array(arr), nor: new Float32Array(nrm), name: node.getName(), hra: true });
 }
 for (const list of src.values()) if (list[0].hra && list.length === 2) { list.sort((a, b) => a.sx - b.sx); list[0].side = 'r'; list[1].side = 'l'; }
+
+{ // The cord is cut at CUT_Y for its cross-section. Keep what the cut removes as plain scenery, so the cord still meets the medulla.
+  const w = src.get('White matter of spinal cord')[0], pos = [], nor = [];
+  for (let t = 0; t < w.pos.length; t += 9) if (Math.max(w.pos[t + 1], w.pos[t + 4], w.pos[t + 7]) > CUT_Y) for (let k = 0; k < 9; k += 3) { const y = w.pos[t + k + 1]; pos.push(w.pos[t + k], Math.max(y, CUT_Y - 0.02), w.pos[t + k + 2]); nor.push(w.nor[t + k], w.nor[t + k + 1], w.nor[t + k + 2]); }
+  src.set('Upper cervical cord', [{ side: 'm', pos: new Float32Array(pos), nor: new Float32Array(nor), name: 'White matter of spinal cord' }]); nodePath.set('Upper cervical cord', nodePath.get('White matter of spinal cord'));
+}
+recutSegments(src);
+// The pituitary and pineal gland are filed under the viscera, in the same body space.
+loadFbx(VISCERAL).root.traverse((o) => {
+  const name = clean(o.userData.source ?? ''); if (!o.isMesh || !['Pineal gland', 'Adenohypophysis', 'Neurohypophysis'].includes(name)) return;
+  const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry).clone().applyMatrix4(o.matrixWorld);
+  src.set(name, [{ side: 'm', pos: g.attributes.position.array, nor: g.attributes.normal.array, name }]);
+});
+// BodyParts3D fills a few deep gaps. It is another body, so a fitted transform places it (see DECISIONS.md).
+const FIT = JSON.parse(fs.readFileSync('content/bodyparts-fit.json')).matrix;
+const readStl = (f) => { const b = fs.readFileSync(f), t = b.subarray(0, 400).toString('latin1'); if (t.startsWith('solid') && t.includes('facet')) return Float32Array.from([...b.toString('latin1').matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g)].flatMap((m) => [+m[1], +m[2], +m[3]])); const n = b.readUInt32LE(80), o = new Float32Array(n * 9); for (let i = 0; i < n; i++) for (let j = 0; j < 9; j++) o[i * 9 + j] = b.readFloatLE(84 + i * 50 + 12 + j * 4); return o; };
+for (const [name, ids] of [['Internal capsule', ['FMA72908', 'FMA72909']], ['Interventricular foramen', ['FMA75351']]]) {
+  const list = ids.map((id) => { const p = readStl(`${BP}/${id}.stl`), pos = new Float32Array(p.length); let sx = 0;
+    for (let i = 0; i < p.length; i += 3) { for (let j = 0; j < 3; j++) pos[i + j] = p[i] * FIT[0][j] + p[i + 1] * FIT[1][j] + p[i + 2] * FIT[2][j] + FIT[3][j]; sx += pos[i]; }
+    return { side: ids.length === 1 ? 'm' : sx > 0 ? 'l' : 'r', pos, name: id, smooth: true }; }); // side from position: some of the source's own tags are swapped
+  if (list.length === 2 && list[0].side === list[1].side) fail('side clash', [name]); src.set(`BP ${name}`, list);
+}
+// Cortex: already simplified as one surface per hemisphere, then split by region.
+const LOBE = Object.entries(JSON.parse(fs.readFileSync('content/cortex-regions.json'))).filter(([, l]) => Array.isArray(l)).flatMap(([lobe, l]) => l.map((x) => [x, lobe]));
+for (const { region, side, geo, before } of loadCortex({ tris: CORTEX_TRIS, whiteTris: WHITE_TRIS })) { if (!src.has(region)) src.set(region, []); src.get(region).push({ side, geo, before, name: region }); nodePath.set(region, ['Central nervous system', 'Brain', 'Cerebrum', 'Telencephalon']); }
+for (const [x, lobe] of LOBE) { if (!src.has(x)) fail('cortex region missing', [x]); nodePath.get(x).push(lobe); }
 
 // ---------- 2. resolve parts ----------
 const units = fs.readdirSync('content/units').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`content/units/${f}`))).sort((a, b) => a.order - b.order);
@@ -100,10 +151,17 @@ const resolve = (u, p) => {
   if (!set.size) errors.push(`${u.id} / ${p.name}: part has no mesh`);
   return [...set];
 };
+// Every name shown must be a standard term: Terminologia Anatomica 2 (numbers), or the 1998 edition (A-codes) where TA2 has none.
+const TERMS = JSON.parse(fs.readFileSync('content/terms.json')), norm = (s) => s.toLowerCase().replace(/grey/g, 'gray').replace(/fibre/g, 'fiber').replace(/\s*\[[^\]]*\]|\s*\([ivx]+\)$/g, '').replace(/[()]/g, '').trim();
+function checkTerm(u, p) {
+  const codes = [p.ta].flat(); if (!p.ta || codes.some((c) => !TERMS[c])) return errors.push(`${u.id} / ${p.name}: no valid standard term code (${p.ta})`);
+  if (!p.taName && !codes.some((c) => TERMS[c].en.split(' ; ').some((t) => norm(t) === norm(p.name)))) errors.push(`${u.id} / ${p.name}: shown name is not the standard term "${codes.map((c) => TERMS[c].en)}"`);
+}
 const home = new Map(), ids = new Set();
 for (const u of units) for (const p of u.parts) {
   p.sources = resolve(u, p); p.id = p.id ?? slug(p.name);
   if (ids.has(p.id)) errors.push(`duplicate part id ${p.id}`); ids.add(p.id);
+  checkTerm(u, p);
   if (![1, 2, 3].includes(p.level)) errors.push(`${p.id}: bad level`);
 }
 // A mesh lives in the unit where a part names it directly (most specific part wins); groups never claim.
@@ -119,17 +177,19 @@ if (errors.length) fail('parts and meshes do not match', errors);
 // ---------- 3. weld, cut, simplify ----------
 const meshes = new Map(); // id -> {id, base, side, unit, geo}
 const bySource = new Map();
-const isTract = (b, uid) => (uid === 'spinal-cord' || b === 'Central canal') && !/root of spinal|ganglion|Ganglia|Sympath|Intercostal|Cauda/.test(b);
+const smoothNormals = (g) => { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(g.pos, 3)); b.setIndex(new THREE.BufferAttribute(g.idx, 1)); b.computeVertexNormals(); return { ...g, nor: b.attributes.normal.array }; };
+const isTract = (b, uid) => b !== 'Upper cervical cord' && (uid === 'spinal-cord' || b === 'Central canal') && !/root of spinal|ganglion|Ganglia|Sympath|Intercostal|Cauda/.test(b);
 for (const [b, uid] of home) for (const m of src.get(b)) {
   const id = slug(b.replace(/^Allen_/, 'allen ')) + (m.side === 'm' ? '' : `.${m.side}`) + (b.endsWith("'") ? '-upper' : '');
   if (meshes.has(id)) fail('mesh id clash', [id]);
+  if (m.geo) { meshes.set(id, { id, base: b, side: m.side, unit: uid, layer: units.find((u) => u.id === uid).layer, geo: m.geo, before: m.before }); if (!bySource.has(b)) bySource.set(b, []); bySource.get(b).push(id); continue; }
   const tract = isTract(b, uid), bud = OVERRIDE[b] ?? BUDGET[uid];
-  let g = tract ? weld(m.pos) : weldWithNormals(m.pos, m.nor, m.hra ? 2e-3 : 1e-3); const before = m.pos.length / 9;
+  let g = tract ? weld(m.pos) : m.smooth ? smoothNormals(weld(m.pos, 2e-3)) : weldWithNormals(m.pos, m.nor, m.hra ? 2e-3 : 1e-3); const before = m.pos.length / 9;
   if (tract) { // cut first, then simplify with the rim locked, so the cross-section stays crisp
     const c = cutAndCap(g, CUT_Y + cutStep(b)); g = c.geo;
     if (!c.caps || c.open) fail('cord cut did not close', [`${b}: loops ${c.loops}, open ${c.open}, caps ${c.caps}`]);
   }
-  g = simplify(g, bud, tract);
+  g = simplify(g, bud.max ? { ratio: 0, error: bud.error, floor: bud.max } : bud, tract);
   meshes.set(id, { id, base: b, side: m.side, unit: uid, layer: units.find((u) => u.id === uid).layer, geo: g, before });
   if (!bySource.has(b)) bySource.set(b, []); bySource.get(b).push(id);
 }
@@ -171,8 +231,8 @@ for (const u of units) {
       jobs.push({ id: p.id, targets: lefts.map((m) => m.id), prefer: prefer.map((v) => v.toArray()), dirs: p.cam ? [p.cam] : null, noCore: !!p.noCore });
       view = { target: sph.center.toArray().map((v) => +v.toFixed(2)), radius: +Math.max(sph.radius * (sph.radius < 1.5 ? 1.3 : sph.radius > 4 ? 0.75 : 1), MIN_RADIUS[u.layer] ?? 0.9).toFixed(2) };
     }
-    const path = p.parent ? [p.parent] : (nodePath.get(p.sources[0]) ?? ['Allen human brain atlas']);
-    parts.push({ id: p.id, name: p.name, synonyms: p.syn ?? [], level: p.level, unit: u.id, side: paired ? 'paired' : 'midline', parentPath: path, sources: p.sources, meshes: mids, camera: view, ...(u.layer === 'nerves' || p.view === 'side' || p.thin ? { thin: true } : {}), ...(p.note ? { note: p.note } : {}) });
+    const path = p.path ? p.path : p.parent ? [p.parent] : (nodePath.get(p.sources[0]) ?? ['Allen human brain atlas']);
+    parts.push({ id: p.id, name: p.name, synonyms: p.syn ?? [], terms: [p.ta].flat().map((c) => ({ code: c, list: c[0] === 'A' ? 'TA98' : 'TA2', latin: TERMS[c].la })), level: p.level, unit: u.id, side: paired ? 'paired' : 'midline', parentPath: path, sources: p.sources, meshes: mids, camera: view, ...(u.layer === 'nerves' || p.view === 'side' || p.thin ? { thin: true } : {}), ...(p.note ? { note: p.note } : {}) });
   }
   if (!SIZES_ONLY && jobs.length) viewJobs.push({ core: (u.core ?? []).flatMap((b) => bySource.get(b)), meshes: [...new Map([...u.solid, ...jobs.flatMap((j) => j.targets.map((i) => meshes.get(i)))].map((m) => [m.id, { id: m.id, geo: m.geo }])).values()], solid: u.solid.filter((m) => !half(u) || m.side !== 'r').map((m) => m.id), right: half(u) ? u.solid.filter((m) => m.side === 'r').map((m) => m.id) : [], jobs });
 }
@@ -182,6 +242,8 @@ for (const u of units) {
     const found = await new Promise((ok, no) => { const w = new Worker(new URL('./views.mjs', import.meta.url), { workerData: j }); w.once('message', ok); w.once('error', no); });
     for (const { id, view } of found) {
       const hide = [...(view.dir[0] < -0.2 ? j.right : []), ...(j.jobs.find((q) => q.id === id).noCore ? j.core : [])];
+      const twin = (x) => x.replace(/\.([lr])$/, (_, q) => q === 'l' ? '.r' : '.l'), mine = new Set(byId.get(id).meshes);
+      view.fade = [...new Set([...view.fade, ...view.fade.map(twin).filter((x) => meshes.has(x) && !mine.has(x))])];
       Object.assign(byId.get(id).camera, view, hide.length ? { hide: [...new Set(hide)] } : {});
     }
   } };
@@ -214,16 +276,16 @@ for (const u of units) { const list = inUnits([u.id]); report.push({ title: u.ti
 
 // Overview: merged by region, outer cortex only.
 const OV = [
-  ['cortex.l', ['lobes-gyri', 'sulci'], 'l', 3600, 0.25], ['cortex.r', ['lobes-gyri', 'sulci'], 'r', 3600, 0.25], ['cerebellum', ['cerebellum'], null, 2200, 0.25],
-  ['brainstem', null, null, 900, 0.2, ['Midbrain', 'Pons', 'Medulla oblongata']], ['spinal-cord', null, null, 700, 0.1, ['White matter of spinal cord', 'Cauda equina']],
+  ['cortex.l', ['lobes-gyri', 'sulci'], 'l', 4600, 0.25], ['cortex.r', ['lobes-gyri', 'sulci'], 'r', 4600, 0.25], ['cerebellum', ['cerebellum'], null, 2200, 0.25],
+  ['brainstem', null, null, 900, 0.2, ['Midbrain', 'Pons', 'Medulla oblongata']], ['spinal-cord', null, null, 700, 0.1, ['White matter of spinal cord', 'Upper cervical cord', 'Cauda equina']],
   ['cranial-nerves', ['cranial-nerves'], null, 6000, 0.05], ['upper-limb', ['brachial-plexus'], null, 7500, 0.05], ['lower-limb', ['lumbosacral-plexus'], null, 7000, 0.06], ['trunk', null, null, 5500, 0.06, ['Intercostal nerves', 'Sympathetic trunk', 'Anterior root of spinal nerve']],
 ];
 const ov = OV.map(([id, us, side, target, error, list]) => {
   const pick = [...meshes.values()].filter((m) => (list ? list.includes(m.base) : us.includes(m.unit)) && (!side || m.side === side) && (id !== 'cranial-nerves' || m.base !== 'Meningeal branch of maxillary nerve'));
   let g;
   if (id.startsWith('cortex')) {
-    const pos = []; for (const m of pick) for (const s of src.get(m.base).filter((q) => q.side === side)) for (let i = 0; i < s.pos.length / 3; i += 3) if (!s.inner.some(([a, b]) => i >= a && i < b)) for (let j = 0; j < 9; j++) pos.push(s.pos[i * 3 + j]);
-    g = weld(pos, 0.02);
+    const m = mergeGeos(pick.map((q) => q.geo)), pos = [], nor = []; for (const i of m.idx) for (let k = 0; k < 3; k++) { pos.push(m.pos[i * 3 + k]); nor.push(m.nor[i * 3 + k]); }
+    g = weldWithNormals(pos, nor); // keeps the smooth shading of the full surface
   } else g = mergeGeos(pick.map((m) => m.geo));
   return { id, geo: simplify(g, { ratio: target / (g.idx.length / 3), error, floor: 300 }), crease: 80 };
 });

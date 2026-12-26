@@ -35,10 +35,10 @@ window.showPart = async ({ id, w = 1200, h = 800, zoom = 0.62, bg = 0x10141b, me
   const seen = count(); if (p.camera.cutHeight) return { seen, alone: seen }; scene.traverse((o) => { if (o.isMesh && o.material !== lit) o.visible = false; }); r.render(scene, cam); return { seen, alone: count() };
 };
 window.measureAll = async (ids) => { const out = []; for (const id of ids) out.push({ id, ...(await window.showPart({ id, w: 480, h: 320, measure: true })) }); return out; };
-window.showUnit = async ({ files, dir, target, radius, zoom = 1, w = 1400, h = 900, bg = 0x10141b, ghost = [], hide = [], k = 0, color = 'layer' }) => {
+window.showUnit = async ({ files, dir, target, radius, zoom = 1, w = 1400, h = 900, bg = 0x10141b, ghost = [], hide = [], k = 0, color = "layer", hideRight = false }) => {
   r.setPixelRatio(devicePixelRatio); r.setSize(w, h); const scene = new THREE.Scene(); scene.background = new THREE.Color(bg); const cam = setup(dir, target, radius, w, h, zoom); let i = 0; const box = new THREE.Box3();
   const OV = { 'cortex.l': 'cortex', 'cortex.r': 'cortex', cerebellum: 'brainstem', brainstem: 'brainstem', 'spinal-cord': 'cord' };
-  for (const f of files) (await load(f)).scene.traverse((o) => { if (!o.isMesh) return; const s = o.userData.src ?? o.parent.userData.src; if (hide.some((x) => s.startsWith(x))) return;
+  for (const f of files) (await load(f)).scene.traverse((o) => { if (!o.isMesh) return; const s = o.userData.src ?? o.parent.userData.src; if (hide.some((x) => s.startsWith(x)) || (hideRight && s.endsWith(".r"))) return;
     const c0 = new THREE.Color(LAYER[data.meshes[s]?.layer ?? OV[s] ?? 'nerves']); if (color === 'parts') { const hsl = {}; c0.setHSL(((hash(s.replace(/\.[rl]$/, '')) % 360) / 360), 0.5, 0.6); }
     const gh = ghost.includes(f); const m = grow(new THREE.MeshStandardMaterial({ color: gh ? 0x8fa0b8 : c0, roughness: 0.7, side: 2, transparent: gh, opacity: gh ? 0.08 : 1, depthWrite: !gh }), gh ? 0 : k);
     const c = new THREE.Mesh(o.geometry, m); o.updateWorldMatrix(true, false); c.applyMatrix4(o.matrixWorld); scene.add(c); box.expandByObject(c); });

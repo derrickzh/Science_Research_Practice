@@ -1,13 +1,14 @@
-{ "id": "ventricles-meninges", "order": 4, "title": "Ventricles and meninges", "layer": "meninges", "model": "body", "context": [], "ghost": ["lobes-gyri", "sulci", "brainstem"],
+{"id": "ventricles-meninges", "order": 4, "title": "Ventricles and meninges", "layer": "meninges", "model": "body", "context": [], "ghost": ["lobes-gyri", "sulci", "brainstem"],
   "parts": [
-    { "name": "Lateral ventricle", "level": 1, "src": ["Lateral ventricle"], "syn": ["lateral ventricles"] },
-    { "name": "Third ventricle", "level": 1, "src": ["Third ventricle"], "syn": ["3rd ventricle"] },
-    { "name": "Fourth ventricle", "level": 1, "src": ["Fourth ventricle"], "syn": ["4th ventricle"] },
-    { "name": "Cerebral aqueduct", "level": 1, "src": ["Aqueduct of midbrain"], "syn": ["aqueduct of midbrain", "aqueduct of Sylvius", "Sylvian aqueduct"] },
-    { "name": "Choroid plexus", "level": 1, "src": ["Choroid plexus"], "syn": ["choroid plexus of lateral ventricle"] },
-    { "name": "Falx cerebri", "level": 1, "src": ["Falx cerebri"], "syn": ["cerebral falx"] },
-    { "name": "Tentorium cerebelli", "level": 1, "src": ["Tentorium cerebelli"], "syn": ["cerebellar tentorium"] },
-    { "name": "Septum pellucidum", "level": 2, "src": ["Septum pellucidum"] },
-    { "name": "Central canal", "focus": [147, 157.5], "thin": true, "level": 2, "src": ["Central canal", "Central canal'"], "syn": ["central canal of spinal cord"] },
-    { "name": "Spinal dura mater", "level": 2, "src": ["Spinal dura"], "syn": ["spinal dura", "dural sac", "thecal sac"] }
+    {"name": "Lateral ventricle", "level": 1, "src": ["Lateral ventricle"], "syn": ["lateral ventricles"], "ta": "5639"},
+    {"name": "Third ventricle", "level": 1, "src": ["Third ventricle"], "syn": ["3rd ventricle"], "ta": "5769"},
+    {"name": "Fourth ventricle", "level": 1, "src": ["Fourth ventricle"], "syn": ["4th ventricle"], "ta": "5966"},
+    {"name": "Aqueduct of midbrain", "level": 1, "src": ["Aqueduct of midbrain"], "syn": ["cerebral aqueduct", "aqueduct of Sylvius", "Sylvian aqueduct"], "ta": "5910"},
+    {"name": "Choroid plexus of lateral ventricle", "level": 1, "src": ["Choroid plexus"], "syn": ["choroid plexus"], "ta": "5654"},
+    {"name": "Falx cerebri", "level": 1, "src": ["Falx cerebri"], "syn": ["cerebral falx"], "ta": "5374"},
+    {"name": "Tentorium cerebelli", "level": 1, "src": ["Tentorium cerebelli"], "syn": ["cerebellar tentorium"], "ta": "5375"},
+    {"name": "Septum pellucidum", "level": 2, "src": ["Septum pellucidum"], "ta": "5647"},
+    {"name": "Central canal", "focus": [147, 157.5], "thin": true, "level": 2, "src": ["Central canal", "Central canal'"], "syn": ["central canal of spinal cord"], "ta": "6127"},
+    {"name": "Spinal dura", "level": 2, "src": ["Spinal dura"], "syn": ["spinal dura mater", "dural sac", "thecal sac"], "ta": "5382"},
+    {"name": "Interventricular foramen", "level": 2, "src": ["BP Interventricular foramen"], "ta": "5641", "syn": ["foramen of Monro", "interventricular foramen of Monro", "foramina of Monro"], "path": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon", "Lateral ventricle"]}
   ] }
