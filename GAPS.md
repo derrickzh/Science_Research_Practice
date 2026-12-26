@@ -59,4 +59,4 @@ Everything below now sits in the **one main brain**. There is no separate second
 
 ## Content
 
-No cards are written yet. That starts at checkpoint 2.
+Cards exist for the deep brain and limbic unit (30). In 12 of them the text is not yet checked against the source itself, and the app says so: fornix, mamillary body, lentiform nucleus, habenula, anterior commissure, medial geniculate body, stria terminalis, stria medullaris thalami, posterior commissure, hippocampal commissure, lamina terminalis, tuber cinereum. The open textbook does not cover them, and this session could not open the papers. The other units have no cards yet.

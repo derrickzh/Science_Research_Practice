@@ -9,7 +9,7 @@
     {"name": "Olive", "level": 1, "src": ["Olive"], "syn": ["olive of medulla", "olivary body"], "ta": "5988"},
     {"name": "Crus cerebri", "level": 2, "src": ["Base of peduncle"], "syn": ["base of peduncle", "cerebral crus", "cerebral peduncle"], "ta": "5880"},
     {"name": "Tectum of midbrain", "level": 2, "src": ["Superior colliculus", "Inferior colliculus"], "syn": ["tectal plate", "quadrigeminal plate", "corpora quadrigemina", "tectum"], "ta": "5911"},
-    {"name": "Red nucleus", "level": 2, "src": ["Red nucleus"], "ta": "5898"},
+    {"name": "Red nucleus", "level": 2, "src": ["Red nucleus"], "ta": "5898", "path": ["Central nervous system", "Brain", "Brainstem", "Midbrain"]},
     {"name": "Nucleus of oculomotor nerve", "level": 2, "src": ["Nucleus of oculomotor nerve"], "syn": ["oculomotor nucleus", "CN III nucleus"], "ta": "5892"},
     {"name": "Nucleus of trochlear nerve", "level": 2, "src": ["Nucleus of trochlear nerve"], "syn": ["trochlear nucleus", "CN IV nucleus"], "ta": "5890"},
     {"name": "Nucleus of abducens nerve", "level": 2, "src": ["Nucleus of abducens nerve"], "syn": ["abducens nucleus", "CN VI nucleus"], "ta": "5941"},

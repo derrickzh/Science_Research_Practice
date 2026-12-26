@@ -4,3 +4,4 @@ raw/*
 !raw/README.md
 test-results
 playwright-report
+dist-test

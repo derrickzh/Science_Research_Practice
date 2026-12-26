@@ -17,5 +17,6 @@ Written by `npm run assets`. Do not edit.
 | deep-nuclei.glb | Nuclei of the thalamus, basal ganglia and hypothalamus | 40 | 80 | 463,004 | 140,992 | 841 KB |
 | cord-segments.glb | Spinal cord segments | 34 | 30 | 24,481 | 9,694 | 103 KB |
 | tracts.glb | White matter tracts | 25 | 46 | 2,487,656 | 258,712 | 1372 KB |
+| shell.glb | Faint brain outline | 2 | 2 | 0 | 33,908 | 162 KB |
 | overview.glb | Whole body overview | 9 | 9 | 2,398,088 | 43,341 | 252 KB |
-| **Total** | | **436** | | | **1,492,217** | **8.94 MB** |
+| **Total** | | **436** | | | **1,526,125** | **9.11 MB** |

@@ -1,11 +1,23 @@
 # NeuroAtlas
 
-A private 3D trainer for the human nervous system. Work in progress: checkpoint 1 of 6, the 3D assets. There is no app to run yet.
+A private 3D trainer for the human nervous system. Work in progress: checkpoint 2 of 6. One unit, deep brain and limbic system, can be explored and practiced; the others have their models ready.
+
+## Run it
+
+```
+npm install
+npm start
+```
+
+This opens the app in your browser. The models are already in the repository, so it needs no internet after `npm install`. Your progress is saved in that browser.
+
+![Explore](docs/checkpoints/2/3-explore-groups.png)
 
 ## Commands
 
 ```
-npm install
+npm test                 # unit tests: answers, rounds, active time, cards
+npm run e2e              # plays full rounds in a real browser and checks every part can be seen
 npm run assets:fetch     # download the source models into raw/ (about 145 MB, only needed to rebuild)
 npm run assets           # rebuild public/assets from raw/ and content/units
 npm run check:placement  # do the fitted-in parts sit inside the right structures?
@@ -28,6 +40,8 @@ Optional: `syn` (accepted answers), `note`, `path` (place in the tree), `cam` (v
 Then run `npm run assets`. It stops with a list if a part has no mesh, a mesh has no part, a name is not the standard term, two parts share a name in one unit, or a size limit is passed.
 
 See `GAPS.md` for what is missing, `DECISIONS.md` for choices made, and `docs/asset-sizes.md` for sizes.
+
+To open a unit in the app, add cards in `content/cards/<unit>.json` (one per part: `what`, `does`, `link`, `source`, `verified`) and its id to `OPEN_UNITS` in `src/data/atlas.ts`. A test fails if a part has no card. Set `verified` to `true` only after checking the text against its source.
 
 ## Sources and licenses
 

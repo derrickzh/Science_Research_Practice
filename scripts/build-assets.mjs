@@ -8,6 +8,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 import { loadFbx } from './fbx.mjs';
+import { shell } from './shell.mjs';
 import { cordSegments } from './cord-segments.mjs';
 import { loadCortex } from './cortex.mjs';
 import { weld, weldWithNormals, simplify, cutAndCap, creaseNormals, mergeGeos } from './geometry.mjs';
@@ -238,7 +239,8 @@ for (const u of units) {
       jobs.push({ id: p.id, targets: lefts.map((m) => m.id), prefer: prefer.map((v) => v.toArray()), dirs: p.cam ? [p.cam] : null, noCore: !!p.noCore });
       view = { target: sph.center.toArray().map((v) => +v.toFixed(2)), radius: +Math.max(sph.radius * (sph.radius < 1.5 ? 1.3 : sph.radius > 4 ? 0.75 : 1), MIN_RADIUS[u.layer] ?? 0.9).toFixed(2) };
     }
-    const path = p.path ? p.path : p.parent ? [p.parent] : nodePath.get(p.sources[0]);
+    const path = (p.path ? p.path : p.parent ? [p.parent] : nodePath.get(p.sources[0]))?.map((n) => n.replace(/\bfibre/g, 'fiber').replace(/\bgrey\b/g, 'gray')); // US spelling, like the names
+    if (!path?.length) fail('part has no place in the tree', [p.name]);
     parts.push({ id: p.id, name: p.name, synonyms: p.syn ?? [], terms: [p.ta].flat().map((c) => ({ code: c, list: c[0] === 'A' ? 'TA98' : 'TA2', latin: TERMS[c].la })), level: p.level, unit: u.id, side: paired ? 'paired' : 'midline', parentPath: path, sources: p.sources, meshes: mids, camera: view, ...(u.layer === 'nerves' || p.view === 'side' || p.thin ? { thin: true } : {}), ...(p.note ? { note: p.note } : {}) });
   }
   if (!SIZES_ONLY && jobs.length) viewJobs.push({ core: (u.core ?? []).flatMap((b) => bySource.get(b)), meshes: [...new Map([...u.solid, ...jobs.flatMap((j) => j.targets.map((i) => meshes.get(i)))].map((m) => [m.id, { id: m.id, geo: m.geo }])).values()], solid: u.solid.filter((m) => !half(u) || m.side !== 'r').map((m) => m.id), right: half(u) ? u.solid.filter((m) => m.side === 'r').map((m) => m.id) : [], jobs });
@@ -296,6 +298,7 @@ const ov = OV.map(([id, us, side, target, error, list]) => {
   } else g = mergeGeos(pick.map((m) => m.geo));
   return { id, geo: simplify(g, { ratio: target / (g.idx.length / 3), error, floor: 300 }), crease: 80 };
 });
+report.push({ title: 'Faint brain outline', parts: 2, before: 0, ...(await writeGlb('shell.glb', ['l', 'r'].map((side) => ({ id: `shell.${side}`, geo: smoothNormals(simplify(shell([...meshes.values()].filter((m) => m.side === side && ['lobes-gyri', 'sulci'].includes(m.unit)).map((m) => m.geo.pos)), { ratio: 0.5, error: 0.03, floor: 6000 })) })))) });
 report.push({ title: 'Whole body overview', parts: ov.length, before: Math.round(rawTris), ...(await writeGlb('overview.glb', ov)) });
 
 // ---------- 6. validate and report ----------

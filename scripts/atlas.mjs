@@ -21,14 +21,14 @@ export function toBody([mx, my, mz]) {
   return o;
 }
 
-function blur(v, [X, Y, Z], sigma) {
+export function blur(v, [X, Y, Z], sigma) {
   if (!sigma) return v; const r = Math.ceil(sigma * 2.5), k = []; let s = 0; for (let i = -r; i <= r; i++) { k.push(Math.exp(-i * i / (2 * sigma * sigma))); s += k.at(-1); }
   for (const [n, st, a, sa, b, sb] of [[X, 1, Y, X, Z, X * Y], [Y, X, X, 1, Z, X * Y], [Z, X * Y, X, 1, Y, X]]) { const line = new Float32Array(n);
     for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) { const o = i * sa + j * sb; for (let t = 0; t < n; t++) { let q = 0; for (let u = -r; u <= r; u++) { const w = t + u; if (w >= 0 && w < n) q += v[o + w * st] * k[u + r]; } line[t] = q / s; } for (let t = 0; t < n; t++) v[o + t * st] = line[t]; } }
   return v;
 }
 /** Surface nets: one vertex per crossed cell, so the surface is closed and evenly meshed. Returns grid coordinates. */
-function surface(v, [X, Y, Z], iso) {
+export function surface(v, [X, Y, Z], iso) {
   const at = (x, y, z) => v[x + X * (y + Y * z)], id = new Map(), pos = [], idx = [], key = (x, y, z) => x + X * (y + Y * z);
   const C = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], O = C.map(([a, b, d]) => a + X * (b + Y * d));
   for (let z = 0; z < Z - 1; z++) for (let y = 0; y < Y - 1; y++) for (let x = 0; x < X - 1; x++) {

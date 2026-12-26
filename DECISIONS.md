@@ -1,5 +1,28 @@
 # Decisions
 
+## Checkpoint 2: deep brain and limbic, playable
+
+**A round starts from what you have not passed.** New parts first (easiest level first), then ones missed last time, then those not seen for longest. Ten parts by default, never fewer than seven unless you are retrying misses.
+
+**What counts as passed.** Correct with no hint, no shown answer and no wrong try. In Type it, one slipped key is forgiven. A hint or a shown answer counts as not known, as you asked.
+
+**Typos.** One slip is forgiven in names of seven letters or more, and the correct spelling is shown. A slip that turns a word into another real anatomical word is never forgiven, whichever structure it belongs to. The test suite checks this against every name in the atlas.
+
+**Answers are taken as soon as the name is complete.** No Enter needed. The results screen ignores Enter for its first 0.9 seconds, so a habitual Enter does not skip it.
+
+**Keys.** `Tab` shows the answer in the answer box, as you asked, so `Shift+Tab` is the way out of the box by keyboard. `?` gives the next letter. In Find it, the arrow keys step through the structures and Enter picks one.
+
+**Find it shows the next name, not a picture.** A picture of the next target would give the answer away. Its view is also wider and off-center, so the target is not simply whatever is in the middle.
+
+**Amber means the active structure and nothing else.** Buttons are black or white. Right and wrong always come with an icon and words, and missed questions in the progress track have a dashed outline.
+
+**The faint brain is a smoothed outline.** A see-through folded cortex was unreadable, so the faint setting uses a closed, smooth shell made from the same cortex. It is scenery: it is never quizzed and cannot be clicked. The solid setting shows the real cortex.
+
+**Clicking selects, double-clicking goes there.** A click on the model never moves the camera. The tree, search and links do.
+
+**Cards.** A card is marked verified only if I found each of its statements in the open textbook itself. Reading a search summary of a paper does not count.
+
+
 ## Checkpoint 1, third pass: one brain, scan data, full detail
 
 **The deep brain is now in the main brain.** Your brief said not to merge the second brain unless the alignment is proven. It now is: I fitted standard brain space (MNI) to this brain with a smooth warp based on 24 deep shapes, 19 gyri and the cerebellum. When a structure is left out of the fit, it still lands a median 1.6 mm from its true surface. Details in `docs/alignment.md`. Units 11 and 12 are no longer separate models.
@@ -49,7 +72,7 @@
 | `Motor root of trigeminal nerve` | Motor nucleus of trigeminal nerve | A small oval inside the pons, beside that column |
 | `Superior subscapular nerve` | Superior subscapular nerve | Filed under the lumbar plexus by mistake. It is at the shoulder |
 
-**The second brain is not merged.** I did not try to align the two brains. They differ in shape, and a small error would put a nucleus in the wrong place.
+**The second brain is not merged.** *(Changed in the third pass above: everything is now fitted into one brain, with a measured error.)* I did not try to align the two brains. They differ in shape, and a small error would put a nucleus in the wrong place.
 
 **Left and right come from position, not from source labels**, because some sources tag them the wrong way round.
 
