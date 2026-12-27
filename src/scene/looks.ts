@@ -23,6 +23,10 @@ export function findLook(part: Part, unit: Unit, mark?: { target: boolean; wrong
   }
   return look;
 }
+/** Nothing lit and nothing faded, for questions about function where the place would give the answer away. */
+export const plainLook = (unit: Unit): Look => new Map(unit.solid.map((id) => [id, { kind: 'base' }]));
+/** The whole unit from its best side. */
+export const HOME_VIEW: View = { dir: [0.8, 0.32, 0.6], target: [0, 162.3, -0.4], radius: 7.2, zoom: 0.95 };
 const MIDDLE: Vec3 = [0, 162.3, -0.4];
 /** Same side as the practice view, but wider and framed toward the middle of the brain, so the target is not simply what is in the center. */
 export function findView(part: Part): View {

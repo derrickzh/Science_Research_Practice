@@ -141,7 +141,7 @@ function Tree({ parts, data, selected, visit, open }: { parts: Part[]; data: Dat
 
 // ---------- card ----------
 function PartCard({ part, close, open, data, inUnit }: { part: Part; close: () => void; open: (p: Part) => void; data: Data; inUnit: boolean }) {
-  const card = CARDS[part.id], stats = useStore((s) => s.stats[part.id]), next = MODES.find((m) => !stats?.[m.id]?.passed) ?? MODES[2]!, also = alsoKnown(part), latin = part.terms[0]?.latin;
+  const card = CARDS[part.id], stats = useStore((s) => s.stats[part.id]), next = MODES.find((m) => !stats?.[m.id]?.passed && (m.about === 'place' || card?.clues)) ?? MODES.find((m) => m.id === 'test')!, also = alsoKnown(part), latin = part.terms[0]?.latin;
   const inside = data.atlas.parts.filter((p) => p.unit === part.unit && p.id !== part.id && p.meshes.length < part.meshes.length && p.meshes.every((m) => part.meshes.includes(m)));
   return (
     <article className="card" aria-labelledby="card-title">

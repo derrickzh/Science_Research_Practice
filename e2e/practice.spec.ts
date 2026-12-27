@@ -1,22 +1,27 @@
 import { expect, lit, question, ready, spot, still, test, deep } from './app';
 
-test('Type it: a full round with the keyboard only, saved after a reload', async ({ page }) => {
+test('Fill it in: a full round with the keyboard only, saved after a reload', async ({ page }) => {
   await page.goto('/'); await ready(page);
-  await page.getByRole('button', { name: 'Start Type it' }).focus(); await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Start Fill it in' }).focus(); await page.keyboard.press('Enter');
   for (let i = 1; i <= 10; i++) {
     await expect(page.locator('.track')).toHaveAttribute('aria-label', `Question ${i} of 10`);
-    const part = await lit(page); await expect(page.getByLabel(`Type ${part.name}`)).toBeFocused(); await page.keyboard.type(part.name);
+    const part = await lit(page); await expect(page.getByLabel(/^Fill in the name/)).toBeFocused();
+    const words = part.name.split(' '); await expect(page.locator('.letters .word .given')).toHaveText(words.map((w) => w[0]!)); expect(await page.locator('.answer').innerText()).not.toContain('Also called');
+    await page.keyboard.type(i % 2 ? part.name : words.map((w) => w.slice(1)).join(''));
   }
-  await expect(page.getByRole('heading', { name: '10 of 10 typed without slips' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Go to Find it' })).toBeFocused();
-  await page.goto('/'); await page.reload(); await expect(page.getByRole('progressbar', { name: 'Type it progress' })).toHaveAttribute('aria-valuenow', '10');
+  await expect(page.getByRole('heading', { name: '10 of 10 filled in from memory' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Go to Flashcards' })).toBeFocused();
+  await page.goto('/'); await page.reload(); await expect(page.getByRole('progressbar', { name: 'Fill it in progress' })).toHaveAttribute('aria-valuenow', '10');
 });
 
-test('Type it: a wrong key does not count as progress, and a common name works too', async ({ page }) => {
+test('Fill it in: a wrong letter, a common name, a hint and a shown answer', async ({ page }) => {
   await page.goto('/#/practice/type/amygdaloid-body'); await ready(page);
   await page.keyboard.type('zam'); await expect(page.locator('.letters .typed')).toHaveText(['A', 'm']);
   await page.keyboard.type('ygdala'); await expect(page.locator('.track')).toHaveAttribute('aria-label', /Question 2/);
   await expect(page.getByRole('status')).toContainText('Amygdaloid body');
+  await page.keyboard.press('?'); await expect(page.locator('.letters .typed')).toHaveCount(2);
+  const part = await lit(page); await page.keyboard.press('Tab'); await expect(page.getByLabel(`The answer is ${part.name}. Type it.`)).toBeFocused();
+  await page.keyboard.press('Enter'); await expect(page.locator('.track')).toHaveAttribute('aria-label', /Question 3/); await expect(page.locator('.track .no')).toHaveCount(1);
 });
 
 test('Test it: a full round with the keyboard, with a hint, a shown answer, a wrong name and a typo, then retry misses', async ({ page }) => {

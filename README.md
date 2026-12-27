@@ -2,6 +2,8 @@
 
 A private 3D trainer for the human nervous system. Work in progress: checkpoint 2 of 6. One unit, deep brain and limbic system, can be explored and practiced; the others have their models ready.
 
+Six steps per unit, switching between place and function: Fill it in, Flashcards, Find it, Function quiz, Test it, Match.
+
 ## Run it
 
 ```
@@ -41,7 +43,7 @@ Then run `npm run assets`. It stops with a list if a part has no mesh, a mesh ha
 
 See `GAPS.md` for what is missing, `DECISIONS.md` for choices made, and `docs/asset-sizes.md` for sizes.
 
-To open a unit in the app, add cards in `content/cards/<unit>.json` (one per part: `what`, `does`, `link`, `sources`, `verified`) and its id to `OPEN_UNITS` in `src/data/atlas.ts`. A test fails if a part has no card. Set `verified` to `true` only after checking the text against its source.
+To open a unit in the app, add cards in `content/cards/<unit>.json` (one per part: `what`, `does`, `link`, `clues`, `sources`, `verified`) and its id to `OPEN_UNITS` in `src/data/atlas.ts`. A test fails if a part has no card. `clues` feeds the function steps: `role` (what it does), optional `harm` (what damage does), each with `fits`, the other parts the line could also describe. Set `verified` to `true` only after checking the text against its source.
 
 ## Sources and licenses
 

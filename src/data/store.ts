@@ -4,7 +4,7 @@ import type { Level } from './types';
 import type { Stats } from '../logic/rounds';
 import type { Theme } from '../scene/materials';
 
-interface Settings { theme: Theme; level: Level; muted: boolean }
+interface Settings { theme: Theme; level: Level; muted: boolean; cardFront: 'name' | 'function' }
 interface Store {
   ready: boolean; settings: Settings; stats: Stats; rounds: Round[];
   problem: string | null; // set when the browser refuses to save
@@ -20,7 +20,7 @@ const firstTheme = (): Theme => savedTheme() ?? (matchMedia('(prefers-color-sche
 export const useStore = create<Store>((set, get) => {
   const failed = (e: unknown) => { console.warn('Saving failed', e); set({ problem: 'This browser is not letting me save. Progress will be lost when you close the page.' }); };
   return {
-    ready: false, settings: { theme: firstTheme(), level: 1, muted: false }, stats: {}, rounds: [], problem: null,
+    ready: false, settings: { theme: firstTheme(), level: 1, muted: false, cardFront: 'name' }, stats: {}, rounds: [], problem: null,
     open: async () => {
       try {
         const [answers, rounds, saved] = await Promise.all([db.answers.orderBy('id').toArray(), db.rounds.orderBy('id').toArray(), db.settings.toArray()]);

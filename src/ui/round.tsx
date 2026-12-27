@@ -1,0 +1,138 @@
+// Pieces that every kind of round uses: the clock, the header, saving, feedback, the end screen.
+import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
+import { CARDS, type Data } from '../data/atlas';
+import { useStore } from '../data/store';
+import { MODES, type Mode, type Part, type Unit } from '../data/types';
+import { ActiveClock } from '../logic/clock';
+import { summary, type Finished, type Note } from '../logic/session';
+import { practiceLook } from '../scene/looks';
+import { partView } from '../scene/stage';
+import { useStage } from '../scene/Viewer';
+import { Button, clockText, Facing, go, Icon, TopControls } from './bits';
+import { play } from './sound';
+
+const now = () => Date.now();
+const ANSWERS: Record<Mode, string> = { type: 'filled in from memory', cards: 'marked as known', find: 'found first time', quiz: 'right first time', test: 'named from memory', match: 'paired first time' };
+
+/** Time spent on this round. It stops after 60 seconds without input, and while the page is hidden. */
+export function useClock(stopped: boolean) {
+  const clock = useRef(new ActiveClock()), [, redraw] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (stopped) return; const c = clock.current, touch = () => c.input(now()), hide = () => (document.hidden ? c.hide(now()) : c.input(now()));
+    touch(); const events = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'input'] as const;
+    events.forEach((e) => addEventListener(e, touch, { passive: true })); document.addEventListener('visibilitychange', hide); const t = setInterval(redraw, 500);
+    return () => { events.forEach((e) => removeEventListener(e, touch)); document.removeEventListener('visibilitychange', hide); clearInterval(t); };
+  }, [stopped]);
+  return useMemo(() => ({ read: () => clock.current.read(now()), running: () => clock.current.running(now()) }), []);
+}
+
+export type Clock = ReturnType<typeof useClock>;
+
+type Playing = Finished & { at: number; streak: number; done: boolean; nudge: number };
+/** Saves each answer as soon as it is given, and the round at the end. Plays the sounds. */
+export function useSaving(s: Playing, unit: Unit) {
+  const { answer, round } = useStore(), saved = useRef(0), { mode } = s;
+  useEffect(() => {
+    const { muted } = useStore.getState().settings;
+    for (; saved.current < s.results.length; saved.current++) { const r = s.results[saved.current]!; answer({ ...r, mode, unit: unit.id, at: now() }); if (!s.done && r.clean) play('right', muted, s.streak); }
+    if (s.done && s.parts.length) { const t = summary(s); round({ mode, unit: unit.id, at: now(), ms: t.ms, clean: t.clean, total: t.total, score: s.score }); play('end', muted); }
+  }, [s.results.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (s.nudge) play('wrong', useStore.getState().settings.muted); }, [s.nudge]);
+}
+/** Escape leaves the round. The model starts whole and turnable. */
+export function useRoundStage() {
+  const stage = useStage((q) => q.stage);
+  useEffect(() => { stage?.spread(0); stage?.setTool('rotate'); return () => stage?.setHover([]); }, [stage]);
+  useEffect(() => { const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') go('/'); }; addEventListener('keydown', esc); return () => removeEventListener('keydown', esc); }, []);
+  return stage;
+}
+
+export function RoundTop({ s, clock }: { s: Playing; clock: Clock }) {
+  return (
+    <header className="top play">
+      <Button kind="quiet" icon="close" aria-label="Leave this round" title="Leave this round (Esc). Answers so far are saved." onClick={() => go('/')} />
+      <h1>{MODES.find((m) => m.id === s.mode)!.name}</h1>
+      <ol className="track" aria-label={`Question ${s.at + 1} of ${s.parts.length}`}>{s.parts.map((p, i) => <li key={p.id} className={i === s.at ? 'here' : i > s.at ? '' : s.results[i]?.clean ? 'yes' : 'no'} />)}</ol>
+      <dl className="tally">
+        <div><dt>Score</dt><dd>{s.score}</dd></div>
+        <div><dt>Streak</dt><dd>{s.streak}</dd></div>
+        <div className={clock.running() ? '' : 'paused'}><dt>{clock.running() ? 'Time' : 'Paused'}</dt><dd>{clockText(clock.read())}</dd></div>
+      </dl>
+      <TopControls />
+    </header>
+  );
+}
+
+/** Feedback line. Right and wrong differ by icon and words, not only by color. */
+export function Message({ s, idle }: { s: { note: Note | null }; idle: string }) {
+  const n = s.note;
+  return <p className={`note ${n?.tone ?? ''}`} role="status">{n ? <><Icon name={n.tone === 'right' ? 'check' : n.tone === 'wrong' ? 'cross' : 'info'} /><span>{n.text}</span></> : <span>{idle}</span>}</p>;
+}
+
+/** Keeps the cursor in the answer box, so a round never needs the mouse. */
+export function useKeepFocus(key: unknown) {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => { ref.current?.focus({ preventScroll: true }); }, [key]);
+  useEffect(() => {
+    const back = (e: PointerEvent) => { if (!(e.target as Element).closest('button, a, input, select')) setTimeout(() => ref.current?.focus({ preventScroll: true })); };
+    addEventListener('pointerup', back); return () => removeEventListener('pointerup', back);
+  }, []);
+  return ref;
+}
+export const plainInput = { autoComplete: 'off', autoCorrect: 'off', autoCapitalize: 'none', spellCheck: false, enterKeyHint: 'next' } as const;
+
+export function Letters({ text, className }: { text: string; className: (i: number, c: string) => string }) {
+  let at = 0;
+  return <>{text.split(/(\s+)/).map((w, k) => { const from = at; at += w.length; return /^\s+$/.test(w) ? <span key={k} className={`gap ${className(from, w)}`}> </span> : <span key={k} className="word">{[...w].map((c, i) => <span key={i} className={className(from + i, c)}>{c}</span>)}</span>; })}</>;
+}
+
+/** A small picture of one structure, lit. */
+export function Snapshot({ part, unit, ready, label }: { part: Part; unit: Unit; ready: boolean; label: string }) {
+  const ref = useRef<HTMLCanvasElement>(null), stage = useStage((s) => s.stage), theme = useStore((s) => s.settings.theme);
+  useEffect(() => {
+    if (!stage || !ready) return;
+    const t = setTimeout(() => ref.current?.getContext('2d')?.putImageData(stage.snapshot(practiceLook(part, unit), partView(part.camera, 0.8), 240, 160), 0, 0), 60);
+    return () => clearTimeout(t);
+  }, [part, unit, stage, ready, theme]);
+  return <canvas ref={ref} width={240} height={160} role="img" aria-label={label} />;
+}
+export const Aside = ({ title, children }: { title: string; children: ReactNode }) => <aside className="next"><h2>{title}</h2>{children}</aside>;
+
+/** Fastest finished match with this many pairs, this one included. */
+function useBest(s: Finished, unit: Unit) {
+  const rounds = useStore((q) => q.rounds), mine = summary(s);
+  return Math.min(mine.ms, ...rounds.filter((r) => r.mode === s.mode && r.unit === unit.id && r.total === mine.total).map((r) => r.ms));
+}
+
+export function End({ s, data, unit, again }: { s: Finished; data: Data; unit: Unit; again: (parts?: Part[]) => void }) {
+  const t = summary(s), stage = useStage((q) => q.stage), theme = useStore((q) => q.settings.theme), [show, setShow] = useState<Part | null>(t.missed[0] ?? null);
+  const after = MODES[MODES.findIndex((m) => m.id === s.mode) + 1];
+  useEffect(() => { if (stage) stage.paint(practiceLook(show ?? s.parts.at(-1)!, unit)); }, [stage, show, unit, theme, s.parts]);
+  useEffect(() => { if (stage) stage.view(partView((show ?? s.parts.at(-1)!).camera, 0.5)); }, [stage, show, s.parts]);
+  // The name is taken as soon as it is complete, so an Enter out of habit lands here. Let the result be seen first.
+  useEffect(() => { const since = performance.now(), stop = (e: KeyboardEvent) => { if (e.key === 'Enter' && performance.now() - since < 900) { e.preventDefault(); e.stopPropagation(); } }; addEventListener('keydown', stop, true); return () => removeEventListener('keydown', stop, true); }, []);
+  const about = MODES.find((m) => m.id === s.mode)!.about, best = useBest(s, unit);
+  return (
+    <>
+      <header className="top play"><Button kind="quiet" icon="close" aria-label="Back to the unit" onClick={() => go('/')} /><h1>{MODES.find((m) => m.id === s.mode)!.name}</h1><TopControls /></header>
+      <section className="side end" aria-labelledby="end-title">
+        <h2 id="end-title" tabIndex={-1}><strong>{t.clean} of {t.total}</strong> {ANSWERS[s.mode]}</h2>
+        <dl className="facts">
+          <div><dt>Accuracy</dt><dd>{t.accuracy}%</dd></div><div><dt>Time</dt><dd>{clockText(t.ms)}</dd></div><div><dt>Score</dt><dd>{s.score}</dd></div>{s.mode === 'match' ? <div><dt>Best time, {t.total} pairs</dt><dd>{clockText(best)}</dd></div> : <div><dt>Best streak</dt><dd>{s.best}</dd></div>}
+        </dl>
+        <div className="actions">
+          {t.missed.length > 0 && <Button kind="main" autoFocus onClick={() => again(t.missed)}>{s.mode === 'cards' ? 'Go over these again' : 'Retry misses'}</Button>}
+          {!t.missed.length && after && <Button kind="main" autoFocus onClick={() => go(`/practice/${after.id}`)}>Go to {after.name}</Button>}
+          <Button autoFocus={!t.missed.length && !after} onClick={() => again()}>Another round</Button>
+          <Button onClick={() => go('/')}>Back to the unit</Button>
+        </div>
+        {t.missed.length > 0 && <>
+          <h3>{s.mode === 'cards' ? 'Still learning' : 'Missed'}</h3>
+          <ul className="missed">{t.missed.map((p) => <li key={p.id}><button type="button" aria-pressed={p.id === show?.id} onClick={() => setShow(p)}><Icon name="cross" />{p.name}</button></li>)}</ul>
+        </>}
+        {show && <p className="aside">Lit on the model: {data.part.get(show.id)!.name}{about === 'function' && <span className="told">{CARDS[show.id]!.does}</span>}</p>}
+      </section>
+      <div className="over"><Facing /></div>
+    </>
+  );
+}

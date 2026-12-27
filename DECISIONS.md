@@ -1,10 +1,26 @@
 # Decisions
 
+## Fill it in, and the function steps
+
+**Fill it in replaces Type it.** You asked for blanks with only the first letter of each word, instead of a faint name to copy. The letters already shown can be typed or skipped. Because the name is now hidden, this step has a hint and "show answer", and a round only counts a part when you filled it in without them. Parts passed in the old version still count.
+
+**Test it is unchanged.** It gives only the very first letter of the whole name, and does not check letter by letter.
+
+**Function steps sit between the place steps:** Fill it in, Flashcards, Find it, Function quiz, Test it, Match. Each keeps its own progress, so knowing a name is never counted as knowing a function. This brings part of the function mode from checkpoint 5 forward; answering by clicking the model and the pathways are still to come there.
+
+- **Flashcards:** a card must be flipped before you can say you know it.
+- **Function quiz:** starts with four choices. After a right answer, the same part comes back in a harder form, up to typing the name from memory, sometimes from what happens when it is damaged.
+- **Match:** six pairs, timed. A retry is filled up to six, because one or two pairs would answer themselves.
+
+**No trick questions.** Every quiz line is taken from a checked card and lists the other structures it could also describe. Those are never offered as wrong answers, and typing one is not a mistake.
+
+**Lentiform nucleus is not in the function steps.** The name describes a shape, not a function.
+
 ## Checkpoint 2: deep brain and limbic, playable
 
 **A round starts from what you have not passed.** New parts first (easiest level first), then ones missed last time, then those not seen for longest. Ten parts by default, never fewer than seven unless you are retrying misses.
 
-**What counts as passed.** Correct with no hint, no shown answer and no wrong try. In Type it, one slipped key is forgiven. A hint or a shown answer counts as not known, as you asked.
+**What counts as passed.** Correct with no hint, no shown answer and no wrong try. In Fill it in, one slipped key is forgiven. A hint or a shown answer counts as not known, as you asked.
 
 **Typos.** One slip is forgiven in names of seven letters or more, and the correct spelling is shown. A slip that turns a word into another real anatomical word is never forgiven, whichever structure it belongs to. The test suite checks this against every name in the atlas.
 

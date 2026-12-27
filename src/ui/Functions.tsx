@@ -1,0 +1,154 @@
+// The steps about what each structure does: flashcards, function quiz and match.
+import { useCallback, useEffect, useReducer, useState } from 'react';
+import { alsoKnown, CARDS, poolFor, type Data } from '../data/atlas';
+import { useStore } from '../data/store';
+import type { Mode, Part, Unit } from '../data/types';
+import { ask, deckStep, matchStep, pickPairs, quizStep, startDeck, startMatch, startQuiz, type DeckAction, type MatchAction, type QuizAction } from '../logic/functions';
+import { pickRound } from '../logic/rounds';
+import { given } from '../logic/session';
+import { HOME_VIEW, plainLook, practiceLook } from '../scene/looks';
+import { partView } from '../scene/stage';
+import { useFiles, useStage } from '../scene/Viewer';
+import { Button, Facing, Icon } from './bits';
+import { Aside, End, Letters, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving } from './round';
+
+interface RoundProps { data: Data; unit: Unit; parts: Part[]; ready: boolean; again: (parts?: Part[]) => void }
+
+export function FunctionRound({ data, unit, mode, focus }: { data: Data; unit: Unit; mode: Mode; focus: string | null }) {
+  const level = useStore((s) => s.settings.level), ready = useFiles(unit.files), first = focus ? data.part.get(focus) : undefined;
+  const pick = useCallback((retry?: Part[]) => {
+    const { stats } = useStore.getState(), pool = poolFor(data, unit, level, mode), lead = retry ?? (first && CARDS[first.id]?.clues ? [first] : []);
+    if (mode === 'match') return pickPairs(pool, CARDS, stats, lead); // a match with one or two pairs would answer itself
+    if (retry) return retry;
+    const round = pickRound(pool, stats, mode); return lead.length ? [...lead, ...round.filter((p) => p !== lead[0])].slice(0, Math.max(7, round.length)) : round;
+  }, [data, unit, level, mode, first]);
+  const [round, setRound] = useState(() => ({ n: 0, parts: pick() }));
+  const Kind = mode === 'cards' ? Flashcards : mode === 'quiz' ? QuizRound : MatchRound;
+  return <Kind key={round.n} data={data} unit={unit} parts={round.parts} ready={ready} again={(parts) => setRound({ n: round.n + 1, parts: pick(parts) })} />;
+}
+
+/** Lights one structure and turns to it, or shows the whole unit when there is nothing to give away. */
+function useLit(part: Part | null, unit: Unit, ready: boolean, stop: boolean) {
+  const stage = useStage((s) => s.stage), theme = useStore((s) => s.settings.theme);
+  useEffect(() => { if (stage && ready && !stop) stage.paint(part ? practiceLook(part, unit) : plainLook(unit)); }, [stage, part, unit, ready, stop, theme]);
+  useEffect(() => { if (stage && ready && !stop) stage.view(part ? partView(part.camera) : HOME_VIEW, true); }, [stage, part, ready, stop]);
+}
+const onButton = (e: KeyboardEvent) => e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ');
+
+// ---------- flashcards ----------
+function Flashcards({ data, unit, parts, ready, again }: RoundProps) {
+  const [s, send] = useReducer(deckStep, null, () => startDeck(parts)), clock = useClock(s.done), front = useStore((q) => q.settings.cardFront), set = useStore((q) => q.set);
+  const part = s.parts[s.at]!, card = CARDS[part.id]!, also = alsoKnown(part), byName = front === 'name';
+  useRoundStage(); useSaving(s, unit); useLit(byName || s.flipped ? part : null, unit, ready, s.done);
+  const act = useCallback((a: 'flip' | 'know' | 'again') => send(a === 'flip' ? { do: 'flip' } : { do: 'mark', known: a === 'know', ms: clock.read() } satisfies DeckAction), [clock]);
+  useEffect(() => {
+    if (s.done) return;
+    const key = (e: KeyboardEvent) => {
+      if (onButton(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+      const a = ({ ' ': 'flip', Enter: 'flip', ArrowUp: 'flip', ArrowDown: 'flip', ArrowLeft: 'again', ArrowRight: 'know' } as const)[e.key]; if (a) { e.preventDefault(); act(a); }
+    };
+    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+  }, [s.done, act]);
+  if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
+  return (
+    <>
+      <RoundTop s={s} clock={clock} />
+      <section className="side deck" aria-label="Flashcard">
+        <button type="button" key={`${s.at}${s.flipped}`} className={`flash ${s.flipped ? 'back' : ''}`} onClick={() => act('flip')}>
+          {!s.flipped && (byName ? <><strong>{part.name}</strong><span className="soft">What does it do?</span></> : <><span className="fact">{card.clues!.role.text}</span><span className="soft">Which structure is this?</span></>)}
+          {s.flipped && <><strong>{part.name}</strong>{also.length > 0 && <span className="soft">Also called {also.join(' or ')}</span>}<b>What it does</b><span>{card.does}</span><b>Why it matters</b><span>{card.link}</span></>}
+        </button>
+        {s.flipped ? <div className="sort"><Button onClick={() => act('again')}><kbd>←</kbd>Still learning</Button><Button kind="main" onClick={() => act('know')}>Know it<kbd>→</kbd></Button></div>
+          : <Button kind="main" className="wide" onClick={() => act('flip')}>Flip<kbd>Space</kbd></Button>}
+        <Button kind="quiet" onClick={() => set({ cardFront: byName ? 'function' : 'name' })}>{byName ? 'Show the function first' : 'Show the name first'}</Button>
+      </section>
+      <div className="over"><Facing /></div>
+    </>
+  );
+}
+
+// ---------- function quiz ----------
+function QuizRound({ data, unit, parts, ready, again }: RoundProps) {
+  const level = useStore((q) => q.settings.level);
+  const [s, send] = useReducer((q: ReturnType<typeof startQuiz>, a: QuizAction) => quizStep(q, a, data.judge), null, () => { const pool = poolFor(data, unit, level, 'quiz'), { stats } = useStore.getState(); return startQuiz(parts.map((p) => ask(p, pool, CARDS, stats))); });
+  const clock = useClock(s.done), q = s.questions[s.at]!, open = s.picked === null && !s.revealed, before = s.at > 0 ? s.parts[s.at - 1]! : null, { read } = clock;
+  useRoundStage(); useSaving(s, unit); useLit(q.kind === 'what' || !open ? q.part : null, unit, ready, s.done);
+  useEffect(() => {
+    if (s.done || q.kind === 'write') return;
+    const key = (e: KeyboardEvent) => {
+      if (onButton(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+      const option = q.options[Number(e.key) - 1];
+      if (option && open) { e.preventDefault(); send({ do: 'pick', partId: option.id, ms: read() }); }
+      if (e.key === 'Enter' && !open) { e.preventDefault(); send({ do: 'next', ms: read() }); }
+      if (e.key === 'Tab' && !e.shiftKey && open && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); send({ do: 'reveal' }); }
+    };
+    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+  }, [s.done, q, open, read]);
+  if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
+  const idle = !open ? 'Here is the answer.' : q.kind === 'what' ? 'What does this structure do?' : 'Which structure is this about?';
+  return (
+    <>
+      <RoundTop s={s} clock={clock} />
+      <section className="answer quiz" aria-label="Your answer">
+        <div className="ask">
+          <Message s={s} idle={idle} />
+          <p className={q.kind === 'what' ? 'letters find' : 'clue'}>{q.kind === 'what' ? q.part.name : q.clue.text}</p>
+          {q.kind === 'write' ? <WriteBox key={s.at} s={s} send={send} read={read} /> : (
+            <div className="options">
+              {q.options.map((p, i) => {
+                const mark = open ? '' : p.id === q.part.id ? 'yes' : p.id === s.picked ? 'no' : 'rest';
+                return <button key={p.id} type="button" className={`option ${mark}`} disabled={!open} onClick={(e) => { e.currentTarget.blur(); send({ do: 'pick', partId: p.id, ms: read() }); }}>{mark === 'yes' ? <Icon name="check" /> : mark === 'no' ? <Icon name="cross" /> : <kbd>{i + 1}</kbd>}<span>{q.kind === 'what' ? CARDS[p.id]!.clues!.role.text : p.name}</span></button>;
+              })}
+            </div>
+          )}
+          {q.kind !== 'write' && <div className="entry">{open ? <Button onClick={(e) => { e.currentTarget.blur(); send({ do: 'reveal' }); }}>Show answer<kbd>Tab</kbd></Button> : <Button kind="main" autoFocus onClick={() => send({ do: 'next', ms: read() })}>Next<kbd>Enter</kbd></Button>}</div>}
+        </div>
+        {before && <Aside title="Last answer"><Snapshot part={before} unit={unit} ready={ready} label={`Where the ${before.name} is`} /><p>{before.name}</p></Aside>}
+      </section>
+      <div className="over"><Facing /></div>
+    </>
+  );
+}
+
+function WriteBox({ s, send, read }: { s: ReturnType<typeof startQuiz>; send: (a: QuizAction) => void; read: () => number }) {
+  const ref = useKeepFocus(s.at), { name } = s.questions[s.at]!.part;
+  const key = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') { e.preventDefault(); send({ do: 'submit', ms: read() }); }
+    else if (e.key === 'Tab' && !e.shiftKey && !s.revealed) { e.preventDefault(); send({ do: 'reveal' }); }
+  };
+  const back = (f: () => void) => () => { f(); ref.current?.focus({ preventScroll: true }); };
+  return (
+    <>
+      <p className={`letters blanks ${s.revealed ? 'shown' : ''}`} aria-label={s.revealed ? name : `First letters: ${name.split(' ').map((w) => w[0]).join(', ')}`}><Letters text={name} className={(i) => (s.revealed || given(name, i) ? 'typed' : 'blank')} /></p>
+      <div className="entry">
+        <input key={s.nudge} className={s.nudge ? 'shake' : ''} ref={ref} autoFocus {...plainInput} aria-label="Name of the structure" placeholder="Type the name" value={s.text} onChange={(e) => send({ do: 'text', text: e.target.value, ms: read() })} onKeyDown={key} />
+        <Button kind="main" onClick={back(() => send({ do: 'submit', ms: read() }))}>{s.revealed && !s.text ? 'Next' : 'Check'}<kbd>Enter</kbd></Button>
+        <Button disabled={s.revealed} onClick={back(() => send({ do: 'reveal' }))}>Show answer<kbd>Tab</kbd></Button>
+      </div>
+    </>
+  );
+}
+
+// ---------- match ----------
+function MatchRound({ data, unit, parts, ready, again }: RoundProps) {
+  const [s, send] = useReducer(matchStep, null, () => startMatch(parts)), clock = useClock(s.done), last = s.gone.at(-1);
+  useRoundStage(); useSaving(s, unit); useLit(data.part.get(s.name ?? last ?? '') ?? null, unit, ready, s.done);
+  if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
+  const tile = (kind: MatchAction['do'], p: Part) => {
+    const gone = s.gone.includes(p.id);
+    return <li key={p.id}><button type="button" className="tile" aria-pressed={s[kind] === p.id} aria-disabled={gone} onClick={() => send({ do: kind, partId: p.id, ms: clock.read() })}>{gone && <Icon name="check" />}<span>{kind === 'name' ? p.name : CARDS[p.id]!.clues!.role.text}</span></button></li>;
+  };
+  return (
+    <>
+      <RoundTop s={s} clock={clock} />
+      <section className="side match" aria-label="Match names and functions">
+        <Message s={s} idle="Choose a name, then what it does." />
+        <div key={s.nudge} className={`pairs ${s.nudge ? 'shake' : ''}`}>
+          <ul aria-label="Names">{s.names.map((p) => tile('name', p))}</ul>
+          <ul aria-label="Functions">{s.functions.map((p) => tile('fn', p))}</ul>
+        </div>
+      </section>
+      <div className="over"><Facing /></div>
+    </>
+  );
+}

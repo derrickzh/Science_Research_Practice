@@ -1,9 +1,10 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { loadAtlas, OPEN_UNITS, type Data } from './data/atlas';
 import { useStore } from './data/store';
-import type { Mode } from './data/types';
+import { MODES } from './data/types';
 import { useStage, Viewer } from './scene/Viewer';
 import { Explore } from './ui/Explore';
+import { FunctionRound } from './ui/Functions';
 import { Practice } from './ui/Practice';
 import { UnitScreen } from './ui/UnitScreen';
 
@@ -19,13 +20,13 @@ export function App() {
   if (error) return <p className="empty" role="alert">{error}</p>;
   if (!data) return <p className="empty">Loading the brain…</p>;
   const unit = data.unit.get(OPEN_UNITS[0]!)!, screen = route[0] === 'explore' || route[0] === 'practice' ? route[0] : 'unit';
-  const mode: Mode = route[1] === 'find' || route[1] === 'test' ? route[1] : 'type';
+  const mode = MODES.find((m) => m.id === route[1]) ?? MODES[0]!, Round = mode.about === 'function' ? FunctionRound : Practice;
   return (
     <main className="app" data-screen={screen}>
       <Viewer meshes={data.atlas.meshes} label={`3D model: ${unit.title}`} />
       {ready && screen === 'unit' && <UnitScreen data={data} unit={unit} />}
       {ready && screen === 'explore' && <Explore data={data} unit={unit} partId={route[1] ?? null} />}
-      {ready && screen === 'practice' && <Practice key={`${mode}/${route[2] ?? ''}`} data={data} unit={unit} mode={mode} focus={route[2] ?? null} />}
+      {ready && screen === 'practice' && <Round key={`${mode.id}/${route[2] ?? ''}`} data={data} unit={unit} mode={mode.id} focus={route[2] ?? null} />}
       {(problem || failed) && <p className="alert" role="alert">{failed ?? problem}</p>}
     </main>
   );
