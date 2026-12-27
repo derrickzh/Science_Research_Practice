@@ -1,0 +1,18 @@
+[
+  {"id":"lateral-ventricle","seen":24504,"share":0.94,"find":19039,"findShare":0.94},
+  {"id":"third-ventricle","seen":19123,"share":1,"find":13197,"findShare":1},
+  {"id":"fourth-ventricle","seen":12082,"share":1,"find":13896,"findShare":1},
+  {"id":"aqueduct-of-midbrain","seen":2910,"share":0.88,"find":1076,"findShare":0.7},
+  {"id":"choroid-plexus-of-lateral-ventricle","seen":7741,"share":0.91,"find":5816,"findShare":0.9},
+  {"id":"falx-cerebri","seen":54114,"share":1,"find":45840,"findShare":1},
+  {"id":"tentorium-cerebelli","seen":45271,"share":0.74,"find":39356,"findShare":0.73},
+  {"id":"septum-pellucidum","seen":11157,"share":0.99,"find":6641,"findShare":0.99},
+  {"id":"central-canal","seen":1451,"share":1,"find":665,"findShare":1},
+  {"id":"spinal-dura","seen":5536,"share":1,"find":1435,"findShare":1},
+  {"id":"interventricular-foramen","seen":3591,"share":1,"find":1257,"findShare":0.98},
+  {"id":"frontal-horn","seen":22812,"share":1,"find":9453,"findShare":0.97},
+  {"id":"body-of-lateral-ventricle","seen":17427,"share":0.7,"find":9789,"findShare":0.68},
+  {"id":"occipital-horn","seen":5624,"share":1,"find":2370,"findShare":0.7},
+  {"id":"temporal-horn","seen":16794,"share":0.93,"find":14887,"findShare":0.9},
+  {"id":"atrium-of-lateral-ventricle","seen":21654,"share":1,"find":11296,"findShare":0.96}
+]

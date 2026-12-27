@@ -9,7 +9,7 @@ import { Materials, type Paint, type Theme } from './materials';
 
 CameraControls.install({ THREE });
 
-interface Entry { id: string; mesh: THREE.Mesh; pre: THREE.Mesh; center: THREE.Vector3; box: THREE.Box3; layer: string; paint: Paint | null }
+interface Entry { id: string; mesh: THREE.Mesh; pre: THREE.Mesh; center: THREE.Vector3; box: THREE.Box3; file: string; layer: string; paint: Paint | null }
 export type Look = Map<string, Paint>;
 export interface View { dir: [number, number, number]; target: [number, number, number]; radius: number; zoom?: number }
 export interface Label { id: string; x: number; y: number }
@@ -25,7 +25,7 @@ export class Stage {
   readonly controls: CameraControls;
   look: Look = new Map(); private hover: string[] = []; private apart = 0;
   private lights: { hemi: THREE.HemisphereLight; key: THREE.DirectionalLight };
-  private last: View | null = null; private pad = { right: 0, bottom: 0 }; private moved = false;
+  private last: ((aspect: number) => View) | null = null; private middles = new Map<string, THREE.Vector3>(); private pad = { right: 0, bottom: 0 }; private moved = false;
   private frameHooks = new Set<() => void>(); private restHooks = new Set<() => void>();
   private ray = new THREE.Raycaster();
   frames = 0; reducedMotion = false;
@@ -50,7 +50,7 @@ export class Stage {
   // ---------- frame ----------
   tick(delta: number) {
     this.frames++;
-    const moving = this.controls.update(Math.min(delta, 0.05));
+    const moving = this.controls.update(Math.min(delta, 0.1));
     this.lightsFollow();
     this.frameHooks.forEach((f) => f());
     if (moving) this.invalidate();
@@ -70,20 +70,20 @@ export class Stage {
     return p;
   }
   private async read(file: string) {
-    const gltf = await this.loader.parseAsync(await model(file), ''), shell = file === 'shell';
+    const gltf = await this.loader.parseAsync(await model(file), ''), shell = file === 'shell', body = file === 'overview', all = new THREE.Box3();
     gltf.scene.updateMatrixWorld(true);
     gltf.scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
-      const id: string = o.userData.src ?? o.parent?.userData.src;
+      const src: string = o.userData.src ?? o.parent?.userData.src ?? o.name ?? '', id = body ? `body/${src || o.parent?.name}` : src;
       if (this.entries.has(id)) return;
       const geo = bake(o.geometry as THREE.BufferGeometry, o.matrixWorld);
       geo.computeBoundingBox();
       const mesh = new THREE.Mesh(geo), pre = new THREE.Mesh(geo, this.materials.depthOnly), box = geo.boundingBox!;
       mesh.name = id; mesh.raycast = acceleratedRaycast; mesh.visible = false; pre.visible = false; pre.raycast = () => {};
-      mesh.add(pre); this.scene.add(mesh);
-      this.entries.set(id, { id, mesh, pre, center: box.getCenter(new THREE.Vector3()), box, layer: shell ? 'cortex' : this.meshes[id]?.layer ?? 'deep', paint: null });
+      mesh.add(pre); this.scene.add(mesh); all.union(box);
+      this.entries.set(id, { id, mesh, pre, center: box.getCenter(new THREE.Vector3()), box, file, layer: shell ? 'cortex' : body ? (/(limb|trunk)$/.test(id) ? 'nerves' : 'body') : this.meshes[id]?.layer ?? 'deep', paint: null });
     });
-    this.spread(this.apart); this.repaint();
+    this.middles.set(file, all.getCenter(new THREE.Vector3())); this.spread(this.apart); this.repaint();
   }
   has(id: string) { return this.entries.has(id); }
 
@@ -111,7 +111,11 @@ export class Stage {
   // ---------- pull apart ----------
   spread(amount: number) {
     this.apart = amount;
-    for (const e of this.entries.values()) { if (e.box.max.y < 150 || e.id.startsWith('shell')) continue; e.mesh.position.copy(e.center).sub(BRAIN).multiplyScalar(amount * 1.4); }
+    for (const e of this.entries.values()) {
+      if (e.layer === 'body' || e.id.includes('/') || e.id.startsWith('shell')) continue;
+      const brain = e.box.max.y >= 150 && e.layer !== 'cord', from = brain ? BRAIN : this.middles.get(e.file)!; // long nerves move less, or they would leave the picture
+      e.mesh.position.copy(e.center).sub(from).multiplyScalar(amount * (brain ? 1.4 : e.layer === 'nerves' ? 0.35 : 0.8));
+    }
     this.invalidate();
   }
 
@@ -127,9 +131,20 @@ export class Stage {
     const target = new THREE.Vector3(...v.target);
     return { target, position: target.clone().addScaledVector(d.normalize(), this.distance(v, aspect)) };
   }
-  view(v: View, animate = true) {
-    this.last = v; this.moved = false;
-    const { target: t, position: p } = this.place(v, this.camera.aspect);
+  view(v: View, animate = true) { this.go(() => v, animate); }
+  /** Frame these meshes from one side, as large as the picture allows. They must have been loaded. */
+  fit(ids: string[], dir: View['dir'], animate = true, zoom = 0.86) { this.go((aspect) => this.around(ids, dir, aspect, zoom), animate); }
+  private around(ids: string[], dir: View['dir'], aspect: number, zoom: number): View {
+    const cam = new THREE.PerspectiveCamera(), d = new THREE.Vector3(...dir).normalize(), box = new THREE.Box3(), v = new THREE.Vector3();
+    cam.position.copy(d); cam.lookAt(0, 0, 0); const turn = cam.quaternion.clone().invert(); // measured across the line of sight, on the shapes themselves and not on their boxes
+    for (const id of ids) { const e = this.entries.get(id), pos = e?.mesh.geometry.getAttribute('position'); if (!pos) continue; for (let i = 0; i < pos.count; i += Math.max(1, Math.floor(pos.count / 300))) box.expandByPoint(v.fromBufferAttribute(pos, i).applyQuaternion(turn)); }
+    if (box.isEmpty()) return { dir, target: BRAIN.toArray(), radius: 8 };
+    const c = box.getCenter(new THREE.Vector3()), s = box.getSize(v).multiplyScalar(0.5), tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2)), far = Math.max(s.y, s.x / aspect) / tan / zoom + s.z;
+    return { dir, target: c.applyQuaternion(turn.invert()).toArray(), radius: far * Math.sin(THREE.MathUtils.degToRad(FOV / 2)) * Math.min(1, aspect) };
+  }
+  private go(last: (aspect: number) => View, animate: boolean) {
+    this.last = last; this.moved = false;
+    const { target: t, position: p } = this.place(last(this.camera.aspect), this.camera.aspect);
     void this.controls.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, animate && !this.reducedMotion);
     if (!animate || this.reducedMotion) { this.controls.update(0); this.lightsFollow(); }
     this.invalidate();
@@ -142,7 +157,7 @@ export class Stage {
     this.invalidate();
   }
   /** After the canvas changes size: frame the same thing again, unless I have moved the camera myself. */
-  refit() { this.applyInset(); if (this.last && !this.moved) this.view(this.last, false); this.invalidate(); }
+  refit() { this.applyInset(); if (this.last && !this.moved) this.go(this.last, false); this.invalidate(); }
   turn(azimuth: number, polar: number) { this.moved = true; void this.controls.rotate(azimuth, polar, !this.reducedMotion); this.invalidate(); }
   zoomBy(f: number) { this.moved = true; void this.controls.dollyTo(this.controls.distance * f, !this.reducedMotion); this.invalidate(); }
   /** Where the camera stands, in words. */
@@ -228,4 +243,4 @@ function bake(src: THREE.BufferGeometry, m: THREE.Matrix4) {
 }
 
 /** Small parts keep some surroundings for orientation; large ones may fill the frame. */
-export const partView = (c: PartCamera, zoom = Math.min(0.92, 0.6 + Math.max(0, c.radius - 1.8) * 0.12)): View => ({ dir: c.dir, target: c.target, radius: c.radius, zoom });
+export const partView = (c: PartCamera, zoom = Math.min(0.92, 0.75 + Math.max(0, c.radius - 1.8) * 0.06)): View => ({ dir: c.dir, target: c.target, radius: c.radius, zoom });

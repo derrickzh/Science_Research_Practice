@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import raw from '../content/cards/deep-limbic.json';
+import { CARDS, poolFor, spareFor } from '../src/data/atlas';
+import type { Level } from '../src/data/types';
 import { makeJudge } from '../src/logic/answers';
 import { alike, ask, deckStep, matchStep, PAIRS, pickPairs, quizStep, startDeck, startMatch, startQuiz, type Cards, type Question, type Quiz, type QuizAction } from '../src/logic/functions';
 import type { Stats } from '../src/logic/rounds';
 import { atlas, deep, part, seeded } from './helpers';
-const cards = raw as Cards, judge = makeJudge(atlas.parts), pools = [1, 2, 3].map((l) => deep.filter((p) => p.level <= l && cards[p.id]!.clues));
+const cards: Cards = CARDS, judge = makeJudge(atlas.parts), pools = [1, 2, 3].map((l) => deep.filter((p) => p.level <= l && cards[p.id]!.clues));
+const everywhere = atlas.units.flatMap((u) => ([1, 2, 3] as Level[]).map((l) => ({ name: `${u.id}, level ${l}`, pool: poolFor({ atlas }, u, l, 'quiz'), spare: spareFor({ atlas }, u, l) })));
 const passed = (n: number): Stats => Object.fromEntries(deep.map((p) => [p.id, { quiz: { tries: n, passed: n, lastPassed: true, lastAt: 1 } }]));
 
 describe('flashcards', () => {
@@ -21,10 +23,10 @@ describe('function quiz', () => {
     const kinds = (n: number) => new Set(Array.from({ length: 60 }, (_, i) => ask(pools[0]![i % pools[0]!.length]!, pools[0]!, cards, passed(n), seeded(i * 97 + 1)).kind));
     expect(kinds(0)).toEqual(new Set(['what', 'which'])); expect(kinds(1)).toEqual(new Set(['which', 'write'])); expect(kinds(2)).toEqual(new Set(['write']));
   });
-  it('every choice question has four options with only one right answer, at every level', () => {
-    for (const pool of pools) for (const p of pool) for (let i = 0; i < 40; i++) {
-      const q = ask(p, pool, cards, passed(i % 2), seeded(i * 131 + 7)); if (q.kind === 'write') continue;
-      expect(q.options, p.id).toHaveLength(4); expect(new Set(q.options).size).toBe(4); expect(q.options).toContain(p);
+  it.each(everywhere)('$name: every choice question has several options and only one right answer', ({ pool, spare }) => {
+    for (const p of pool) for (let i = 0; i < 24; i++) {
+      const q = ask(p, pool, cards, passed(i % 2), seeded(i * 131 + 7), spare); if (q.kind === 'write') continue;
+      expect(q.options.length, `${p.id} ${q.kind} ${q.clue.text}`).toBe(4); expect(new Set(q.options).size).toBe(4); expect(q.options).toContain(p);
       for (const o of q.options) if (o !== p) { expect(q.clue.fits).not.toContain(o.id); if (q.kind === 'what') expect(alike(cards, p.id, o.id)).toBe(false); }
     }
   });
@@ -42,8 +44,8 @@ describe('function quiz', () => {
 });
 
 describe('match', () => {
-  it('never puts two functions side by side that could be mixed up', () => { for (const pool of pools) for (let i = 0; i < 200; i++) { const list = pickPairs(pool, cards, {}, [], seeded(i * 31 + 3)); expect(list).toHaveLength(PAIRS); for (const a of list) for (const b of list) if (a !== b) expect(alike(cards, a.id, b.id)).toBe(false); } });
-  it('brings in every structure sooner or later', () => { for (const pool of pools) { let stats: Stats = {}; for (let i = 0; i < 12; i++) for (const p of pickPairs(pool, cards, stats, [], seeded(i + 1))) stats = { ...stats, [p.id]: { match: { tries: 1, passed: 1, lastPassed: true, lastAt: i } } }; expect(pool.filter((p) => !stats[p.id])).toEqual([]); } });
+  it.each(everywhere)('$name: a board never holds two functions that could be mixed up', ({ pool, spare }) => { for (let i = 0; i < 60; i++) { const list = pickPairs(pool, cards, {}, [], seeded(i * 31 + 3), spare); expect(list.length).toBeGreaterThanOrEqual(3); for (const a of list) for (const b of list) if (a !== b) { expect(alike(cards, a.id, b.id), `${a.id} / ${b.id}`).toBe(false); expect(cards[a.id]!.clues!.role.text).not.toBe(cards[b.id]!.clues!.role.text); } } });
+  it.each(everywhere)('$name: every structure comes up sooner or later', ({ pool, spare }) => { let stats: Stats = {}; for (let i = 0; i < 40; i++) for (const p of pickPairs(pool, cards, stats, [], seeded(i + 1), spare)) stats = { ...stats, [p.id]: { match: { tries: 1, passed: 1, lastPassed: true, lastAt: i } } }; expect(pool.filter((p) => !stats[p.id]).map((p) => p.id)).toEqual([]); });
   it('fills a retry up with other pairs', () => { const list = pickPairs(pools[0]!, cards, {}, [part('fornix')]); expect(list[0]!.id).toBe('fornix'); expect(list).toHaveLength(PAIRS); });
   it('a right pair leaves, a wrong one counts against both', () => {
     const [a, b, c] = [part('fornix'), part('thalamus'), part('pineal-gland')]; let s = startMatch([a!, b!, c!]);

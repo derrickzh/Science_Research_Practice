@@ -1,0 +1,50 @@
+{
+  "about": "Color groups for the Groups button in Explore. The first group that fits a mesh wins. under: names in the anatomy tree. parts: every mesh of these parts.",
+  "units": {
+    "lobes-gyri": [
+      { "name": "Frontal lobe", "under": ["Frontal lobe"] }, { "name": "Parietal lobe", "under": ["Parietal lobe"] }, { "name": "Temporal lobe", "under": ["Temporal lobe"] },
+      { "name": "Occipital lobe", "under": ["Occipital lobe"] }, { "name": "Insula", "under": ["Insula"] }, { "name": "Limbic lobe", "under": ["Limbic lobe"] }, { "name": "Between lobes", "under": ["Interlobar sulci"] }
+    ],
+    "sulci": "lobes-gyri",
+    "deep-limbic": [
+      { "name": "Hypothalamus and pituitary", "under": ["Hypothalamus"] }, { "name": "White matter", "under": ["White matter of telencephalon", "White matter of diencephalon"] }, { "name": "Corpus striatum", "under": ["Corpus striatum"] },
+      { "name": "Limbic lobe and amygdala", "under": ["Limbic lobe", "Basal forebrain"] }, { "name": "Diencephalon", "under": ["Diencephalon"] }
+    ],
+    "ventricles-meninges": [
+      { "name": "Ventricles and channels", "parts": ["lateral-ventricle", "third-ventricle", "fourth-ventricle", "aqueduct-of-midbrain", "interventricular-foramen", "central-canal"] },
+      { "name": "Dura", "under": ["Dura"] }, { "name": "Choroid plexus", "parts": ["choroid-plexus-of-lateral-ventricle"] }
+    ],
+    "brainstem": [{ "name": "Midbrain", "under": ["Midbrain"] }, { "name": "Pons", "under": ["Pons"], "parts": ["sensory-nuclei-of-trigeminal-nerve", "motor-nucleus-of-trigeminal-nerve"] }, { "name": "Medulla oblongata", "under": ["Medulla oblongata"] }],
+    "cerebellum": [
+      { "name": "Deep nuclei", "parts": ["cerebellar-nuclei"] }, { "name": "Peduncles", "parts": ["superior-cerebellar-peduncle", "middle-cerebellar-peduncle", "inferior-cerebellar-peduncle"] },
+      { "name": "Flocculonodular lobe", "parts": ["flocculonodular-lobe"] }, { "name": "Anterior lobe", "parts": ["anterior-lobe-of-cerebellum"] }, { "name": "Posterior lobe", "parts": ["posterior-lobe-of-cerebellum"] }
+    ],
+    "spinal-cord": [{ "name": "Gray matter", "under": ["Gray matter of spinal cord"] }, { "name": "White matter", "under": ["White matter of spinal cord"] }, { "name": "Roots and nerves", "under": ["Peripheral nervous system"] }],
+    "cranial-nerves": [
+      { "name": "Senses only", "parts": ["olfactory-nerve", "olfactory-bulb", "olfactory-tract", "optic-nerve", "vestibulocochlear-nerve"] },
+      { "name": "Movement only", "parts": ["oculomotor-nerve", "trochlear-nerve", "abducens-nerve", "accessory-nerve", "hypoglossal-nerve"] },
+      { "name": "Both", "parts": ["trigeminal-nerve", "facial-nerve", "glossopharyngeal-nerve", "vagus-nerve"], "under": ["Trigeminal nerve (V)", "Facial nerve (VII)"] }
+    ],
+    "brachial-plexus": [
+      { "name": "Median nerve", "parts": ["median-nerve"], "under": ["Median nerve"] }, { "name": "Ulnar nerve", "parts": ["ulnar-nerve"], "under": ["Ulnar nerve"] }, { "name": "Radial nerve", "parts": ["radial-nerve"], "under": ["Radial nerve"] },
+      { "name": "Musculocutaneous nerve", "parts": ["musculocutaneous-nerve"], "under": ["Musculocutaneous nerve"] }, { "name": "Axillary nerve", "parts": ["axillary-nerve"], "under": ["Axillary nerve"] }, { "name": "Plexus and small branches", "under": ["Brachial plexus"] }
+    ],
+    "lumbosacral-plexus": [
+      { "name": "Tibial nerve", "parts": ["tibial-nerve"], "under": ["Tibial nerve"] }, { "name": "Common fibular nerve", "parts": ["common-fibular-nerve"], "under": ["Common fibular nerve"] }, { "name": "Femoral nerve", "parts": ["femoral-nerve"], "under": ["Femoral nerve"] },
+      { "name": "Obturator nerve", "parts": ["obturator-nerve"], "under": ["Obturator nerve"] }, { "name": "Other branches", "under": ["Spinal nerves"] }
+    ],
+    "deep-nuclei": [
+      { "name": "Thalamus", "under": ["Thalamus"] }, { "name": "Hypothalamus", "under": ["Hypothalamus"] }, { "name": "Subthalamus", "under": ["Subthalamus"] }, { "name": "Corpus striatum", "under": ["Corpus striatum"] },
+      { "name": "Amygdala", "under": ["Amygdaloid body"] }, { "name": "Hippocampus", "under": ["Limbic lobe"] }, { "name": "Basal forebrain and claustrum", "under": ["Telencephalon"] }
+    ],
+    "cord-segments": [
+      { "name": "Cervical", "parts": ["cervical-part-of-spinal-cord"] }, { "name": "Thoracic", "parts": ["thoracic-part-of-spinal-cord"] }, { "name": "Lumbar", "parts": ["lumbar-part-of-spinal-cord"] }, { "name": "Sacral", "parts": ["sacral-part-of-spinal-cord"] }
+    ],
+    "tracts": [
+      { "name": "Within one hemisphere", "parts": ["arcuate-fasciculus", "superior-longitudinal-fasciculus", "cingulum", "uncinate-fasciculus-of-cerebrum", "inferior-longitudinal-fasciculus", "inferior-occipitofrontal-fasciculus", "vertical-occipital-fasciculi"] },
+      { "name": "Between the hemispheres", "parts": ["frontal-forceps", "occipital-forceps", "tapetum"] },
+      { "name": "Between cortex and lower levels", "parts": ["corticospinal-fibers", "corticonuclear-fibers", "corticopontine-fibers", "anterior-thalamic-radiation", "central-thalamic-radiation", "posterior-thalamic-radiation", "optic-radiation", "acoustic-radiation"] },
+      { "name": "Deep and brainstem pathways", "under": ["Central nervous system"] }
+    ]
+  }
+}

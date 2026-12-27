@@ -1,32 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { alsoKnown, CARDS, partsOf, type Data } from '../data/atlas';
+import { alsoKnown, CARDS, partsOf, placeIn, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import { LEVELS, MODES, type LayerId, type Part, type Unit } from '../data/types';
-import { normalize } from '../logic/answers';
-import { DEFAULT_LAYERS, exploreLook, filesFor, groupOf, LAYERS, legend, partOfMesh, type Layers, type Strength } from '../scene/looks';
-import { partView, type View } from '../scene/stage';
+import { exploreLook, filesFor, homeDir, homeMeshes, LAYERS, layersFor, legend, partOfMesh, type Layers, type Strength } from '../scene/looks';
+import { partView } from '../scene/stage';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, go, Icon, TopControls, Wordmark } from './bits';
-
-const home = (l: Layers): View => {
-  const dir: View['dir'] = [0.8, 0.32, 0.6];
-  if (l.nerves !== 'off') return { dir: [0.25, 0.05, 1], target: [0, 88, 0], radius: 88 };
-  if (l.cord !== 'off') return { dir, target: [0, 134, -3], radius: 38 };
-  return l.cortex !== 'off' || l.brainstem !== 'off' || l.meninges !== 'off' ? { dir, target: [0, 162, -0.6], radius: 8.6, zoom: 1.05 } : { dir, target: [0, 162.3, -0.4], radius: 5.6 };
-};
-const deepHome: View = { dir: [0.8, 0.32, 0.6], target: [0, 162.3, -0.4], radius: 6.4 };
+import { Found, SearchBox, useSearch } from './search';
 
 export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId: string | null }) {
   const stage = useStage((s) => s.stage), { theme } = useStore((s) => s.settings);
-  const [layers, setLayers] = useState<Layers>(DEFAULT_LAYERS), [hidden, setHidden] = useState<Set<string>>(new Set()), [isolated, setIsolated] = useState<Part | null>(null);
+  const [layers, setLayers] = useState<Layers>(() => layersFor(unit)), [hidden, setHidden] = useState<Set<string>>(new Set()), [isolated, setIsolated] = useState<Part | null>(null);
   const [focused, setFocused] = useState(!!partId), [byGroup, setByGroup] = useState(false), [labels, setLabels] = useState(false), [apart, setApart] = useState(0), [panning, setPanning] = useState(false);
   const [open, setOpen] = useState<'' | 'layers' | 'tree'>('');
-  const loaded = useFiles(useMemo(() => filesFor(layers), [layers]));
-  const parts = useMemo(() => partsOf(data, unit), [data, unit]), selected = (partId && data.part.get(partId)) || null;
+  const loaded = useFiles(useMemo(() => filesFor(layers, unit), [layers, unit]));
+  const own = useFiles(unit.files), here = useCallback((p?: string) => `/explore/${unit.id}${p ? `/${p}` : ''}`, [unit]), selected = (partId && data.part.get(partId)) || null;
   const clicked = useRef<string | null>(null); // selected by clicking the model, so the camera stays put
   const aim = useRef<{ part: Part | null; x: number; t: number }>({ part: null, x: 0, t: 0 }); // what the last single click hit, and where
 
-  const look = useMemo(() => exploreLook(data.atlas, { layers, selected, focused, hidden, isolated, byGroup }, theme), [data, layers, selected, focused, hidden, isolated, byGroup, theme]);
+  const look = useMemo(() => exploreLook(data.atlas, unit, { layers, selected, focused, hidden, isolated, byGroup }, theme), [data, unit, layers, selected, focused, hidden, isolated, byGroup, theme]);
   useEffect(() => { stage?.paint(look); }, [stage, look]);
   useEffect(() => { stage?.spread(apart); }, [stage, apart]);
   useEffect(() => { stage?.setTool(panning ? 'pan' : 'rotate'); }, [stage, panning]);
@@ -35,27 +27,31 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
     if (!stage || partId === clicked.current) return; clicked.current = null;
     if (selected) { setFocused(true); setIsolated(null); setHidden((h) => new Set([...h].filter((m) => !selected.meshes.includes(m)))); stage.view(partView(selected.camera, 0.42)); }
   }, [stage, partId, selected]);
-  useEffect(() => { if (stage && !selected) stage.view(deepHome); }, [stage]); // eslint-disable-line react-hooks/exhaustive-deps
+  const whole = useCallback(() => stage?.fit(homeMeshes(data.atlas, unit), homeDir(unit), true, 0.84), [stage, data, unit]);
+  useEffect(() => { if (own && !selected) whole(); }, [own, whole]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Turning on a layer that reaches far beyond the unit steps back to take it in.
+  const [wide, setWide] = useState<LayerId | null>(null);
+  useEffect(() => { if (wide && loaded && stage) { setWide(null); stage.fit([...look].filter(([id]) => !id.startsWith('shell')).map(([id]) => id), homeDir(unit)); } }, [wide, loaded, stage, look, unit]);
   useEffect(() => {
     if (!stage) return; const card = document.querySelector<HTMLElement>('.card'), view = document.querySelector<HTMLElement>('.view')!, small = view.clientWidth < 750;
     // A click must not move the picture under the pointer, unless what was clicked is now behind the card.
     if (card && !small && selected && clicked.current === selected.id && aim.current.x < card.getBoundingClientRect().left) return;
-    const fit = () => stage.inset(card && !small ? card.offsetWidth + 12 : 0, card && small ? card.offsetHeight + 60 : 0); fit();
+    const fit = () => stage.inset(card && !small ? card.offsetWidth + 12 : 0, card && small ? card.offsetHeight + 60 : 60); fit();
     const o = new ResizeObserver(fit); o.observe(view); return () => o.disconnect();
   }, [stage, selected]);
   useEffect(() => () => stage?.inset(0, 0), [stage]);
 
-  const visit = useCallback((p: Part) => { setOpen(''); clicked.current = null; if (p.id === partId) { setFocused(true); stage?.view(partView(p.camera, 0.42)); } else go(`/explore/${p.id}`); }, [stage, partId]);
-  const reset = useCallback(() => { setHidden(new Set()); setIsolated(null); setFocused(false); setApart(0); setPanning(false); go('/explore'); stage?.view(home({ ...layers, cortex: layers.cortex === 'faint' ? 'off' : layers.cortex })); }, [stage, layers]);
-  const hide = useCallback(() => { if (selected) { setHidden((h) => new Set([...h, ...selected.meshes])); setIsolated(null); go('/explore'); } }, [selected]);
+  const visit = useCallback((p: Part) => { setOpen(''); clicked.current = null; if (p.id === partId && p.unit === unit.id) { setFocused(true); stage?.view(partView(p.camera, 0.42)); } else go(`/explore/${p.unit}/${p.id}`); }, [stage, partId, unit]);
+  const reset = useCallback(() => { setHidden(new Set()); setIsolated(null); setFocused(false); setApart(0); setPanning(false); go(here()); whole(); }, [whole, here]);
+  const hide = useCallback(() => { if (selected) { setHidden((h) => new Set([...h, ...selected.meshes])); setIsolated(null); go(here()); } }, [selected, here]);
   const isolate = useCallback(() => { if (isolated) setIsolated(null); else if (selected) { setIsolated(selected); stage?.view(partView(selected.camera, 0.42)); } }, [selected, isolated, stage]);
-  const setLayer = (id: LayerId, v: Strength) => { const next = { ...layers, [id]: v }; setLayers(next); if (id === 'nerves' || id === 'cord') stage?.view(home(next)); };
+  const setLayer = (id: LayerId, v: Strength) => { setLayers({ ...layers, [id]: v }); if (id !== unit.layer && v !== 'off' && (id === 'nerves' || id === 'cord')) setWide(id); };
 
   useEffect(() => {
     if (!stage) return; const el = document.querySelector<HTMLCanvasElement>('.view canvas')!; let down: [number, number] | null = null;
     const at = (e: MouseEvent) => { const id = stage.pick(e.clientX, e.clientY); return id ? partOfMesh(data.atlas, id) : null; };
     const press = (e: PointerEvent) => { down = [e.clientX, e.clientY]; };
-    const lift = (e: PointerEvent) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; down = null; const p = at(e); if (e.timeStamp - aim.current.t < 500 && Math.abs(e.clientX - aim.current.x) < 8) return; aim.current = { part: p, x: e.clientX, t: e.timeStamp }; if (p?.id === selected?.id) return; clicked.current = p?.id ?? null; setFocused(false); go(p ? `/explore/${p.id}` : '/explore'); };
+    const lift = (e: PointerEvent) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; down = null; const p = at(e); if (e.timeStamp - aim.current.t < 500 && Math.abs(e.clientX - aim.current.x) < 8) return; aim.current = { part: p, x: e.clientX, t: e.timeStamp }; if (p?.id === selected?.id) return; clicked.current = p?.id ?? null; setFocused(false); go(here(p?.id)); };
     const twice = () => { if (aim.current.part) visit(aim.current.part); };
     const move = (e: PointerEvent) => { if (e.buttons || e.pointerType === 'touch') return; const p = at(e); stage.setHover(p?.meshes ?? []); el.style.cursor = p ? 'pointer' : ''; el.title = p?.name ?? ''; };
     const leave = () => stage.setHover([]);
@@ -63,27 +59,27 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
       if (e.target instanceof HTMLInputElement && e.target.type !== 'range') return; if (e.metaKey || e.ctrlKey || e.altKey) return;
       const inTree = (e.target as Element).closest?.('.tree'), onSlider = e.target instanceof HTMLInputElement, turn = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] }[e.key] as [number, number] | undefined;
       if (turn && !inTree && !onSlider) { e.preventDefault(); return stage.turn(...turn); }
-      const act: Record<string, () => void> = { r: reset, h: hide, i: isolate, l: () => setLabels((v) => !v), g: () => setByGroup((v) => !v), p: () => setPanning((v) => !v), '+': () => stage.zoomBy(0.8), '=': () => stage.zoomBy(0.8), '-': () => stage.zoomBy(1.25), Escape: () => (selected || isolated ? (setIsolated(null), setFocused(false), go('/explore')) : go('/')) };
+      const act: Record<string, () => void> = { r: reset, h: hide, i: isolate, l: () => setLabels((v) => !v), g: () => setByGroup((v) => !v), p: () => setPanning((v) => !v), '+': () => stage.zoomBy(0.8), '=': () => stage.zoomBy(0.8), '-': () => stage.zoomBy(1.25), Escape: () => (selected || isolated ? (setIsolated(null), setFocused(false), go(here())) : go(`/unit/${unit.id}`)) };
       const f = act[e.key]; if (f) { e.preventDefault(); f(); }
     };
     el.addEventListener('pointerdown', press); el.addEventListener('pointerup', lift); el.addEventListener('dblclick', twice); el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave); addEventListener('keydown', key);
     return () => { el.style.cursor = ''; el.title = ''; el.removeEventListener('pointerdown', press); el.removeEventListener('pointerup', lift); el.removeEventListener('dblclick', twice); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); removeEventListener('keydown', key); };
-  }, [stage, data, selected, isolated, visit, reset, hide, isolate]);
+  }, [stage, data, unit, here, selected, isolated, visit, reset, hide, isolate]);
 
   const changed = hidden.size > 0 || !!isolated;
   return (
     <>
       <header className="top"><Wordmark />
-        <nav className="crumbs" aria-label="Where this is"><a href="#/">{unit.title}</a>{selected && selected.parentPath.slice(3).filter((n) => n !== selected.name).map((n) => <span key={n}>{n}</span>)}{selected && <b aria-current="page">{selected.name}</b>}</nav>
+        <nav className="crumbs" aria-label="Where this is"><a href="#/">All units</a><a className="stay" href={`#/unit/${unit.id}`}>{unit.title}</a>{selected && placeIn(data, selected).map((n) => <span key={n}>{n}</span>)}{selected && <b aria-current="page">{selected.name}</b>}</nav>
         <TopControls /></header>
-      <Tree parts={parts} data={data} selected={selected} visit={visit} open={open === 'tree'} />
+      <Tree unit={unit} data={data} selected={selected} visit={visit} open={open === 'tree'} />
       <div className="over">
         <Facing />
-        {byGroup && <ul className="legend">{legend(theme).filter((g) => parts.some((p) => groupOf(p)?.name === g.name)).map((g) => <li key={g.name}><i style={{ background: g.color }} />{g.name}</li>)}</ul>}
+        {byGroup && <ul className="legend">{legend(data.atlas, unit, theme).map((g) => <li key={g.name}><i style={{ background: g.color }} />{g.name}</li>)}</ul>}
         {!loaded && <p className="busy" role="status">Loading layers…</p>}
       </div>
       {labels && <Labels parts={isolated ? [isolated] : data.atlas.parts} look={look} data={data} selected={selected} apart={apart} />}
-      {selected && <PartCard part={selected} close={() => { setFocused(false); go('/explore'); }} open={visit} data={data} inUnit={selected.unit === unit.id} />}
+      {selected && <PartCard part={selected} close={() => { setFocused(false); go(here()); }} open={visit} data={data} inUnit={selected.unit === unit.id} />}
       {open === 'layers' && (
         <div className="layers" role="group" aria-label="Layers">
           {LAYERS.map((l) => (
@@ -111,29 +107,31 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
 
 // ---------- tree ----------
 interface Node { name: string; part?: Part; kids: Node[] }
-function grow(parts: Part[]): Node[] {
+function grow(data: Data, parts: Part[]): Node[] {
   const root: Node = { name: '', kids: [] };
   const child = (n: Node, name: string) => { let k = n.kids.find((q) => q.name === name); if (!k) { k = { name, kids: [] }; n.kids.push(k); } return k; };
-  for (const p of parts) child(p.parentPath.slice(3).filter((n) => n !== p.name).reduce(child, root), p.name).part = p;
+  for (const p of parts) child(placeIn(data, p).reduce(child, root), p.name).part = p;
   return root.kids;
 }
-function Tree({ parts, data, selected, visit, open }: { parts: Part[]; data: Data; selected: Part | null; visit: (p: Part) => void; open: boolean }) {
-  const [query, setQuery] = useState(''), box = useRef<HTMLInputElement>(null), list = useRef<HTMLDivElement>(null), stats = useStore((s) => s.stats);
-  const nodes = useMemo(() => grow(parts), [parts]), q = normalize(query);
-  const found = q ? parts.filter((p) => data.judge.names.get(p.id)!.some((n) => n.key.includes(q))) : [];
-  useEffect(() => { const f = (e: KeyboardEvent) => { if (e.key === '/' && !(e.target instanceof HTMLInputElement && e.target.type !== 'range')) { e.preventDefault(); box.current?.focus(); box.current?.select(); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
+/** Every unit, with the parts of the open one, or the results of a search through all of them. */
+function Tree({ unit, data, selected, visit, open }: { unit: Unit; data: Data; selected: Part | null; visit: (p: Part) => void; open: boolean }) {
+  const list = useRef<HTMLDivElement>(null), stats = useStore((s) => s.stats), search = useSearch(data, unit), [shown, setShown] = useState<Set<string>>(() => new Set([unit.id]));
+  const trees = useMemo(() => new Map([...shown].map((id) => [id, grow(data, partsOf(data, { id }))])), [data, shown]);
   useEffect(() => { list.current?.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' }); }, [selected]);
   const walk = (e: React.KeyboardEvent) => {
     const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault();
-    const all = [...list.current!.querySelectorAll<HTMLElement>('button')], i = all.indexOf(document.activeElement as HTMLElement); (all[i + d] ?? (d < 0 ? box.current : null))?.focus();
+    const all = [...list.current!.querySelectorAll<HTMLElement>('button')], i = all.indexOf(document.activeElement as HTMLElement); (all[i + d] ?? (d < 0 ? search.box.current : null))?.focus();
   };
   const row = (p: Part) => <button type="button" aria-current={p.id === selected?.id} onClick={() => visit(p)}><span>{p.name}</span>{stats[p.id]?.test?.passed ? <Icon name="check" /> : null}<small>{stats[p.id]?.test?.passed ? <span className="sr">Learned. </span> : null}{p.level > 1 ? LEVELS[p.level - 1]!.name : ''}</small></button>;
-  const branch = (n: Node, depth = 0): React.ReactNode => <li key={n.name}>{n.part ? row(n.part) : <span className="group">{n.name}</span>}{n.kids.length > 0 && <ul>{n.kids.map((k) => branch(k, depth + 1))}</ul>}</li>;
+  const branch = (n: Node): React.ReactNode => <li key={n.name}>{n.part ? row(n.part) : <span className="group">{n.name}</span>}{n.kids.length > 0 && <ul>{n.kids.map(branch)}</ul>}</li>;
+  const toggle = (id: string) => setShown((s) => { const next = new Set(s); if (!next.delete(id)) next.add(id); return next; });
   return (
     <section className={`side tree ${open ? 'open' : ''}`} aria-label="Parts" onKeyDown={walk}>
-      <label className="search"><span className="sr">Search parts</span><input ref={box} type="text" placeholder="Search parts" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && found[0]) { visit(found[0]); setQuery(''); box.current?.blur(); } if (e.key === 'Escape') { setQuery(''); box.current?.blur(); } }} /><kbd>/</kbd></label>
+      <SearchBox search={search} pick={visit} />
       <div ref={list} className="scroll">
-        {q ? found.length ? <ul className="flat">{found.map((p) => <li key={p.id}>{row(p)}</li>)}</ul> : <p className="aside">No part of this unit matches “{query}”.</p> : <ul>{nodes.map((n) => branch(n))}</ul>}
+        {search.active ? <Found search={search} data={data} unit={unit} selected={selected} pick={visit} />
+          : <ul>{data.atlas.units.map((u) => <li key={u.id} className="branch"><button type="button" className={`head ${u.id === unit.id ? 'here' : ''}`} aria-expanded={shown.has(u.id)} onClick={() => toggle(u.id)} onDoubleClick={() => go(`/explore/${u.id}`)}><Icon name="chevron" /><span>{u.title}</span></button>
+            {shown.has(u.id) && <>{u.id !== unit.id && <Button kind="quiet" className="open" onClick={() => go(`/explore/${u.id}`)}>Show this unit</Button>}<ul>{trees.get(u.id)!.map(branch)}</ul></>}</li>)}</ul>}
       </div>
     </section>
   );
@@ -157,7 +155,8 @@ function PartCard({ part, close, open, data, inUnit }: { part: Part; close: () =
       {inside.length > 0 && <><h3>Made up of</h3><p className="chips">{inside.map((p) => <button type="button" key={p.id} onClick={() => open(p)}>{p.name}</button>)}</p></>}
       {part.note && <p className="aside">{part.note}</p>}
       {card && <p className="source">{card.sources.length > 1 ? 'Sources: ' : 'Source: '}{card.sources.map((s, i) => <span key={s.url}>{i > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></span>)}</p>}
-      {inUnit && <Button kind="main" onClick={() => go(`/practice/${next.id}/${part.id}`)}>Practice this</Button>}
+      <Button kind="main" onClick={() => go(`/practice/${part.unit}/${next.id}/${part.id}`)}>Practice this</Button>
+      {!inUnit && <Button className="wide" onClick={() => open(part)}>Open its unit: {data.unit.get(part.unit)!.title}</Button>}
     </article>
   );
 }

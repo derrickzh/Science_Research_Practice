@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
-import { alsoKnown, poolFor, type Data } from '../data/atlas';
+import { alsoKnown, partsOf, poolFor, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import type { Mode, Part, Unit } from '../data/types';
 import { pickRound } from '../logic/rounds';
 import { given, hintable, start, step, type Action, type Session } from '../logic/session';
-import { findLook, findView, partOfMesh, practiceLook } from '../scene/looks';
+import { findLook, findView, frameOf, partOfMesh, practiceLook } from '../scene/looks';
 import { partView } from '../scene/stage';
 import { useFiles } from '../scene/Viewer';
 import { Button, Facing } from './bits';
@@ -39,7 +39,7 @@ function Round({ data, unit, mode, parts, ready, again }: { data: Data; unit: Un
     if (!stage || !ready || s.done) return;
     stage.paint(mode === 'find' ? findLook(target, unit, { target: reveal, wrong: s.clicked ? data.part.get(s.clicked) : null, cursor: choices[cursor] }) : practiceLook(target, unit));
   }, [stage, ready, theme, target, s.done, reveal, s.clicked, cursor, choices, mode, unit, data]);
-  useEffect(() => { if (stage && ready && !s.done) stage.view(mode === 'find' ? findView(target) : partView(target.camera), s.at > 0); }, [stage, ready, target, s.done, s.at, mode]);
+  useEffect(() => { if (stage && ready && !s.done) stage.view(mode === 'find' ? findView(target, frameOf(partsOf(data, unit))) : partView(target.camera), s.at > 0); }, [stage, ready, target, s.done, s.at, mode, data, unit]);
 
   // Find it: hover, click, or arrow keys and Enter.
   const choose = useCallback((part: Part | null, hit: boolean) => send({ do: 'pick', partId: part?.id ?? null, name: part?.name ?? '', right: hit, ms: clock.read() }), [clock]);

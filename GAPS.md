@@ -62,4 +62,12 @@ Everything below now sits in the **one main brain**. There is no separate second
 
 ## Content
 
-Cards exist for the deep brain and limbic unit (30), all checked against their sources. The other units have no cards yet.
+All 446 parts have a card. 439 are checked against the sources they name.
+
+**Not verified (7):** I found no open source for what these do. Their cards say so in the app, and the function steps never ask about them. Their names and places are still practiced.
+straight gyrus, claustrum, tail of caudate nucleus, alveus, intermediomedial nucleus, spinal reticular process, inferior lateral brachial cutaneous nerve.
+
+**Verified, but left out of the function steps (9):** no function of their own that a question could be about.
+lentiform nucleus, head and body of caudate nucleus, basomedial amygdaloid nucleus, posterior cochlear nucleus, lunate sulcus, and the anterior, lateral and posterior fasciculus proprius.
+
+**Many similar neighbors:** single cord segments and small finger and toe branches differ mainly in the patch of skin or the muscles they serve, so their function lines are close to each other. The quiz never offers two that could both be right.

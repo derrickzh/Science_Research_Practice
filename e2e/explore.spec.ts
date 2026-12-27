@@ -2,7 +2,7 @@ import { expect, lit, ready, spot, still, test, deep } from './app';
 const part = (id: string) => deep.find((p) => p.id === id)!;
 
 test('search with /, card, tools and layers', async ({ page }) => {
-  await page.goto('/#/explore'); await ready(page);
+  await page.goto('/#/explore/deep-limbic'); await ready(page);
   await page.keyboard.press('/'); await page.keyboard.type('amygdala'); await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Amygdaloid body' })).toBeVisible(); expect((await lit(page)).id).toBe('amygdaloid-body');
   await expect(page.getByLabel('Where this is')).toContainText('Basal forebrain');
@@ -15,7 +15,7 @@ test('search with /, card, tools and layers', async ({ page }) => {
 });
 
 test('click selects without moving the camera, double-click goes closer, drag turns the model', async ({ page }) => {
-  await page.goto('/#/explore'); await ready(page); await still(page);
+  await page.goto('/#/explore/deep-limbic'); await ready(page); await still(page);
   const eye = () => page.evaluate(() => window.lab.stage.controls.getPosition(null as never).toArray().map((v) => Math.round(v * 10))), before = await eye();
   const at = (await spot(page, part('putamen')))!; await page.mouse.click(at.x, at.y); await expect(page.locator('.card h2')).toHaveText('Putamen'); expect(await eye()).toEqual(before);
   await page.mouse.dblclick(at.x, at.y); await expect.poll(eye).not.toEqual(before); await still(page); const after = await eye();
@@ -24,10 +24,10 @@ test('click selects without moving the camera, double-click goes closer, drag tu
 });
 
 test('the card shows its sources, and no unverified tag when it is verified', async ({ page }) => {
-  await page.goto('/#/explore/anterior-commissure'); await expect(page.locator('.card h2')).toHaveText('Anterior commissure'); await expect(page.locator('.source a')).toHaveCount(3); await expect(page.locator('.unverified')).toHaveCount(0);
+  await page.goto('/#/explore/deep-limbic/anterior-commissure'); await expect(page.locator('.card h2')).toHaveText('Anterior commissure'); await expect(page.locator('.source a')).toHaveCount(3); await expect(page.locator('.unverified')).toHaveCount(0);
 });
 
 test('look, level and sound are remembered', async ({ page }) => {
-  await page.goto('/'); await page.getByText('Detailed').click(); await page.getByRole('button', { name: 'Turn sound off' }).click(); await page.getByRole('button', { name: /Use the/ }).click(); const look = await page.locator('html').getAttribute('data-look');
+  await page.goto('/#/unit/deep-limbic'); await page.getByText('Detailed').click(); await page.getByRole('button', { name: 'Turn sound off' }).click(); await page.getByRole('button', { name: /Use the/ }).click(); const look = await page.locator('html').getAttribute('data-look');
   await page.reload(); await expect(page.getByRole('radio', { name: /Detailed/ })).toBeChecked(); await expect(page.getByRole('button', { name: 'Turn sound on' })).toBeVisible(); await expect(page.locator('html')).toHaveAttribute('data-look', look!);
 });

@@ -6,7 +6,7 @@ const byRole = (text: string) => Object.keys(all).find((id) => all[id]!.clues?.r
 const litCount = (page: Parameters<typeof lit>[0]) => page.evaluate(() => [...window.lab.stage.look].filter(([, p]) => p.kind === 'lit').length);
 
 test('Flashcards: a full deck with the keyboard, both sides, saved', async ({ page }) => {
-  await page.goto('/#/practice/cards'); await ready(page);
+  await page.goto('/#/practice/deep-limbic/cards'); await ready(page);
   for (let i = 1; i <= 10; i++) {
     await expect(page.locator('.track')).toHaveAttribute('aria-label', `Question ${i} of 10`);
     const part = await lit(page); await expect(page.locator('.flash strong')).toHaveText(part.name); await expect(page.locator('.flash')).not.toContainText(all[part.id]!.does);
@@ -14,11 +14,11 @@ test('Flashcards: a full deck with the keyboard, both sides, saved', async ({ pa
     await page.keyboard.press('Space'); await expect(page.locator('.flash')).toContainText(all[part.id]!.does); await page.keyboard.press(i === 3 ? 'ArrowLeft' : 'ArrowRight');
   }
   await expect(page.locator('.end h2')).toContainText('9 of 10'); await expect(page.locator('.missed li')).toHaveCount(1);
-  await page.goto('/'); await expect(page.getByRole('progressbar', { name: 'Flashcards progress' })).toHaveAttribute('aria-valuenow', '9');
+  await page.goto('/#/unit/deep-limbic'); await expect(page.getByRole('progressbar', { name: 'Flashcards progress' })).toHaveAttribute('aria-valuenow', '9');
 });
 
 test('Flashcards: function first hides the place until the flip, with the mouse', async ({ page }) => {
-  await page.goto('/#/practice/cards'); await ready(page); await page.getByRole('button', { name: 'Show the function first' }).click();
+  await page.goto('/#/practice/deep-limbic/cards'); await ready(page); await page.getByRole('button', { name: 'Show the function first' }).click();
   const id = byRole(await page.locator('.flash .fact').innerText()); await expect.poll(() => litCount(page)).toBe(0);
   await page.locator('.flash').click(); await expect(page.locator('.flash strong')).toHaveText(name(id)); await expect.poll(() => litCount(page)).toBeGreaterThan(0); expect((await lit(page)).id).toBe(id);
   await page.getByRole('button', { name: 'Know it' }).click(); await expect(page.locator('.track')).toHaveAttribute('aria-label', /Question 2/);
@@ -37,7 +37,7 @@ async function answer(page: Parameters<typeof lit>[0], how: 'keys' | 'mouse', ri
 test('Function quiz: choosing first, then typing, by keyboard and mouse', async ({ page }) => {
   test.setTimeout(90_000); const seen = new Set<string>();
   for (let round = 0; round < 4; round++) {
-    await page.goto('/#/'); await expect(page.locator('.unit')).toBeVisible(); await page.goto('/#/practice/quiz'); await ready(page); const total = Number((await page.locator('.track').getAttribute('aria-label'))!.split(' of ')[1]);
+    await page.goto('/#/unit/deep-limbic'); await expect(page.locator('.unit')).toBeVisible(); await page.goto('/#/practice/deep-limbic/quiz'); await ready(page); const total = Number((await page.locator('.track').getAttribute('aria-label'))!.split(' of ')[1]);
     for (let i = 1; i <= total; i++) {
       await expect(page.locator('.track')).toHaveAttribute('aria-label', `Question ${i} of ${total}`);
       if (round === 0 && i === 2) { await answer(page, 'keys', false); await expect(page.locator('.option.yes')).toHaveCount(1); await expect(page.locator('.option.no')).toHaveCount(1); expect(await litCount(page)).toBeGreaterThan(0); await page.keyboard.press('Enter'); continue; }
@@ -50,7 +50,7 @@ test('Function quiz: choosing first, then typing, by keyboard and mouse', async 
 });
 
 for (const how of ['mouse', 'keys'] as const) test(`Match: a full board by ${how}, with one wrong pair`, async ({ page }) => {
-  await page.goto('/#/practice/match'); await ready(page);
+  await page.goto('/#/practice/deep-limbic/match'); await ready(page);
   const names = await page.locator('[aria-label=Names] .tile').allInnerTexts(), press = async (list: string, text: string) => { const t = page.locator(`[aria-label=${list}] .tile`).filter({ has: page.getByText(text, { exact: true }) }); if (how === 'mouse') await t.click(); else { await t.focus(); await page.keyboard.press('Enter'); } };
   expect(names).toHaveLength(6); const role = (n: string) => all[deep.find((p) => p.name === n)!.id]!.clues!.role.text;
   await press('Names', names[0]!); expect((await lit(page)).name).toBe(names[0]); await press('Functions', role(names[1]!)); await expect(page.getByRole('status')).toContainText('Not a pair');
@@ -60,9 +60,9 @@ for (const how of ['mouse', 'keys'] as const) test(`Match: a full board by ${how
 
 for (const [what, size] of [['laptop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 780 }]] as const) test(`function steps fit on a ${what}`, async ({ page }) => {
   await page.setViewportSize(size); const cut = () => page.evaluate(() => [...document.querySelectorAll('.tile, .option, .flash')].filter((e) => { const r = e.getBoundingClientRect(); return e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1; }).map((e) => e.textContent));
-  await page.goto('/#/practice/match'); await ready(page); expect(await cut(), 'match').toEqual([]); expect((await page.locator('.view').boundingBox())!.height).toBeGreaterThan(130);
-  await page.goto('/#/practice/quiz'); await expect(page.locator('.option')).toHaveCount(4); expect(await cut(), 'quiz').toEqual([]); expect((await page.locator('.view').boundingBox())!.height).toBeGreaterThan(130);
-  await page.goto('/#/practice/cards');
+  await page.goto('/#/practice/deep-limbic/match'); await ready(page); expect(await cut(), 'match').toEqual([]); expect((await page.locator('.view').boundingBox())!.height).toBeGreaterThan(130);
+  await page.goto('/#/practice/deep-limbic/quiz'); await expect(page.locator('.option')).toHaveCount(4); expect(await cut(), 'quiz').toEqual([]); expect((await page.locator('.view').boundingBox())!.height).toBeGreaterThan(130);
+  await page.goto('/#/practice/deep-limbic/cards');
   for (let i = 1; i <= 10; i++) { // every back must fit without being cut off
     await page.locator('.flash').click(); await expect(page.locator('.flash.back')).toBeVisible(); await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
     expect(await cut(), 'cards').toEqual([]); expect((await page.locator('.view').boundingBox())!.height).toBeGreaterThan(130); await page.keyboard.press('ArrowRight');

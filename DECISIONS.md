@@ -1,5 +1,25 @@
 # Decisions
 
+## Checkpoint 3: all units
+
+- **Start screen:** a list of the 13 units beside a light model of the whole body. This is a plain list for now. Home with the daily plan comes in checkpoint 4.
+- **A part belongs to one unit,** but Explore can show other layers. Clicking a part of another unit shows its card. A double-click, or the button on the card, opens its unit.
+- **In its own layer a unit stands alone.** Some units show the same place in different detail, such as the thalamus and its nuclei, so showing both would put one inside the other.
+- **Small units at Basics:** the deep nuclei have 2 Basics parts, the cord segments 4 and the tracts 5. Those rounds are shorter than 7, because adding harder parts would break the level I chose. Match and the quiz borrow extra pairs and wrong answers from the next level.
+- **Find it, large parts:** the whole unit is shown from the side where the part can be seen. Small parts get a closer picture that leans toward the middle, so the target is not simply in the center.
+- **Color groups** are in `content/groups.json`. Cranial nerves are grouped by senses, movement or both, tracts by what they join.
+- **Card sources:** OpenStax *Anatomy and Physiology 2e*, OpenStax *Introduction to Behavioral Neuroscience*, and open-access papers. A claim that no source supported was reworded or dropped.
+- **Visibility check in the app:** at least 400 visible pixels on a laptop and 300 on a phone, 35% of the outline showing, and 120 pixels in Find it. In the cut spinal cord only the pixels count, because most of a tract is inside the block.
+- **Tree names** use US spelling (gray), like the rest of the app.
+
+## The private page and the app
+
+- **Where it runs:** a private page on claude.ai, which only my account can open. It gives one link for Mac and iPhone and keeps progress in step, without a server or login of our own. Public hosting would have needed one or the other.
+- **Models as JSON there:** that host does not serve `.glb` files, so `npm run page` wraps each model in a JSON file. The local app uses the plain files.
+- **What is shared between devices:** answers, finished rounds, level and flashcard side. Theme and sound stay per device.
+- **How it merges:** each device only adds to its own log, and the logs are joined. Nothing is overwritten when two devices were both offline.
+- **Copies:** saving to and loading from a file was planned for later and came forward, because it is also how old progress moves to the page.
+
 ## Fill it in, and the function steps
 
 **Fill it in replaces Type it.** You asked for blanks with only the first letter of each word, instead of a faint name to copy. The letters already shown can be typed or skipped. Because the name is now hidden, this step has a hint and "show answer", and a round only counts a part when you filled it in without them. Parts passed in the old version still count.

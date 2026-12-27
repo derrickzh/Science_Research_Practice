@@ -7,7 +7,7 @@ import type { partView } from '../src/scene/stage';
 
 export const atlas: Atlas = JSON.parse(fs.readFileSync('public/assets/parts.json', 'utf8'));
 export const deep = atlas.parts.filter((p) => p.unit === 'deep-limbic'), unit = atlas.units.find((u) => u.id === 'deep-limbic')!;
-export interface Lab { stage: Stage; partView: typeof partView; practiceLook: typeof Looks.practiceLook; findLook: typeof Looks.findLook; findView: typeof Looks.findView }
+export interface Lab { stage: Stage; partView: typeof partView; practiceLook: typeof Looks.practiceLook; findLook: typeof Looks.findLook; findView: typeof Looks.findView; frameOf: typeof Looks.frameOf }
 declare global { interface Window { lab: Lab } }
 
 /** Every test fails if the page logs an error. */
@@ -18,12 +18,13 @@ export const test = base.extend<{ page: Page }>({
   },
 });
 export { expect };
-export const ready = async (page: Page) => { await page.waitForFunction(() => window.lab?.stage.has('hippocampus.l')); };
+/** The models a unit needs are in. */
+export const ready = async (page: Page, id = 'deep-limbic') => { const { solid } = atlas.units.find((u) => u.id === id)!; await page.waitForFunction((ids) => ids.every((m) => window.lab?.stage.has(m)), solid); };
 /** The structure that is lit right now, worked out from the 3D scene and not from the page text. */
-export async function lit(page: Page): Promise<Part> {
+export async function lit(page: Page, id = 'deep-limbic'): Promise<Part> {
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r))))); // the model is painted just after the page changes
   const ids = await page.evaluate(() => [...window.lab.stage.look].filter(([, p]) => p.kind === 'lit').map(([id]) => id));
-  const p = deep.find((q) => { const m = q.meshes.filter((id) => !q.camera.hide?.includes(id)); return m.length === ids.length && m.every((id) => ids.includes(id)); });
+  const p = atlas.parts.filter((q) => q.unit === id).find((q) => { const m = q.meshes.filter((id) => !q.camera.hide?.includes(id)); return m.length === ids.length && m.every((id) => ids.includes(id)); });
   if (!p) throw new Error(`no part for ${ids}`); return p;
 }
 export const question = (page: Page) => page.locator('.track').getAttribute('aria-label').then((t) => Number(/Question (\d+) of (\d+)/.exec(t!)![1]));

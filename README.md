@@ -1,6 +1,6 @@
 # NeuroAtlas
 
-A private 3D trainer for the human nervous system. Work in progress: checkpoint 2 of 6. One unit, deep brain and limbic system, can be explored and practiced; the others have their models ready.
+A private 3D trainer for the human nervous system. Work in progress: checkpoint 3 of 6. All 13 units, 446 parts, can be explored, searched and practiced.
 
 Six steps per unit, switching between place and function: Fill it in, Flashcards, Find it, Function quiz, Test it, Match.
 
@@ -11,15 +11,17 @@ npm install
 npm start
 ```
 
-This opens the app in your browser. The models are already in the repository, so it needs no internet after `npm install`. Your progress is saved in that browser.
+This opens the app in your browser. The models are already in the repository, so it needs no internet after `npm install`. Your progress is saved in that browser. The disk button at the top saves a copy to a file and loads one back.
 
-![Explore](docs/checkpoints/2/3-explore-groups.png)
+`npm run page` builds the version that runs as a private page on claude.ai, into `dist-page`, and lists its files. There, progress is also kept in your Claude account, so it follows you between devices.
+
+![Explore](docs/checkpoints/3/5-explore-groups.png)
 
 ## Commands
 
 ```
 npm test                 # unit tests: answers, rounds, active time, cards
-npm run e2e              # plays full rounds in a real browser and checks every part can be seen
+npm run e2e              # plays full rounds in a real browser, tries every unit, and checks every part can be seen
 npm run assets:fetch     # download the source models into raw/ (about 180 MB, only needed to rebuild)
 npm run assets           # rebuild public/assets from raw/ and content/units
 npm run check:placement  # do the fitted-in parts sit inside the right structures?
@@ -43,7 +45,7 @@ Then run `npm run assets`. It stops with a list if a part has no mesh, a mesh ha
 
 See `GAPS.md` for what is missing, `DECISIONS.md` for choices made, and `docs/asset-sizes.md` for sizes.
 
-To open a unit in the app, add cards in `content/cards/<unit>.json` (one per part: `what`, `does`, `link`, `clues`, `sources`, `verified`) and its id to `OPEN_UNITS` in `src/data/atlas.ts`. A test fails if a part has no card. `clues` feeds the function steps: `role` (what it does), optional `harm` (what damage does), each with `fits`, the other parts the line could also describe. Set `verified` to `true` only after checking the text against its source.
+A new unit shows up in the app by itself. Give it cards in `content/cards/<unit>.json` (one per part: `what`, `does`, `link`, `clues`, `sources`, `verified`) and colors for the Groups button in `content/groups.json`. A test fails if a part has no card or a unit has no groups. `clues` feeds the function steps: `role` (what it does), optional `harm` (what damage does), each with `fits`, the other parts the line could also describe. Set `verified` to `true` only after checking the text against its source.
 
 ## Sources and licenses
 

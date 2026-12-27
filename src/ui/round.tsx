@@ -43,14 +43,17 @@ export function useSaving(s: Playing, unit: Unit) {
 export function useRoundStage() {
   const stage = useStage((q) => q.stage);
   useEffect(() => { stage?.spread(0); stage?.setTool('rotate'); return () => stage?.setHover([]); }, [stage]);
-  useEffect(() => { const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') go('/'); }; addEventListener('keydown', esc); return () => removeEventListener('keydown', esc); }, []);
+  useEffect(() => { const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') leave(); }; addEventListener('keydown', esc); return () => removeEventListener('keydown', esc); }, []);
   return stage;
 }
+
+/** Back to the unit this round belongs to: #/practice/<unit>/<step>. */
+const leave = () => go(`/unit/${location.hash.split('/')[2]}`);
 
 export function RoundTop({ s, clock }: { s: Playing; clock: Clock }) {
   return (
     <header className="top play">
-      <Button kind="quiet" icon="close" aria-label="Leave this round" title="Leave this round (Esc). Answers so far are saved." onClick={() => go('/')} />
+      <Button kind="quiet" icon="close" aria-label="Leave this round" title="Leave this round (Esc). Answers so far are saved." onClick={leave} />
       <h1>{MODES.find((m) => m.id === s.mode)!.name}</h1>
       <ol className="track" aria-label={`Question ${s.at + 1} of ${s.parts.length}`}>{s.parts.map((p, i) => <li key={p.id} className={i === s.at ? 'here' : i > s.at ? '' : s.results[i]?.clean ? 'yes' : 'no'} />)}</ol>
       <dl className="tally">
@@ -114,7 +117,7 @@ export function End({ s, data, unit, again }: { s: Finished; data: Data; unit: U
   const about = MODES.find((m) => m.id === s.mode)!.about, best = useBest(s, unit);
   return (
     <>
-      <header className="top play"><Button kind="quiet" icon="close" aria-label="Back to the unit" onClick={() => go('/')} /><h1>{MODES.find((m) => m.id === s.mode)!.name}</h1><TopControls /></header>
+      <header className="top play"><Button kind="quiet" icon="close" aria-label="Back to the unit" onClick={leave} /><h1>{MODES.find((m) => m.id === s.mode)!.name}</h1><TopControls /></header>
       <section className="side end" aria-labelledby="end-title">
         <h2 id="end-title" tabIndex={-1}><strong>{t.clean} of {t.total}</strong> {ANSWERS[s.mode]}</h2>
         <dl className="facts">
@@ -122,9 +125,9 @@ export function End({ s, data, unit, again }: { s: Finished; data: Data; unit: U
         </dl>
         <div className="actions">
           {t.missed.length > 0 && <Button kind="main" autoFocus onClick={() => again(t.missed)}>{s.mode === 'cards' ? 'Go over these again' : 'Retry misses'}</Button>}
-          {!t.missed.length && after && <Button kind="main" autoFocus onClick={() => go(`/practice/${after.id}`)}>Go to {after.name}</Button>}
+          {!t.missed.length && after && <Button kind="main" autoFocus onClick={() => go(`/practice/${unit.id}/${after.id}`)}>Go to {after.name}</Button>}
           <Button autoFocus={!t.missed.length && !after} onClick={() => again()}>Another round</Button>
-          <Button onClick={() => go('/')}>Back to the unit</Button>
+          <Button onClick={leave}>Back to the unit</Button>
         </div>
         {t.missed.length > 0 && <>
           <h3>{s.mode === 'cards' ? 'Still learning' : 'Missed'}</h3>

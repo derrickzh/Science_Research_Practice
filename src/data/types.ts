@@ -9,7 +9,7 @@ export interface Part {
   parentPath: string[]; sources: string[]; meshes: string[]; camera: PartCamera; note?: string; thin?: boolean;
   terms: { code: string; list: string; latin: string }[];
 }
-export interface Unit { id: string; order: number; title: string; layer: LayerId; files: string[]; solid: string[] }
+export interface Unit { id: string; order: number; title: string; layer: LayerId; files: string[]; solid: string[]; view: string | null }
 export interface MeshInfo { unit: string; side: 'l' | 'r' | 'm'; source: string; layer: LayerId }
 export interface Atlas { units: Unit[]; parts: Part[]; meshes: Record<string, MeshInfo> }
 /** A short function line for quizzes. `fits` lists other structures it could also describe, so they are never offered as wrong answers. */

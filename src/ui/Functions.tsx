@@ -1,12 +1,12 @@
 // The steps about what each structure does: flashcards, function quiz and match.
 import { useCallback, useEffect, useReducer, useState } from 'react';
-import { alsoKnown, CARDS, poolFor, type Data } from '../data/atlas';
+import { alsoKnown, CARDS, poolFor, spareFor, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import type { Mode, Part, Unit } from '../data/types';
 import { ask, deckStep, matchStep, pickPairs, quizStep, startDeck, startMatch, startQuiz, type DeckAction, type MatchAction, type QuizAction } from '../logic/functions';
 import { pickRound } from '../logic/rounds';
 import { given } from '../logic/session';
-import { HOME_VIEW, plainLook, practiceLook } from '../scene/looks';
+import { homeDir, homeMeshes, plainLook, practiceLook } from '../scene/looks';
 import { partView } from '../scene/stage';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, Icon } from './bits';
@@ -18,7 +18,7 @@ export function FunctionRound({ data, unit, mode, focus }: { data: Data; unit: U
   const level = useStore((s) => s.settings.level), ready = useFiles(unit.files), first = focus ? data.part.get(focus) : undefined;
   const pick = useCallback((retry?: Part[]) => {
     const { stats } = useStore.getState(), pool = poolFor(data, unit, level, mode), lead = retry ?? (first && CARDS[first.id]?.clues ? [first] : []);
-    if (mode === 'match') return pickPairs(pool, CARDS, stats, lead); // a match with one or two pairs would answer itself
+    if (mode === 'match') return pickPairs(pool, CARDS, stats, lead, Math.random, spareFor(data, unit, level)); // a match with one or two pairs would answer itself
     if (retry) return retry;
     const round = pickRound(pool, stats, mode); return lead.length ? [...lead, ...round.filter((p) => p !== lead[0])].slice(0, Math.max(7, round.length)) : round;
   }, [data, unit, level, mode, first]);
@@ -28,10 +28,10 @@ export function FunctionRound({ data, unit, mode, focus }: { data: Data; unit: U
 }
 
 /** Lights one structure and turns to it, or shows the whole unit when there is nothing to give away. */
-function useLit(part: Part | null, unit: Unit, ready: boolean, stop: boolean) {
+function useLit(part: Part | null, data: Data, unit: Unit, ready: boolean, stop: boolean) {
   const stage = useStage((s) => s.stage), theme = useStore((s) => s.settings.theme);
   useEffect(() => { if (stage && ready && !stop) stage.paint(part ? practiceLook(part, unit) : plainLook(unit)); }, [stage, part, unit, ready, stop, theme]);
-  useEffect(() => { if (stage && ready && !stop) stage.view(part ? partView(part.camera) : HOME_VIEW, true); }, [stage, part, ready, stop]);
+  useEffect(() => { if (stage && ready && !stop) { if (part) stage.view(partView(part.camera)); else stage.fit(homeMeshes(data.atlas, unit), homeDir(unit)); } }, [stage, part, data, unit, ready, stop]);
 }
 const onButton = (e: KeyboardEvent) => e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ');
 
@@ -39,7 +39,7 @@ const onButton = (e: KeyboardEvent) => e.target instanceof HTMLButtonElement && 
 function Flashcards({ data, unit, parts, ready, again }: RoundProps) {
   const [s, send] = useReducer(deckStep, null, () => startDeck(parts)), clock = useClock(s.done), front = useStore((q) => q.settings.cardFront), set = useStore((q) => q.set);
   const part = s.parts[s.at]!, card = CARDS[part.id]!, also = alsoKnown(part), byName = front === 'name';
-  useRoundStage(); useSaving(s, unit); useLit(byName || s.flipped ? part : null, unit, ready, s.done);
+  useRoundStage(); useSaving(s, unit); useLit(byName || s.flipped ? part : null, data, unit, ready, s.done);
   const act = useCallback((a: 'flip' | 'know' | 'again') => send(a === 'flip' ? { do: 'flip' } : { do: 'mark', known: a === 'know', ms: clock.read() } satisfies DeckAction), [clock]);
   useEffect(() => {
     if (s.done) return;
@@ -70,9 +70,9 @@ function Flashcards({ data, unit, parts, ready, again }: RoundProps) {
 // ---------- function quiz ----------
 function QuizRound({ data, unit, parts, ready, again }: RoundProps) {
   const level = useStore((q) => q.settings.level);
-  const [s, send] = useReducer((q: ReturnType<typeof startQuiz>, a: QuizAction) => quizStep(q, a, data.judge), null, () => { const pool = poolFor(data, unit, level, 'quiz'), { stats } = useStore.getState(); return startQuiz(parts.map((p) => ask(p, pool, CARDS, stats))); });
+  const [s, send] = useReducer((q: ReturnType<typeof startQuiz>, a: QuizAction) => quizStep(q, a, data.judge), null, () => { const pool = poolFor(data, unit, level, 'quiz'), spare = spareFor(data, unit, level), { stats } = useStore.getState(); return startQuiz(parts.map((p) => ask(p, pool, CARDS, stats, Math.random, spare))); });
   const clock = useClock(s.done), q = s.questions[s.at]!, open = s.picked === null && !s.revealed, before = s.at > 0 ? s.parts[s.at - 1]! : null, { read } = clock;
-  useRoundStage(); useSaving(s, unit); useLit(q.kind === 'what' || !open ? q.part : null, unit, ready, s.done);
+  useRoundStage(); useSaving(s, unit); useLit(q.kind === 'what' || !open ? q.part : null, data, unit, ready, s.done);
   useEffect(() => {
     if (s.done || q.kind === 'write') return;
     const key = (e: KeyboardEvent) => {
@@ -132,7 +132,7 @@ function WriteBox({ s, send, read }: { s: ReturnType<typeof startQuiz>; send: (a
 // ---------- match ----------
 function MatchRound({ data, unit, parts, ready, again }: RoundProps) {
   const [s, send] = useReducer(matchStep, null, () => startMatch(parts)), clock = useClock(s.done), last = s.gone.at(-1);
-  useRoundStage(); useSaving(s, unit); useLit(data.part.get(s.name ?? last ?? '') ?? null, unit, ready, s.done);
+  useRoundStage(); useSaving(s, unit); useLit(data.part.get(s.name ?? last ?? '') ?? null, data, unit, ready, s.done);
   if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
   const tile = (kind: MatchAction['do'], p: Part) => {
     const gone = s.gone.includes(p.id);

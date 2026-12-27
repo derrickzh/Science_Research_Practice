@@ -239,7 +239,7 @@ for (const u of units) {
       jobs.push({ id: p.id, targets: lefts.map((m) => m.id), prefer: prefer.map((v) => v.toArray()), dirs: p.cam ? [p.cam] : null, noCore: !!p.noCore });
       view = { target: sph.center.toArray().map((v) => +v.toFixed(2)), radius: +Math.max(sph.radius * (sph.radius < 1.5 ? 1.3 : sph.radius > 4 ? 0.75 : 1), MIN_RADIUS[u.layer] ?? 0.9).toFixed(2) };
     }
-    const path = (p.path ? p.path : p.parent ? [p.parent] : nodePath.get(p.sources[0]))?.map((n) => n.replace(/\bfibre/g, 'fiber').replace(/\bgrey\b/g, 'gray')); // US spelling, like the names
+    const path = (p.path ? p.path : nodePath.get(p.sources[0]))?.map((n) => n.replace(/\bfibre/g, 'fiber').replace(/\bgrey\b/g, 'gray').replace(/\bGrey\b/g, 'Gray')); // US spelling, like the names
     if (!path?.length) fail('part has no place in the tree', [p.name]);
     parts.push({ id: p.id, name: p.name, synonyms: p.syn ?? [], terms: [p.ta].flat().map((c) => ({ code: c, list: c[0] === 'A' ? 'TA98' : 'TA2', latin: TERMS[c].la })), level: p.level, unit: u.id, side: paired ? 'paired' : 'midline', parentPath: path, sources: p.sources, meshes: mids, camera: view, ...(u.layer === 'nerves' || p.view === 'side' || p.thin ? { thin: true } : {}), ...(p.note ? { note: p.note } : {}) });
   }

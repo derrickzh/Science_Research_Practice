@@ -1,20 +1,27 @@
-// Screenshots of the app for docs/checkpoints/2. Usage: node tools/app-shots.mjs [out folder]
+// Screenshots of the app. Build first: npx vite build --mode test --outDir dist-test. Usage: node tools/app-shots.mjs [out folder] [units]
+// With "units": every unit's page and explore view, small, for a quick look at all of them.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import { preview } from 'vite';
 const { chromium } = createRequire(import.meta.url)('@playwright/test');
-const out = process.argv[2] ?? 'docs/checkpoints/2'; fs.mkdirSync(out, { recursive: true });
+const out = process.argv[2] ?? 'docs/checkpoints/3', all = process.argv[3] === 'units'; fs.mkdirSync(out, { recursive: true });
 const server = await preview({ build: { outDir: 'dist-test' }, preview: { port: 4211, strictPort: true } }), U = 'http://localhost:4211/';
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const page = async (o) => { const p = await (await b.newContext({ deviceScaleFactor: 2, viewport: { width: 1280, height: 800 }, ...o })).newPage(); p.open = async (h) => { await p.goto(U + h); await p.waitForFunction(() => window.lab?.stage.has('hippocampus.l')); await p.waitForTimeout(1600); }; p.shot = (n) => p.screenshot({ path: `${out}/${n}.png` }); return p; };
-const dark = { colorScheme: 'dark' }, light = { colorScheme: 'light' }, phone = { ...dark, viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true };
-await Promise.all([
-  (async () => { const p = await page(dark); await p.open(''); await p.shot('1-unit'); await p.open('#/explore/hippocampus'); await p.shot('2-explore-card');
-    await p.open('#/explore'); await p.keyboard.press('Escape'); await p.open('#/explore'); await p.keyboard.press('g'); await p.keyboard.press('l'); await p.locator('input[type=range]').focus(); for (let i = 0; i < 45; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(2000); await p.shot('3-explore-groups'); })(),
-  (async () => { const p = await page(dark); await p.open('#/practice/type/amygdaloid-body'); await p.keyboard.type('amygd'); await p.waitForTimeout(200); await p.shot('4-fill-it-in');
-    await p.open('#/practice/find/amygdaloid-body'); await p.shot('5-find-it'); const at = await p.evaluate(() => { for (let y = 60; y < 580; y += 8) for (let x = 100; x < 1200; x += 8) if (window.lab.stage.pick(x, y) === 'putamen.l') return [x + 6, y + 6]; }); await p.mouse.click(...at); await p.waitForTimeout(1200); await p.shot('6-find-it-wrong'); })(),
-  (async () => { const p = await page(light); await p.open('#/practice/test/caudate-nucleus'); await p.keyboard.press('?'); await p.keyboard.type('putamen'); await p.keyboard.press('Enter'); await p.waitForTimeout(500); await p.shot('7-test-it-light');
-    for (let i = 0; i < 12 && !(await p.locator('.end').count()); i++) { const lit = await p.evaluate(async () => { const { partView, ...l } = window.lab, on = [...l.stage.look].filter(([, v]) => v.kind === 'lit').map(([k]) => k), a = await (await fetch('/assets/parts.json')).json(); return a.parts.find((q) => q.unit === 'deep-limbic' && q.meshes.filter((m) => !q.camera.hide?.includes(m)).sort().join() === on.sort().join()).name; }); if (i === 4) { await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); } else await p.keyboard.type(lit); await p.waitForTimeout(150); } await p.waitForTimeout(1200); await p.shot('8-end-light'); })(),
-  (async () => { const p = await page(phone); await p.open(''); await p.shot('9-phone-unit'); await p.open('#/explore/fornix'); await p.shot('10-phone-explore'); await p.open('#/practice/test/caudate-nucleus'); await p.shot('11-phone-test'); })(),
+const { units } = JSON.parse(fs.readFileSync('public/assets/parts.json'));
+const page = async (o = {}) => {
+  const p = await (await b.newContext({ deviceScaleFactor: all ? 1 : 2, viewport: { width: 1280, height: 800 }, colorScheme: 'dark', ...o })).newPage(); p.on('console', (m) => m.type() === 'error' && console.log(m.text()));
+  p.open = async (h) => { const u = units.find((x) => x.id === h.split('/')[2]); await p.goto(U + h); await p.waitForFunction((ids) => ids.every((i) => window.lab?.stage.has(i)), u ? u.solid : ['body/brainstem']); await p.waitForTimeout(1500); };
+  p.shot = async (n, wait = 0) => { await p.waitForTimeout(wait); await p.screenshot({ path: `${out}/${n}.png` }); }; return p;
+};
+const light = { colorScheme: 'light' }, phone = { viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true };
+if (all) {
+  const jobs = units.flatMap((u) => [['unit', 'g', {}], ['explore', 'g', {}], ['explore', 'l', light], ['unit', '', phone]].map(([s, k, o], i) => async () => { const p = await page(o); await p.open(`#/${s}/${u.id}`); if (s === 'explore') await p.keyboard.press(k); await p.shot(`${String(u.order).padStart(2, '0')}-${u.id}-${i}`, 900); await p.context().close(); }));
+  await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift()); ) await j(); }));
+} else await Promise.all([
+  (async () => { const p = await page(); await p.open('#/'); await p.shot('1-home'); await p.keyboard.press('/'); await p.keyboard.type('median'); await p.shot('2-search', 300);
+    await p.open('#/unit/brainstem'); await p.shot('3-unit'); await p.open('#/explore/cranial-nerves/vagus-nerve'); await p.shot('4-explore-nerve'); await p.open('#/explore/brainstem'); await p.keyboard.press('g'); await p.shot('5-explore-groups', 600); })(),
+  (async () => { const p = await page(); await p.open('#/practice/spinal-cord/type/lateral-corticospinal-tract'); await p.keyboard.type('ate'); await p.shot('6-fill-in-cord', 300); await p.open('#/practice/lobes-gyri/find/precentral-gyrus'); await p.shot('7-find-gyrus'); await p.open('#/practice/brachial-plexus/cards/radial-nerve'); await p.keyboard.press('Space'); await p.shot('8-card-nerve', 1200); })(),
+  (async () => { const p = await page(light); await p.open('#/practice/tracts/test/optic-radiation'); await p.shot('9-test-tract-light'); await p.open('#/explore/cerebellum/dentate-nucleus'); await p.shot('10-explore-light'); await p.open('#/practice/ventricles-meninges/match'); await p.locator('[aria-label=Names] .tile').first().click(); await p.shot('11-match-light', 1200); })(),
+  (async () => { const p = await page(phone); await p.open('#/'); await p.shot('12-phone-home'); await p.open('#/explore/lumbosacral-plexus/sciatic-nerve'); await p.shot('13-phone-explore'); await p.open('#/practice/cerebellum/quiz'); await p.shot('14-phone-quiz', 900); })(),
 ]);
 await b.close(); await new Promise((r) => server.httpServer.close(r)); process.exit(0);

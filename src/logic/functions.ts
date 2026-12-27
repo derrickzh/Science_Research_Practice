@@ -35,13 +35,13 @@ export interface Question { part: Part; kind: Kind; clue: Clue; options: Part[] 
 export interface Quiz extends Base { mode: 'quiz'; questions: Question[]; picked: string | null; text: string; revealed: boolean; wrong: number }
 export type QuizAction = { do: 'pick'; partId: string; ms: number } | { do: 'text'; text: string; ms: number } | { do: 'submit'; ms: number } | { do: 'reveal' } | { do: 'next'; ms: number };
 
-/** Choosing comes first. Once a structure has been answered right, it moves on to harder kinds, up to typing the name from memory. */
-export function ask(part: Part, pool: Part[], cards: Cards, stats: Stats, random = Math.random): Question {
+/** Choosing comes first. Once a structure has been answered right, it moves on to harder kinds, up to typing the name from memory. A small pool borrows wrong options from `spare`. */
+export function ask(part: Part, pool: Part[], cards: Cards, stats: Stats, random = Math.random, spare: Part[] = []): Question {
   const passed = stats[part.id]?.quiz?.passed ?? 0, { role, harm } = cards[part.id]!.clues!, coin = random() < 0.5;
   const kind: Kind = passed === 0 ? (coin ? 'what' : 'which') : passed === 1 ? (coin ? 'which' : 'write') : 'write';
   const clue = kind !== 'what' && passed > 0 && harm && random() < 0.5 ? harm : role;
   if (kind === 'write') return { part, kind, clue, options: [] };
-  const others = shuffle(pool.filter((p) => p.id !== part.id && !clue.fits.includes(p.id) && !(kind === 'what' && alike(cards, part.id, p.id))), random), picked: Part[] = [];
+  const fair = (list: Part[]) => shuffle(list.filter((p) => p.id !== part.id && !clue.fits.includes(p.id) && !(kind === 'what' && alike(cards, part.id, p.id))), random), others = [...fair(pool), ...fair(spare)], picked: Part[] = [];
   for (const p of others) if (picked.length < 3 && (kind === 'which' || !picked.some((q) => cards[p.id]!.clues!.role.text === cards[q.id]!.clues!.role.text))) picked.push(p);
   return { part, kind, clue, options: shuffle([part, ...picked], random) };
 }
@@ -84,9 +84,9 @@ export interface Match extends Base { mode: 'match'; names: Part[]; functions: P
 export type MatchAction = { do: 'name' | 'fn'; partId: string; ms: number };
 
 /** Up to six structures whose functions cannot be mixed up. The ones in `first` go in before the rest. */
-export function pickPairs(pool: Part[], cards: Cards, stats: Stats, first: Part[] = [], random = Math.random): Part[] {
+export function pickPairs(pool: Part[], cards: Cards, stats: Stats, first: Part[] = [], random = Math.random, spare: Part[] = []): Part[] {
   const known = (p: Part) => Number((stats[p.id]?.match?.passed ?? 0) > 0), last = (p: Part) => stats[p.id]?.match?.lastAt ?? 0, out: Part[] = [];
-  for (const p of [...first, ...shuffle(pool, random).sort((a, b) => known(a) - known(b) || last(a) - last(b))]) if (out.length < PAIRS && !out.includes(p) && !out.some((q) => alike(cards, p.id, q.id))) out.push(p);
+  for (const p of [...first, ...shuffle(pool, random).sort((a, b) => known(a) - known(b) || last(a) - last(b)), ...shuffle(spare, random)]) if (out.length < PAIRS && !out.includes(p) && !out.some((q) => alike(cards, p.id, q.id))) out.push(p);
   return out;
 }
 export const startMatch = (parts: Part[], random = Math.random): Match => ({ ...base(parts), mode: 'match', names: shuffle(parts, random), functions: shuffle(parts, random), name: null, fn: null, gone: [], missed: [] });
