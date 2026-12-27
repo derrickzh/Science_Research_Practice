@@ -1,0 +1,1119 @@
+{
+ "midbrain": {
+  "what": "The top part of the brainstem, a short region between the thalamus and the pons.",
+  "does": "Holds reflex centers for sight and sound, the nuclei that move the eyes, and the cells that make dopamine for movement.",
+  "link": "Parkinson’s disease comes from the loss of dopamine cells here, in the substantia nigra.",
+  "clues": {
+   "role": {
+    "text": "Top of the brainstem: reflexes for sight and sound, eye movement, and dopamine cells.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "pons": {
+  "what": "The bulging middle part of the brainstem. Its name is Latin for “bridge”.",
+  "does": "Is the main link between the brainstem and the cerebellum. It also helps control breathing.",
+  "link": "Injury to its front part can cut the movement fibers on both sides. The person is awake but can only move the eyes: locked-in syndrome.",
+  "clues": {
+   "role": {
+    "text": "The “bridge”: main link to the cerebellum, with cells that help control breathing.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 22.3 The Process of Breathing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+   },
+   {
+    "title": "Locked-in Syndrome Due to Meningovascular Syphilis: A Case Report and Literature Review (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177359/"
+   }
+  ],
+  "verified": true
+ },
+ "medulla-oblongata": {
+  "what": "The lowest part of the brainstem, which runs into the spinal cord.",
+  "does": "Controls heart rate, blood pressure and breathing without your having to think about it.",
+  "link": "A serious injury here can stop breathing.",
+  "clues": {
+   "role": {
+    "text": "Keeps the heart and breathing going without any thought.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 22.3 The Process of Breathing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+   }
+  ],
+  "verified": true
+ },
+ "superior-colliculus": {
+  "what": "The upper pair of bumps on the back of the midbrain.",
+  "does": "Combines sight, sound and touch to turn the eyes and head toward something.",
+  "link": "When something moves at the edge of your view and your eyes jump to it before you think, this is part of the reason.",
+  "clues": {
+   "role": {
+    "text": "Turns your eyes and head toward a sudden sight or sound.",
+    "fits": [
+     "tectum-of-midbrain"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-colliculus": {
+  "what": "The lower pair of bumps on the back of the midbrain.",
+  "does": "A main stop for sound on its way from the ear to the thalamus.",
+  "link": "Bleeding limited to this spot has caused hearing problems.",
+  "clues": {
+   "role": {
+    "text": "Midbrain stop for sound on its way from the ear to the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "The functional anatomy of central auditory processing (2015)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4518744/"
+   }
+  ],
+  "verified": true
+ },
+ "pyramid-of-medulla-oblongata": {
+  "what": "A ridge on the front of the medulla, one on each side of the midline.",
+  "does": "Carries movement commands from the cortex to the spinal cord.",
+  "link": "At its lower end most of the fibers cross to the other side. That is why the left brain moves the right hand.",
+  "clues": {
+   "role": {
+    "text": "Front ridge of movement fibers, most of which cross over at its lower end.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   }
+  ],
+  "verified": true
+ },
+ "olive": {
+  "what": "An oval bulge on the side of the medulla, just beside the pyramid.",
+  "does": "Is the bump made by the inferior olivary complex, which sends copies of sensory and movement signals to the cerebellum.",
+  "link": "It is easy to see on the outside of the brainstem, so it is a good landmark for finding the medulla’s nerves.",
+  "clues": {
+   "role": {
+    "text": "Oval bump beside the pyramid, made by a nucleus that feeds the cerebellum.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "crus-cerebri": {
+  "what": "The thick bundle of fibers on the front of each side of the midbrain.",
+  "does": "Carries movement commands from the cortex down to the brainstem and spinal cord.",
+  "link": "Damage here weakens the opposite side of the body, including the lower face.",
+  "clues": {
+   "role": {
+    "text": "Front pillar of the midbrain that carries movement commands down from the cortex.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weakness of the opposite side of the body and face.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   }
+  ],
+  "verified": true
+ },
+ "tectum-of-midbrain": {
+  "what": "The “roof” of the midbrain, behind the aqueduct. It is made of the four colliculi.",
+  "does": "Handles reflexes to sight (upper pair) and sound (lower pair).",
+  "link": "A tumor pressing on it can stop a person from looking up. This is called Parinaud syndrome.",
+  "clues": {
+   "role": {
+    "text": "“Roof” whose four bumps handle reflexes to sight and sound.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Trouble looking up.",
+    "fits": [
+     "superior-colliculus",
+     "pretectum"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Tectal Tuberculoma: An Unusual Cause of Parinaud's Syndrome (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5898114/"
+   }
+  ],
+  "verified": true
+ },
+ "red-nucleus": {
+  "what": "A round nucleus in the midbrain, slightly pink in fresh tissue.",
+  "does": "Receives signals from the cerebellum and sends movement commands to the spinal cord.",
+  "link": "In people its path down the cord is small. The corticospinal tract has taken over most of that work.",
+  "clues": {
+   "role": {
+    "text": "Round midbrain relay from the cerebellum to the spinal cord, for limb movement.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   },
+   {
+    "title": "Synaptic Plasticity, Neurogenesis, and Functional Recovery after Spinal Cord Injury (2009)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2897707/"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-of-oculomotor-nerve": {
+  "what": "A cell group in the midbrain, close to the midline in front of the aqueduct.",
+  "does": "Moves most of the muscles that turn the eye, and lifts the upper eyelid.",
+  "link": "If it fails, the eye drifts outward and the lid droops.",
+  "clues": {
+   "role": {
+    "text": "Moves most of the eye’s muscles and lifts the upper eyelid.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The eye drifts outward and the lid droops.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-of-trochlear-nerve": {
+  "what": "A small cell group in the lower midbrain, just below the oculomotor nucleus.",
+  "does": "Moves one eye muscle, the superior oblique, which turns the eye down when you look toward your nose.",
+  "link": "The fiber bundle that links the eye-movement nuclei runs right beside it, so one small injury can affect both.",
+  "clues": {
+   "role": {
+    "text": "Moves the superior oblique, the eye muscle you need for looking down toward your nose.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "The Medial Longitudinal Fasciculus and Internuclear Opthalmoparesis: There’s More Than Meets the Eye (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7510542/"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-of-abducens-nerve": {
+  "what": "A cell group in the pons, under the floor of the fourth ventricle.",
+  "does": "Moves one eye muscle, the lateral rectus, which turns the eye outward.",
+  "link": "It also tells the opposite oculomotor nucleus to turn the other eye inward, so both eyes move together.",
+  "clues": {
+   "role": {
+    "text": "Moves the lateral rectus, which turns the eye outward.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.4 Balance: A Sense of Where You Are",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-4-balance-a-sense-of-where-you-are"
+   }
+  ],
+  "verified": true
+ },
+ "motor-nucleus-of-facial-nerve": {
+  "what": "A cell group in the lower pons.",
+  "does": "Moves the muscles of the face, for smiling, frowning and closing the eyes.",
+  "link": "A stroke in the cortex mostly weakens the lower face on the opposite side, because the forehead gets commands from both hemispheres.",
+  "clues": {
+   "role": {
+    "text": "Moves the muscles you smile, frown and blink with.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Systematic Review of Direct Outputs from the Cerebellum to the Brainstem and Diencephalon in Mammals (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10864519/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 10.3 Our Brain Gets Involved – Responsibilities of Upper Motor Systems",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-3-our-brain-gets-involved-responsibilities-of-upper-motor-systems"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "vestibular-nuclei": {
+  "what": "A group of nuclei where the pons meets the medulla.",
+  "does": "Receive balance signals from the inner ear and use them to steady the eyes, head and body.",
+  "link": "They keep your view steady while your head bobs as you walk. Trouble here causes dizziness.",
+  "clues": {
+   "role": {
+    "text": "Use signals from the inner ear to steady the eyes, head and body.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.4 Balance: A Sense of Where You Are",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-4-balance-a-sense-of-where-you-are"
+   }
+  ],
+  "verified": true
+ },
+ "cochlear-nuclei": {
+  "what": "Two cell groups on the side of the brainstem, where the medulla meets the pons.",
+  "does": "The first stop in the brain for signals from the inner ear about sound.",
+  "link": "Every fiber from the hearing nerve ends here. Damage on one side affects hearing in that same ear.",
+  "clues": {
+   "role": {
+    "text": "First stop in the brain for sound.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.2 How Does Acoustic Information Enter the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-2-how-does-acoustic-information-enter-the-brain"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-of-solitary-tract": {
+  "what": "A long, thin nucleus in the back of the medulla.",
+  "does": "Receives taste, and signals from the heart, lungs and gut.",
+  "link": "It takes part in the reflex that keeps your blood pressure steady when you stand up.",
+  "clues": {
+   "role": {
+    "text": "Receives taste, and news from the heart, lungs and gut.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-ambiguus": {
+  "what": "A thin column of cells deep in the medulla.",
+  "does": "Moves the muscles of the throat and voice box, for swallowing and speech. It also slows the heart through the vagus nerve.",
+  "link": "Damage nearby can also make the soft palate jerk in rhythm, a sign called palatal tremor.",
+  "clues": {
+   "role": {
+    "text": "Moves the throat and voice box for swallowing and speech.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   },
+   {
+    "title": "Palato-pharyngo-laryngeal myoclonus with recurrent retrograde feeding tube migration after cerebellar hemorrhagic stroke: a case report and review of hypertrophic olivary degeneration (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7268217/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-nucleus-of-vagus-nerve": {
+  "what": "A column of cells in the back of the medulla, beside the hypoglossal nucleus.",
+  "does": "Sends parasympathetic signals through the vagus nerve: it speeds digestion, narrows the airways and slows the heart.",
+  "link": "This is part of the “rest and digest” system.",
+  "clues": {
+   "role": {
+    "text": "“Rest and digest” output to the chest and belly.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-of-hypoglossal-nerve": {
+  "what": "A column of cells in the back of the medulla, close to the midline.",
+  "does": "Moves the muscles of the tongue.",
+  "link": "If it is damaged on one side, the tongue points toward the weak side when stuck out.",
+  "clues": {
+   "role": {
+    "text": "Moves the tongue.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The tongue points toward the weak side when stuck out.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Systematic Review of Direct Outputs from the Cerebellum to the Brainstem and Diencephalon in Mammals (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10864519/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "sensory-nuclei-of-trigeminal-nerve": {
+  "what": "A long chain of nuclei that runs from the midbrain through the pons and medulla into the upper spinal cord.",
+  "does": "Receive feeling from the face: touch in the pons, pain and temperature in the medulla, jaw position in the midbrain.",
+  "link": "The jaw-position part is the sensing half of the jaw-jerk reflex: tap the chin and the jaw closes.",
+  "clues": {
+   "role": {
+    "text": "Receive touch, pain and temperature from the face.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "motor-nucleus-of-trigeminal-nerve": {
+  "what": "A cell group in the pons.",
+  "does": "Moves the muscles you chew with.",
+  "link": "It works with the nearby jaw-position cells in the jaw-jerk reflex: tap the chin and the jaw closes.",
+  "clues": {
+   "role": {
+    "text": "Moves the muscles you chew with.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "accessory-nucleus-of-oculomotor-nerve": {
+  "what": "A small cell group in the midbrain, also called the Edinger–Westphal nucleus.",
+  "does": "Makes the pupil smaller in bright light and helps the lens focus up close.",
+  "link": "Doctors test it by shining a light in one eye: both pupils should shrink.",
+  "clues": {
+   "role": {
+    "text": "Shrinks the pupils in bright light.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The pupil no longer shrinks in bright light.",
+    "fits": [
+     "pretectum"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.2 Autonomic Reflexes and Homeostasis",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "superior-salivatory-nucleus": {
+  "what": "A small cell group where the pons meets the medulla.",
+  "does": "Sends signals through the facial nerve to make tears, and saliva from the glands under the tongue and jaw.",
+  "link": "The smell or thought of food is enough to start the saliva.",
+  "clues": {
+   "role": {
+    "text": "Works through the facial nerve to make tears and some of your saliva.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 23.3 The Mouth, Pharynx, and Esophagus",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.1 Divisions of the Autonomic Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-salivatory-nucleus": {
+  "what": "A small cell group in the upper medulla.",
+  "does": "Sends signals through the glossopharyngeal nerve to the parotid gland, which makes saliva.",
+  "link": "The parotid glands lie near the ears, over the chewing muscle.",
+  "clues": {
+   "role": {
+    "text": "Works through the glossopharyngeal nerve to make saliva in the gland in front of the ear.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 23.3 The Mouth, Pharynx, and Esophagus",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-cochlear-nucleus": {
+  "what": "The front part of the cochlear nuclei, on the side of the brainstem.",
+  "does": "Passes on the exact timing of sounds to the next stops in the pathway.",
+  "link": "Farther along, the brain compares that timing between the two ears to tell whether a sound comes from the left or the right.",
+  "clues": {
+   "role": {
+    "text": "Keeps the exact timing of sounds, so the brain can tell left from right.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.2 How Does Acoustic Information Enter the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-2-how-does-acoustic-information-enter-the-brain"
+   },
+   {
+    "title": "Cellular Computations Underlying Detection of Gaps in Sounds and Lateralizing Sound Sources (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5624792/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.3 How Does the Brain Process Acoustic Information?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-3-how-does-the-brain-process-acoustic-information"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-cochlear-nucleus": {
+  "what": "The back part of the cochlear nuclei, on the side of the brainstem.",
+  "does": "Is one of the first stops for sound, and holds its own complete map from low to high pitch.",
+  "link": "Its neighbor, the anterior cochlear nucleus, has a map of its own. The same sound is analyzed in several ways at once.",
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.2 How Does Acoustic Information Enter the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-2-how-does-acoustic-information-enter-the-brain"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-of-accessory-nerve": {
+  "what": "A column of cells in the upper spinal cord, just below the medulla.",
+  "does": "Moves two muscles of the neck and shoulder: one turns the head, the other shrugs the shoulder.",
+  "link": "Doctors test it by asking you to shrug, or turn your head, against their hand.",
+  "clues": {
+   "role": {
+    "text": "Turns the head and shrugs the shoulders.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "interpeduncular-fossa": {
+  "what": "The hollow on the front of the midbrain, between the two crura cerebri.",
+  "does": "Is a space, not a nucleus. The oculomotor nerves leave the brainstem here.",
+  "link": "It is a landmark on brain scans: the mammillary bodies sit just in front of it.",
+  "clues": {
+   "role": {
+    "text": "Hollow where the oculomotor nerves leave the midbrain.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Novel Human Brainstem Map Based on True-Color Sectioned Images (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10010912/"
+   }
+  ],
+  "verified": true
+ },
+ "brachium-of-superior-colliculus": {
+  "what": "A thin band of fibers on the side of the upper midbrain.",
+  "does": "Links the superior colliculus with the visual pathway beside the lateral geniculate nucleus.",
+  "link": "Not all signals from the eyes go to the cortex. This route serves quick turns of the eyes and head.",
+  "clues": {
+   "role": {
+    "text": "Band of fibers that links the midbrain’s visual bump with the visual pathway.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Novel Human Brainstem Map Based on True-Color Sectioned Images (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10010912/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "brachium-of-inferior-colliculus": {
+  "what": "A thin band of fibers on the side of the midbrain.",
+  "does": "Carries sound signals from the midbrain up to the medial geniculate body of the thalamus.",
+  "link": "It is one link in the hearing chain: ear, brainstem, midbrain, thalamus, cortex.",
+  "clues": {
+   "role": {
+    "text": "Band of fibers that carries sound from the midbrain to the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.2 How Does Acoustic Information Enter the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-2-how-does-acoustic-information-enter-the-brain"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "substantia-nigra": {
+  "what": "A dark band of cells in the midbrain, just behind the crus cerebri.",
+  "does": "Sends dopamine to the caudate nucleus and putamen, which helps start and smooth movement.",
+  "link": "In Parkinson’s disease these cells die. The result is slow movement, stiffness and a shaking hand at rest.",
+  "clues": {
+   "role": {
+    "text": "Sends dopamine to the striatum to help start movement.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Parkinson’s disease: slow movement, stiffness and shaking at rest.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 12.5 Communication Between Neurons",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 10.4 Nervous System Control of Muscle Tension",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension"
+   },
+   {
+    "title": "Subthalamic Nucleus Deep Brain Stimulation: Basic Concepts and Novel Perspectives (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5617209/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-olivary-complex": {
+  "what": "A folded sheet of cells inside the olive of the medulla.",
+  "does": "Sends climbing fibers to the cerebellum. They help it notice mistakes and learn movements.",
+  "link": "If its link with the cerebellum and midbrain is cut, it can swell, and the soft palate starts to jerk in rhythm.",
+  "clues": {
+   "role": {
+    "text": "Sends climbing fibers to the cerebellum, which helps you learn movements.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Swells when its link is cut, and the soft palate jerks in rhythm.",
+    "fits": [
+     "red-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "The Cerebellum as an Embodying Machine (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10928951/"
+   },
+   {
+    "title": "Palatal Tremor – Pathophysiology, Clinical Features, Investigations, Management and Future Challenges (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7546106/"
+   }
+  ],
+  "verified": true
+ },
+ "periaqueductal-gray-substance": {
+  "what": "A sleeve of gray matter around the aqueduct in the midbrain.",
+  "does": "Turns down pain signals, and helps set off fight-or-flight reactions.",
+  "link": "Opioid drugs such as morphine work partly by acting here.",
+  "clues": {
+   "role": {
+    "text": "Gray sleeve that turns pain down, and helps set off fight-or-flight.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.4 Pain Relief",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-4-pain-relief"
+   },
+   {
+    "title": "The Brainstem in Emotion: A Review (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5343067/"
+   }
+  ],
+  "verified": true
+ },
+ "nuclei-of-anterior-tegmental-area": {
+  "what": "A cell group in the middle of the midbrain floor, usually called the ventral tegmental area (VTA).",
+  "does": "Sends dopamine to the nucleus accumbens and frontal cortex. It signals reward, above all when it is better than expected.",
+  "link": "Addictive drugs raise dopamine along this route.",
+  "clues": {
+   "role": {
+    "text": "Sends dopamine to the nucleus accumbens when a reward beats your expectations.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 3.2 Neurotransmitters Made from Amino Acids",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/3-2-neurotransmitters-made-from-amino-acids"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 11.4 Sex Differences in Brain Circuits and Susceptibility to Psychiatric Disease",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/11-4-sex-differences-in-brain-circuits-and-susceptibility-to-psychiatric-disease"
+   }
+  ],
+  "verified": true
+ },
+ "pedunculopontine-tegmental-nucleus": {
+  "what": "A cell group where the midbrain meets the pons.",
+  "does": "Uses acetylcholine to help keep you awake, and takes part in walking.",
+  "link": "It gets signals from the subthalamic nucleus, so movement circuits and waking circuits meet here.",
+  "clues": {
+   "role": {
+    "text": "Uses acetylcholine to help with waking and with walking.",
+    "fits": [
+     "lateroposterior-tegmental-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Neurophysiology of Sleep and Wakefulness: Basic Science and Clinical Implications (2008)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2701283/"
+   },
+   {
+    "title": "Anatomy and Connectivity of the Subthalamic Nucleus in Humans and Non-human Primates (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7189217/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-raphe-nucleus": {
+  "what": "A cell group on the midline of the midbrain, just below the aqueduct. Also called the dorsal raphe nucleus.",
+  "does": "Sends serotonin to much of the brain. Takes part in mood, waking and pain control.",
+  "link": "Many antidepressants work by keeping the serotonin from cells like these active for longer.",
+  "clues": {
+   "role": {
+    "text": "Sends serotonin to much of the brain; takes part in mood and waking.",
+    "fits": [
+     "median-raphe-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 15.3 Regulation of Sleep",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/15-3-regulation-of-sleep"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 13.4 Mood and Emotional Disorders Associated with Depression",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/13-4-mood-and-emotional-disorders-associated-with-depression"
+   },
+   {
+    "title": "Review of the Midbrain Ascending Arousal Network Nuclei and Implications for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS), Gulf War Illness (GWI) and Postexertional Malaise (PEM) (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8870178/"
+   }
+  ],
+  "verified": true
+ },
+ "median-raphe-nucleus": {
+  "what": "A cell group on the midline where the pons meets the midbrain.",
+  "does": "Makes serotonin. Together with the posterior raphe nucleus, it is part of the network that keeps you awake.",
+  "link": "While you are awake, serotonin from here holds back the hypothalamic cells that switch on sleep.",
+  "clues": {
+   "role": {
+    "text": "Midline cells whose serotonin holds back the brain’s sleep switch.",
+    "fits": [
+     "posterior-raphe-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Review of the Midbrain Ascending Arousal Network Nuclei and Implications for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS), Gulf War Illness (GWI) and Postexertional Malaise (PEM) (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8870178/"
+   },
+   {
+    "title": "Neurophysiology of Sleep and Wakefulness: Basic Science and Clinical Implications (2008)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2701283/"
+   }
+  ],
+  "verified": true
+ },
+ "tegmentum-of-midbrain": {
+  "what": "The part of the midbrain in front of the aqueduct and behind the substantia nigra. The name means “floor”.",
+  "does": "Holds the red nucleus, the nuclei for eye movement and part of the network that keeps you awake.",
+  "link": "Damage here can cause coma, because the waking system passes through it.",
+  "clues": {
+   "role": {
+    "text": "Holds the red nucleus, eye-movement nuclei and part of the waking system.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Coma, when the waking network inside it is cut.",
+    "fits": [
+     "reticular-formation-of-midbrain",
+     "tegmentum-of-pons"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Advances in understanding and treating disorders of consciousness caused by brainstem injury (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12536528/"
+   }
+  ],
+  "verified": true
+ },
+ "basilar-part-of-pons": {
+  "what": "The large bulging front part of the pons.",
+  "does": "Holds the pontine nuclei, which pass plans from the cortex to the cerebellum, and the movement fibers on their way down.",
+  "link": "A stroke here can cause locked-in syndrome: awake and aware, but able to move little more than the eyes.",
+  "clues": {
+   "role": {
+    "text": "Front bulge that passes plans from the cortex on to the cerebellum.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Locked-in syndrome: awake and aware, but able to move little more than the eyes.",
+    "fits": [
+     "pons"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 10.3 Our Brain Gets Involved – Responsibilities of Upper Motor Systems",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-3-our-brain-gets-involved-responsibilities-of-upper-motor-systems"
+   },
+   {
+    "title": "Locked-in Syndrome Due to Meningovascular Syphilis: A Case Report and Literature Review (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177359/"
+   },
+   {
+    "title": "Neuroscience of consciousness in the locked‐in syndrome: Prognostic and diagnostic review (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10529330/"
+   }
+  ],
+  "verified": true
+ },
+ "tegmentum-of-pons": {
+  "what": "The back part of the pons, behind the bulge, along the floor of the fourth ventricle.",
+  "does": "Holds nuclei for the face, eyes and hearing, and part of the network that keeps you awake.",
+  "link": "Damage to its upper part can cause coma.",
+  "clues": {
+   "role": {
+    "text": "Back part of the “bridge”: cranial nerve nuclei and part of the waking system.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Advances in understanding and treating disorders of consciousness caused by brainstem injury (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12536528/"
+   }
+  ],
+  "verified": true
+ },
+ "pretectum": {
+  "what": "A small area just above the superior colliculus, where the midbrain meets the thalamus.",
+  "does": "Receives light signals from the eyes and passes them on to shrink both pupils.",
+  "link": "It signals both sides of the midbrain. That is why a light in one eye shrinks both pupils.",
+  "clues": {
+   "role": {
+    "text": "Passes on light signals so that both pupils shrink together.",
+    "fits": [
+     "accessory-nucleus-of-oculomotor-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "caerulean-nucleus": {
+  "what": "A small, bluish cell group in the back of the upper pons. Usually called the locus coeruleus.",
+  "does": "Sends norepinephrine to almost the whole brain, which keeps you alert.",
+  "link": "Cells here are lost in both Alzheimer’s and Parkinson’s disease, often early on.",
+  "clues": {
+   "role": {
+    "text": "Main source of norepinephrine in the brain; keeps you alert.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 3.2 Neurotransmitters Made from Amino Acids",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/3-2-neurotransmitters-made-from-amino-acids"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 15.3 Regulation of Sleep",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/15-3-regulation-of-sleep"
+   },
+   {
+    "title": "The Locus Coeruleus—Noradrenergic System in the Healthy and Diseased Brain: A Narrative Review (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12409474/"
+   },
+   {
+    "title": "Locus coeruleus-norepinephrine: basic functions and insights into Parkinson’s disease (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034292/"
+   }
+  ],
+  "verified": true
+ },
+ "parabrachial-nuclei": {
+  "what": "A cell group in the upper pons, around the superior cerebellar peduncle.",
+  "does": "Passes on signals about pain, itch and breathing, and helps you wake.",
+  "link": "When carbon dioxide builds up during sleep, cells here help wake you so that you breathe.",
+  "clues": {
+   "role": {
+    "text": "Passes on pain, itch and breathing signals, and helps wake you.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.3 Pain and Itch",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-3-pain-and-itch"
+   },
+   {
+    "title": "Wake-Sleep Circuitry: An Overview (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531075/"
+   },
+   {
+    "title": "High Resolution Postmortem MRI Discovers Developing Structural Connectivity in the Human Ascending Arousal Network (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12665045/"
+   }
+  ],
+  "verified": true
+ },
+ "rostral-pontine-reticular-nucleus": {
+  "what": "A cell group in the core of the upper pons, part of the reticular formation.",
+  "does": "Is part of the network of brainstem nuclei that keeps the brain awake.",
+  "link": "Cells in the core of the pons also send fibers down the cord. Farther down, some of them make you jump at a sudden loud noise.",
+  "clues": {
+   "role": {
+    "text": "Reticular core of the upper pons; part of the waking network.",
+    "fits": [
+     "tegmentum-of-pons"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Advances in understanding and treating disorders of consciousness caused by brainstem injury (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12536528/"
+   },
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   }
+  ],
+  "verified": true
+ },
+ "reticular-formation-of-midbrain": {
+  "what": "A loose net of cells in the core of the midbrain.",
+  "does": "Is part of the network that keeps the cortex awake and paying attention.",
+  "link": "Damage here on both sides can cause coma, even if the cortex is healthy.",
+  "clues": {
+   "role": {
+    "text": "Loose net of cells that keeps the cortex awake and attentive.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Coma, even though the cortex is healthy.",
+    "fits": [
+     "tegmentum-of-midbrain",
+     "tegmentum-of-pons"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Advances in understanding and treating disorders of consciousness caused by brainstem injury (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12536528/"
+   }
+  ],
+  "verified": true
+ },
+ "lateroposterior-tegmental-nucleus": {
+  "what": "A cell group in the upper pons, beside the caerulean nucleus. Usually called the laterodorsal tegmental nucleus.",
+  "does": "Uses acetylcholine to help keep the brain awake, and takes part in dreaming (REM) sleep.",
+  "link": "Its cells are active when you are awake and again when you dream, but quiet in deep sleep.",
+  "clues": {
+   "role": {
+    "text": "Uses acetylcholine; active when you are awake and when you dream.",
+    "fits": [
+     "pedunculopontine-tegmental-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Neurophysiology of Sleep and Wakefulness: Basic Science and Clinical Implications (2008)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2701283/"
+   }
+  ],
+  "verified": true
+ }
+}

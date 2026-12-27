@@ -1,0 +1,642 @@
+{
+ "corticospinal-fibers": {
+  "what": "The great movement pathway from the motor cortex down through the brainstem to the cord.",
+  "does": "Carries commands for deliberate movement of the arms, legs and trunk.",
+  "link": "Most of the fibers cross in the medulla. A stroke on the left weakens the right side of the body.",
+  "clues": {
+   "role": {
+    "text": "Carries movement commands from the motor cortex to the cord.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A stroke cuts these fibers, and the opposite arm and leg go weak.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   }
+  ],
+  "verified": true
+ },
+ "medial-lemniscus": {
+  "what": "A ribbon of fibers that runs up the brainstem from the medulla to the thalamus.",
+  "does": "Carries fine touch, vibration and body position from the opposite side of the body.",
+  "link": "It is the second leg of the dorsal column pathway, after the fibers have crossed in the medulla.",
+  "clues": {
+   "role": {
+    "text": "Carries fine touch and body position up the brainstem to the thalamus.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Loss of fine touch and body position on the opposite side, but not of pain.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   }
+  ],
+  "verified": true
+ },
+ "arcuate-fasciculus": {
+  "what": "A curved bundle that links the temporal and frontal lobes around the end of the lateral sulcus.",
+  "does": "Links the areas for understanding words with the areas for speaking them.",
+  "link": "Damage in this area has been tied to trouble repeating words that a person understands well.",
+  "clues": {
+   "role": {
+    "text": "Curved link between understanding words and speaking them.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Understands speech, but struggles to repeat it.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 4.4 How Do Connections Differ Across Species?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/4-4-how-do-connections-differ-across-species"
+   },
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-longitudinal-fasciculus": {
+  "what": "A long bundle that links the parietal and frontal lobes, along the side of each half of the brain.",
+  "does": "Helps with attention to the space around you, and with speech.",
+  "link": "It works with the arcuate fasciculus. Some books count the two as one.",
+  "clues": {
+   "role": {
+    "text": "Long link between the parietal and frontal lobes; helps you attend to the space around you.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "The inferior fronto-occipital fasciculus: bridging phylogeny, ontogeny and functional anatomy (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074009/"
+   }
+  ],
+  "verified": true
+ },
+ "cingulum": {
+  "what": "A long bundle inside the cingulate gyrus, which curls around the corpus callosum to the temporal lobe.",
+  "does": "Links parts of the limbic system: cingulate cortex, frontal lobe and hippocampal area.",
+  "link": "It is one of the links in the Papez circuit for memory.",
+  "clues": {
+   "role": {
+    "text": "Curls around the corpus callosum and links limbic areas.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   },
+   {
+    "title": "The Bulb, the Brain and the Being: New Insights into Olfactory System Anatomy, Organization and Connectivity (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12025486/"
+   }
+  ],
+  "verified": true
+ },
+ "uncinate-fasciculus-of-cerebrum": {
+  "what": "A hook-shaped bundle that links the front of the temporal lobe with the bottom of the frontal lobe.",
+  "does": "Links word meanings, memories and emotion with decisions.",
+  "link": "“Uncinate” means hooked. Its exact job is still debated.",
+  "clues": {
+   "role": {
+    "text": "Hooked link between the temporal pole and the bottom of the frontal lobe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "Neurosurgical Treatment of Pain (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9688870/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-longitudinal-fasciculus": {
+  "what": "A long bundle that runs between the occipital lobe and the front of the temporal lobe.",
+  "does": "Helps you recognize what you see, such as objects, faces and written words.",
+  "link": "Touching the left one with a small current during awake surgery can stop a person from reading.",
+  "clues": {
+   "role": {
+    "text": "Links the occipital and temporal lobes, to recognize what you see.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-occipitofrontal-fasciculus": {
+  "what": "One of the longest bundles in the brain, from the occipital lobe to the frontal lobe, deep to the insula.",
+  "does": "Takes part in the meaning of words and pictures.",
+  "link": "In awake surgery, a small current here has briefly stopped a person from reading and writing.",
+  "clues": {
+   "role": {
+    "text": "Links the occipital and frontal lobes; helps with the meaning of words.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "vertical-occipital-fasciculi": {
+  "what": "A short, upright bundle at the back of the brain.",
+  "does": "Links the upper and lower visual areas on the side of the occipital lobe.",
+  "link": "It has been tied to learning to read. It was described in the 1800s and then almost forgotten.",
+  "clues": {
+   "role": {
+    "text": "Upright link between the upper and lower visual areas.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "alveus": {
+  "what": "A thin white sheet that covers the hippocampus on the side of the ventricle.",
+  "does": "Gathers the fibers that leave the hippocampus. They then form the fimbria and the fornix.",
+  "link": "The open sources checked for this app do not describe it by itself, so it is never quizzed.",
+  "sources": [
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   }
+  ],
+  "verified": false
+ },
+ "optic-radiation": {
+  "what": "A fan of fibers from the lateral geniculate nucleus to the visual cortex.",
+  "does": "Carries sight on the last leg to the cortex.",
+  "link": "Part of it loops forward through the temporal lobe. Damage there cuts away an upper corner of the view.",
+  "clues": {
+   "role": {
+    "text": "Fan of fibers that carries sight to the cortex.",
+    "fits": [
+     "posterior-thalamic-radiation"
+    ]
+   },
+   "harm": {
+    "text": "A missing upper corner of the view in both eyes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Tractometry of Human Visual White Matter Pathways in Health and Disease (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11234945/"
+   },
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   }
+  ],
+  "verified": true
+ },
+ "acoustic-radiation": {
+  "what": "A bundle from the medial geniculate nucleus to the auditory cortex.",
+  "does": "Carries sound on the last leg to the cortex.",
+  "link": "It is short and runs nearly sideways through other bundles, so it is hard to see on scans.",
+  "clues": {
+   "role": {
+    "text": "Carries sound from the thalamus to the cortex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Missing Connection: A Review of the Macrostructural Anatomy and Tractography of the Acoustic Radiation (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6416820/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-thalamic-radiation": {
+  "what": "Fibers between the front and inner thalamus and the frontal lobe.",
+  "does": "Lets the thalamus and the prefrontal cortex work together on planning and memory.",
+  "link": "It passes through the front limb of the internal capsule. A stroke there can make a person dull and forgetful.",
+  "clues": {
+   "role": {
+    "text": "Joins the thalamus with the prefrontal cortex, through the front of the internal capsule.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   },
+   {
+    "title": "The structural connectivity mapping of the intralaminar thalamic nuclei (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10366221/"
+   }
+  ],
+  "verified": true
+ },
+ "central-thalamic-radiation": {
+  "what": "Fibers between the thalamus and the cortex around the central sulcus.",
+  "does": "Carries body feeling up to the sensory cortex, and signals between the thalamus and the motor cortex.",
+  "link": "It passes through the back limb of the internal capsule, close to the movement fibers. One small stroke can hit both.",
+  "clues": {
+   "role": {
+    "text": "Joins the thalamus with the movement and touch areas of the cortex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Representation of White Matter in the Central Nervous System (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6301254/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.2 Somatosensation in the Central Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-2-somatosensation-in-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-thalamic-radiation": {
+  "what": "Fibers between the back of the thalamus and the parietal and occipital lobes.",
+  "does": "Carries sight and links the pulvinar with the cortex.",
+  "link": "The optic radiation is its best known part.",
+  "clues": {
+   "role": {
+    "text": "Joins the back of the thalamus with the parietal and occipital lobes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Representation of White Matter in the Central Nervous System (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6301254/"
+   },
+   {
+    "title": "A Missing Connection: A Review of the Macrostructural Anatomy and Tractography of the Acoustic Radiation (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6416820/"
+   }
+  ],
+  "verified": true
+ },
+ "ansa-lenticularis": {
+  "what": "A bundle that loops under the internal capsule, from the globus pallidus to the thalamus.",
+  "does": "Carries signals of the basal nuclei to the thalamus, to help choose movements.",
+  "link": "“Ansa” is Latin for handle or loop. It goes around the capsule, while the lenticular fasciculus goes through it.",
+  "clues": {
+   "role": {
+    "text": "Loops around the internal capsule, from the globus pallidus to the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Anatomy and Connectivity of the Subthalamic Nucleus in Humans and Non-human Primates (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7189217/"
+   },
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   }
+  ],
+  "verified": true
+ },
+ "lenticular-fasciculus": {
+  "what": "A bundle that cuts through the internal capsule, from the globus pallidus to the thalamus.",
+  "does": "Carries signals of the basal nuclei to the thalamus, to help choose movements.",
+  "link": "It runs just above the subthalamic nucleus, then joins the ansa lenticularis.",
+  "clues": {
+   "role": {
+    "text": "Cuts straight through the internal capsule, from the globus pallidus to the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Single DBS-Lead to Stimulate the Thalamus and Subthalamus: Two-Story Targets for Tremor Disorders (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8820320/"
+   },
+   {
+    "title": "Anatomy and Connectivity of the Subthalamic Nucleus in Humans and Non-human Primates (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7189217/"
+   }
+  ],
+  "verified": true
+ },
+ "subthalamic-fasciculus": {
+  "what": "A small bundle between the globus pallidus and the subthalamic nucleus.",
+  "does": "Carries signals both ways in the indirect pathway, which keeps unwanted movements down.",
+  "link": "It lets the outer globus pallidus hold back the subthalamic nucleus, and lets that nucleus answer.",
+  "clues": {
+   "role": {
+    "text": "Two-way link of the indirect pathway, below the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Subthalamic Nucleus Deep Brain Stimulation: Basic Concepts and Novel Perspectives (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5617209/"
+   }
+  ],
+  "verified": true
+ },
+ "corticonuclear-fibers": {
+  "what": "Fibers from the motor cortex to the cranial nerve nuclei in the brainstem. Often called the corticobulbar tract.",
+  "does": "Carry commands for the face, jaw, tongue and throat.",
+  "link": "They reach nuclei on both sides, so one stroke seldom stops the throat or jaw completely. The lower face is the exception.",
+  "clues": {
+   "role": {
+    "text": "Carry commands from the motor cortex for the face, tongue and throat.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 10.3 Our Brain Gets Involved – Responsibilities of Upper Motor Systems",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-3-our-brain-gets-involved-responsibilities-of-upper-motor-systems"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "The functional anatomy of central auditory processing (2015)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4518744/"
+   }
+  ],
+  "verified": true
+ },
+ "corticopontine-fibers": {
+  "what": "Fibers from the cortex to cell groups in the front of the pons.",
+  "does": "Send the cerebellum a copy of what the cortex plans, by way of the pons.",
+  "link": "Thinking areas send fibers here too. It is one reason why the cerebellum matters for more than movement.",
+  "clues": {
+   "role": {
+    "text": "Send a copy of the cortex’s plans toward the cerebellum.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   }
+  ],
+  "verified": true
+ },
+ "dentatothalamic-tract": {
+  "what": "A pathway from the dentate nucleus of the cerebellum to the opposite thalamus.",
+  "does": "Carries the cerebellum’s corrections toward the motor cortex.",
+  "link": "Electrodes that reach this pathway can calm severe shaking (tremor).",
+  "clues": {
+   "role": {
+    "text": "Carries the cerebellum’s corrections to the opposite thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   },
+   {
+    "title": "A Single DBS-Lead to Stimulate the Thalamus and Subthalamus: Two-Story Targets for Tremor Disorders (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8820320/"
+   },
+   {
+    "title": "Palatal Tremor – Pathophysiology, Clinical Features, Investigations, Management and Future Challenges (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7546106/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-forebrain-bundle": {
+  "what": "A loose bundle that runs along the side of the hypothalamus, between the brainstem and the base of the frontal lobe.",
+  "does": "Carries dopamine and serotonin fibers. It is a main path of the reward system.",
+  "link": "Rats with an electrode here will press a lever for a tiny current again and again.",
+  "clues": {
+   "role": {
+    "text": "Main path for dopamine fibers of the reward system.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   },
+   {
+    "title": "A Decade of Progress in Deep Brain Stimulation of the Subcallosal Cingulate for the Treatment of Depression (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7601903/"
+   }
+  ],
+  "verified": true
+ },
+ "frontal-forceps": {
+  "what": "The front part of the corpus callosum’s fibers, which curves forward into both frontal lobes.",
+  "does": "Links the left and right prefrontal cortex.",
+  "link": "On a scan from above it looks like a pair of tongs. That is what “forceps” means.",
+  "clues": {
+   "role": {
+    "text": "Curves forward from the corpus callosum and joins the two frontal lobes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Redundancy circuits of the commissural pathways in human and rhesus macaque brains (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8046059/"
+   }
+  ],
+  "verified": true
+ },
+ "occipital-forceps": {
+  "what": "The back part of the corpus callosum’s fibers, which curves backward into both occipital lobes.",
+  "does": "Links the visual areas of the two halves of the brain.",
+  "link": "It lets you see one whole picture, though each half of the brain gets only half of the view.",
+  "clues": {
+   "role": {
+    "text": "Curves backward from the corpus callosum and joins the two occipital lobes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Tractometry of Human Visual White Matter Pathways in Health and Disease (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11234945/"
+   }
+  ],
+  "verified": true
+ },
+ "tapetum": {
+  "what": "A thin sheet of corpus callosum fibers that lines the side wall of the lateral ventricle’s back part.",
+  "does": "Links the temporal lobes of the two halves of the brain.",
+  "link": "The name is Latin for “carpet”. It lies between the ventricle and the optic radiation.",
+  "clues": {
+   "role": {
+    "text": "“Carpet” of fibers along the ventricle that joins the two temporal lobes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Redundancy circuits of the commissural pathways in human and rhesus macaque brains (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8046059/"
+   },
+   {
+    "title": "Tractometry of Human Visual White Matter Pathways in Health and Disease (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11234945/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-lemniscus": {
+  "what": "A bundle on the side of the pons that runs up to the inferior colliculus.",
+  "does": "Carries sound up the brainstem, with signals from both ears.",
+  "link": "Because both ears feed it, damage on one side does not make either ear deaf.",
+  "clues": {
+   "role": {
+    "text": "Carries sound up the brainstem to the inferior colliculus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.2 How Does Acoustic Information Enter the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-2-how-does-acoustic-information-enter-the-brain"
+   }
+  ],
+  "verified": true
+ },
+ "spinal-lemniscus": {
+  "what": "The spinothalamic pathway as it runs through the brainstem to the thalamus.",
+  "does": "Carries pain, temperature and crude touch from the opposite side of the body.",
+  "link": "A stroke in the side of the medulla can hit it. The person then feels no pain on the opposite side of the body.",
+  "clues": {
+   "role": {
+    "text": "Carries pain and temperature up past the medulla to the thalamus.",
+    "fits": []
+   },
+   "harm": {
+    "text": "No pain or temperature on the opposite side of the body, though fine touch is normal.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "medial-longitudinal-fasciculus": {
+  "what": "A thin bundle close to the midline, through most of the brainstem.",
+  "does": "Links the nuclei that move the eyes, so that both eyes turn together.",
+  "link": "In multiple sclerosis it is often damaged. One eye then cannot turn in toward the nose when looking to the side.",
+  "clues": {
+   "role": {
+    "text": "Links the eye-movement nuclei, so that both eyes turn together.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Looking to one side, one eye fails to follow toward the nose.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   },
+   {
+    "title": "The Medial Longitudinal Fasciculus and Internuclear Opthalmoparesis: There’s More Than Meets the Eye (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7510542/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-longitudinal-fasciculus": {
+  "what": "A thin bundle from the hypothalamus down through the gray matter of the brainstem to the cord.",
+  "does": "Carries the hypothalamus’s orders to the automatic body systems, such as heart, glands and gut.",
+  "link": "Do not mix it up with the medial longitudinal fasciculus, which is for eye movement.",
+  "clues": {
+   "role": {
+    "text": "Carries the hypothalamus’s orders for heart, glands and gut down the brainstem.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   }
+  ],
+  "verified": true
+ },
+ "central-tegmental-tract": {
+  "what": "A bundle that runs down the middle of the brainstem from the red nucleus to the inferior olive.",
+  "does": "Is part of a loop between the red nucleus, the olive and the cerebellum that helps fine-tune movement.",
+  "link": "Damage here can make the olive swell and the soft palate jerk in rhythm.",
+  "clues": {
+   "role": {
+    "text": "Runs from the red nucleus down to the inferior olive.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The soft palate jerks in rhythm, and the olive swells.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Palatal Tremor – Pathophysiology, Clinical Features, Investigations, Management and Future Challenges (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7546106/"
+   }
+  ],
+  "verified": true
+ }
+}

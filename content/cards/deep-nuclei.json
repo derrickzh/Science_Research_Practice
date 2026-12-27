@@ -1,0 +1,828 @@
+{
+ "nucleus-accumbens": {
+  "what": "A small cell group where the caudate and putamen meet, at the bottom front of the brain.",
+  "does": "Is a key part of the reward system. It gets dopamine from the midbrain and helps turn wanting into doing.",
+  "link": "Addictive drugs raise dopamine here. That is part of why the wish for them becomes so strong.",
+  "clues": {
+   "role": {
+    "text": "Key reward area; addictive drugs raise dopamine here.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 11.4 Sex Differences in Brain Circuits and Susceptibility to Psychiatric Disease",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/11-4-sex-differences-in-brain-circuits-and-susceptibility-to-psychiatric-disease"
+   },
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   }
+  ],
+  "verified": true
+ },
+ "subthalamic-nucleus": {
+  "what": "A small lens-shaped cell group just below the thalamus.",
+  "does": "Acts as a brake on movement. It drives the parts of the basal nuclei that hold movement back.",
+  "link": "In Parkinson’s disease, calming it with a thin electrode (deep brain stimulation) eases stiffness, slowness and shaking.",
+  "clues": {
+   "role": {
+    "text": "Brake on movement; a target of electrodes in Parkinson’s disease.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Subthalamic Nucleus Deep Brain Stimulation: Basic Concepts and Novel Perspectives (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5617209/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-segment-of-globus-pallidus": {
+  "what": "The outer part of the globus pallidus, next to the putamen.",
+  "does": "Is a stop on the indirect pathway. It normally holds back the subthalamic nucleus.",
+  "link": "The indirect pathway keeps unwanted movements down. This segment is its second step.",
+  "clues": {
+   "role": {
+    "text": "Second step of the indirect pathway; holds back the subthalamic nucleus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Subthalamic Nucleus Deep Brain Stimulation: Basic Concepts and Novel Perspectives (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5617209/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-segment-of-globus-pallidus": {
+  "what": "The inner part of the globus pallidus, next to the internal capsule.",
+  "does": "Is a main way out of the basal nuclei. It holds back the thalamus until a movement is chosen.",
+  "link": "It works like a hand on a brake: to move, the brain lifts the hand.",
+  "clues": {
+   "role": {
+    "text": "Way out of the basal nuclei; holds back the thalamus until you move.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 10.3 Our Brain Gets Involved – Responsibilities of Upper Motor Systems",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-3-our-brain-gets-involved-responsibilities-of-upper-motor-systems"
+   }
+  ],
+  "verified": true
+ },
+ "head-of-caudate-nucleus": {
+  "what": "The thick front end of the caudate nucleus. It bulges into the front horn of the lateral ventricle.",
+  "does": "Belongs to the striatum, which gets signals from the cortex and helps choose what to do.",
+  "link": "It is easy to find on a scan, because it bulges into the ventricle.",
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "body-of-caudate-nucleus": {
+  "what": "The long middle part of the caudate nucleus. It arches over the thalamus beside the lateral ventricle.",
+  "does": "Belongs to the striatum, which gets signals from nearly the whole cortex and helps choose actions.",
+  "link": "The caudate makes one long C-shaped curve, so one side-to-side slice through the brain can cut it twice.",
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "tail-of-caudate-nucleus": {
+  "what": "The thin back end of the caudate nucleus. It curls down and forward into the temporal lobe.",
+  "does": "Belongs to the striatum, like the rest of the caudate nucleus.",
+  "link": "The open sources checked for this app say little about the tail by itself, so it is never quizzed.",
+  "sources": [
+   {
+    "title": "Medial Pulvinar Stimulation in Temporal Lobe Epilepsy: A Literature Review and a Hypothesis Based on Neuroanatomical Findings (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10071339/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": false
+ },
+ "claustrum": {
+  "what": "A thin sheet of gray matter between the insula and the putamen.",
+  "does": "Has links with most of the cortex. Its job is still debated: attention, sleep and awareness have all been suggested.",
+  "link": "Its name is Latin for “enclosed place”. The open sources checked for this app do not settle its job, so it is never quizzed.",
+  "sources": [
+   {
+    "title": "Anatomy and Connectivity of the Subthalamic Nucleus in Humans and Non-human Primates (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7189217/"
+   },
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   }
+  ],
+  "verified": false
+ },
+ "anterior-nuclei-of-thalamus": {
+  "what": "A cell group at the front top of the thalamus.",
+  "does": "Passes memory signals from the mammillary bodies on to the cingulate cortex.",
+  "link": "Damage here can cause lasting trouble with new memories.",
+  "clues": {
+   "role": {
+    "text": "Passes memory signals from the mammillary bodies to the cingulate cortex.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Badly damaged in Korsakoff syndrome, so new memories no longer form.",
+    "fits": [
+     "mediodorsal-nucleus",
+     "mamillothalamic-fasciculus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   },
+   {
+    "title": "Thiamine Deficiency and Brain Injury: Neuroanatomical Changes in the Wernicke-Korsakoff Syndrome (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12535404/"
+   },
+   {
+    "title": "Functional mapping of thalamic nuclei and their integration into cortico-striatal-thalamo-cortical loops via ultra-high resolution imaging—from animal anatomy to in vivo imaging in humans (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3647142/"
+   }
+  ],
+  "verified": true
+ },
+ "mediodorsal-nucleus": {
+  "what": "A large cell group in the inner part of the thalamus.",
+  "does": "Is the main partner of the prefrontal cortex, for planning, memory and emotion.",
+  "link": "It is often damaged in Korsakoff syndrome, along with the mammillary bodies.",
+  "clues": {
+   "role": {
+    "text": "Prefrontal cortex’s main partner in the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Functional mapping of thalamic nuclei and their integration into cortico-striatal-thalamo-cortical loops via ultra-high resolution imaging—from animal anatomy to in vivo imaging in humans (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3647142/"
+   },
+   {
+    "title": "Thiamine Deficiency and Brain Injury: Neuroanatomical Changes in the Wernicke-Korsakoff Syndrome (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12535404/"
+   }
+  ],
+  "verified": true
+ },
+ "pulvinar": {
+  "what": "The large back end of the thalamus. The name is Latin for “cushion”.",
+  "does": "Helps you pay attention to what matters in what you see.",
+  "link": "It gets no signals straight from the eyes. It works with the visual areas of the cortex instead.",
+  "clues": {
+   "role": {
+    "text": "Large back end of the thalamus; helps you attend to what matters in view.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.2 How is Attention Implemented in the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-2-how-is-attention-implemented-in-the-brain"
+   }
+  ],
+  "verified": true
+ },
+ "ventral-anterior-nucleus": {
+  "what": "A cell group in the front, lower part of the thalamus.",
+  "does": "Passes signals from the basal nuclei on to the movement areas of the cortex.",
+  "link": "The basal nuclei hold it back. When they let go, movement can start.",
+  "clues": {
+   "role": {
+    "text": "Passes signals from the basal nuclei on to the movement cortex.",
+    "fits": [
+     "ventral-lateral-nuclei"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 10.3 Our Brain Gets Involved – Responsibilities of Upper Motor Systems",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-3-our-brain-gets-involved-responsibilities-of-upper-motor-systems"
+   },
+   {
+    "title": "Reexperiencing and anxious arousal symptoms in relation to volumes of thalamus nuclei in posttraumatic stress spectrum adults (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304824/"
+   }
+  ],
+  "verified": true
+ },
+ "ventral-lateral-nuclei": {
+  "what": "Cell groups in the side of the thalamus, just behind the ventral anterior nucleus.",
+  "does": "Pass the cerebellum’s signals on to the motor cortex, for smooth and accurate movement.",
+  "link": "One part is a target of surgery for shaking hands (essential tremor).",
+  "clues": {
+   "role": {
+    "text": "Pass the cerebellum’s corrections on to the motor cortex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Reexperiencing and anxious arousal symptoms in relation to volumes of thalamus nuclei in posttraumatic stress spectrum adults (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304824/"
+   },
+   {
+    "title": "Human Motor Thalamus Reconstructed in 3D from Continuous Sagittal Sections with Identified Subcortical Afferent Territories (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6049607/"
+   },
+   {
+    "title": "A Single DBS-Lead to Stimulate the Thalamus and Subthalamus: Two-Story Targets for Tremor Disorders (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8820320/"
+   }
+  ],
+  "verified": true
+ },
+ "ventral-posterolateral-nucleus": {
+  "what": "A cell group low in the back of the thalamus.",
+  "does": "Passes touch, pain and position from the body on to the sensory cortex.",
+  "link": "A stroke in the thalamus can leave pain that nothing on the skin explains. It is one of the hardest pains to treat.",
+  "clues": {
+   "role": {
+    "text": "Passes feeling from the body, not the face, on to the cortex.",
+    "fits": []
+   },
+   "harm": {
+    "text": "After a stroke here, the opposite arm and leg can be numb, or hurt for no reason.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.2 Somatosensation in the Central Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-2-somatosensation-in-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.4 Pain Relief",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-4-pain-relief"
+   }
+  ],
+  "verified": true
+ },
+ "ventral-posteromedial-nucleus": {
+  "what": "A small cell group just inside its partner, the ventral posterolateral nucleus.",
+  "does": "Passes touch and pain from the face, and taste, on to the cortex.",
+  "link": "Face and body have separate relay stations here, side by side.",
+  "clues": {
+   "role": {
+    "text": "Passes feeling from the face, and taste, on to the cortex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.2 Somatosensation in the Central Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-2-somatosensation-in-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 8.2 The Gustatory System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/8-2-the-gustatory-system"
+   }
+  ],
+  "verified": true
+ },
+ "mamillothalamic-fasciculus": {
+  "what": "A bundle of fibers from the mammillary body up to the front of the thalamus.",
+  "does": "Carries memory signals. It is one link in the Papez circuit.",
+  "link": "A man known as N.A. lost much of his memory for words after an injury that cut it on the left.",
+  "clues": {
+   "role": {
+    "text": "Bundle that carries memory signals up to the front of the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   }
+  ],
+  "verified": true
+ },
+ "bed-nucleus-of-stria-terminalis": {
+  "what": "A small cell group at the front end of the stria terminalis, near the anterior commissure.",
+  "does": "Helps produce long-lasting worry, as when you wait for something bad that may or may not come.",
+  "link": "The amygdala reacts to a clear threat right now. This area has more to do with an uncertain one.",
+  "clues": {
+   "role": {
+    "text": "Keeps up long-lasting worry about a threat that may or may not come.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   }
+  ],
+  "verified": true
+ },
+ "zona-incerta": {
+  "what": "A thin strip of cells below the thalamus, just above the subthalamic nucleus. The name means “uncertain zone”.",
+  "does": "Is not fully understood. It has links with many areas, and most of its cells hold others back.",
+  "link": "Doctors sometimes place an electrode at its back end to stop severe shaking.",
+  "clues": {
+   "role": {
+    "text": "“Uncertain zone”; electrodes at its back end can stop severe shaking.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Single DBS-Lead to Stimulate the Thalamus and Subthalamus: Two-Story Targets for Tremor Disorders (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8820320/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-dorsal-nucleus": {
+  "what": "A small cell group on top of the thalamus, just behind the anterior nuclei.",
+  "does": "Belongs to the memory circuit. In animals, some of its cells act as a compass for the direction of the head.",
+  "link": "Head-direction cells fire when the head points one way, and fall silent when it turns.",
+  "clues": {
+   "role": {
+    "text": "Holds “compass” cells that follow which way the head points.",
+    "fits": [
+     "anterior-nuclei-of-thalamus",
+     "presubiculum"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-posterior-nucleus": {
+  "what": "A cell group on the upper side of the thalamus, in front of the pulvinar.",
+  "does": "Works with the parietal cortex to combine the senses and guide attention.",
+  "link": "It is often counted together with the pulvinar, its much larger neighbor.",
+  "clues": {
+   "role": {
+    "text": "Pulvinar’s smaller neighbor; helps combine the senses and guide attention.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Reexperiencing and anxious arousal symptoms in relation to volumes of thalamus nuclei in posttraumatic stress spectrum adults (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304824/"
+   }
+  ],
+  "verified": true
+ },
+ "centromedian-nucleus": {
+  "what": "A round cell group in the middle of the thalamus.",
+  "does": "Links the thalamus with the movement parts of the basal nuclei.",
+  "link": "Electrodes here have been tried for some kinds of severe epilepsy.",
+  "clues": {
+   "role": {
+    "text": "Middle of the thalamus; linked with the movement parts of the basal nuclei.",
+    "fits": [
+     "parafascicular-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Anatomy and Connectivity of the Subthalamic Nucleus in Humans and Non-human Primates (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7189217/"
+   },
+   {
+    "title": "Medial Pulvinar Stimulation in Temporal Lobe Epilepsy: A Literature Review and a Hypothesis Based on Neuroanatomical Findings (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10071339/"
+   }
+  ],
+  "verified": true
+ },
+ "parafascicular-nucleus": {
+  "what": "A small cell group just inside the centromedian nucleus.",
+  "does": "Links the thalamus with the thinking and feeling parts of the basal nuclei.",
+  "link": "The two nuclei work as a pair: this one for thinking and feeling, its partner for movement.",
+  "clues": {
+   "role": {
+    "text": "Links the thalamus with the thinking and feeling parts of the basal nuclei.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Anatomy and Connectivity of the Subthalamic Nucleus in Humans and Non-human Primates (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7189217/"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-reuniens": {
+  "what": "A small cell group on the midline of the thalamus.",
+  "does": "Connects the prefrontal cortex with the hippocampus, so that plans and memories can work together.",
+  "link": "The name is Latin for “reuniting”.",
+  "clues": {
+   "role": {
+    "text": "Midline link between the prefrontal cortex and the hippocampus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-amygdaloid-nucleus": {
+  "what": "The side part of the amygdala, and its main way in.",
+  "does": "Receives what you see and hear, and learns which signals mean danger.",
+  "link": "In fear learning, this is where a harmless sound gets linked to something painful.",
+  "clues": {
+   "role": {
+    "text": "The amygdala’s way in, where a sound gets linked with danger.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Understanding Emotions: Origins and Roles of the Amygdala (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228195/"
+   },
+   {
+    "title": "Unraveling the amygdala: A review of its anatomy and functions (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11953536/"
+   }
+  ],
+  "verified": true
+ },
+ "basolateral-amygdaloid-nucleus": {
+  "what": "A large part of the amygdala, just inside the lateral nucleus.",
+  "does": "Weighs how good or bad something is, and shares that with the cortex and the hippocampus.",
+  "link": "This is one reason why emotional moments are remembered better than dull ones.",
+  "clues": {
+   "role": {
+    "text": "Tells the cortex and hippocampus how good or bad something is.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Understanding Emotions: Origins and Roles of the Amygdala (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228195/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 12.2 Neural Mechanisms and Circuitry of the Stress Response",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/12-2-neural-mechanisms-and-circuitry-of-the-stress-response"
+   }
+  ],
+  "verified": true
+ },
+ "basomedial-amygdaloid-nucleus": {
+  "what": "A smaller part of the amygdala, below and inside the basolateral nucleus.",
+  "does": "Passes signals between other parts of the amygdala, and has links with the cortex and hippocampus.",
+  "link": "The open sources checked for this app say little about its own job, so it is never quizzed.",
+  "sources": [
+   {
+    "title": "Understanding Emotions: Origins and Roles of the Amygdala (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228195/"
+   }
+  ],
+  "verified": true
+ },
+ "central-amygdaloid-nucleus": {
+  "what": "The amygdala’s main way out, near the top.",
+  "does": "Sets off the body’s fear reactions: a racing heart, freezing and stress hormones.",
+  "link": "It acts through the hypothalamus and the brainstem.",
+  "clues": {
+   "role": {
+    "text": "The amygdala’s way out: racing heart, freezing, stress hormones.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Unraveling the amygdala: A review of its anatomy and functions (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11953536/"
+   }
+  ],
+  "verified": true
+ },
+ "preoptic-area": {
+  "what": "The front end of the hypothalamus, just above the optic chiasm.",
+  "does": "Helps you fall asleep, and keeps body temperature steady.",
+  "link": "Its sleep cells switch off the brainstem cells that keep you awake.",
+  "clues": {
+   "role": {
+    "text": "Switches off the waking cells of the brainstem, so you can fall asleep.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 15.3 Regulation of Sleep",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/15-3-regulation-of-sleep"
+   },
+   {
+    "title": "Regulation of body temperature by the nervous system (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6034117/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-hypothalamic-area": {
+  "what": "The front part of the hypothalamus, above the optic chiasm.",
+  "does": "Holds the body clock, and cells that make the hormones vasopressin and oxytocin.",
+  "link": "Light in the evening reaches the body clock from the eyes and can push sleep later.",
+  "clues": {
+   "role": {
+    "text": "Holds the body clock, set by light from the eyes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 17.7 The Pineal Gland",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-7-the-pineal-gland"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 17.3 The Pituitary Gland and Hypothalamus",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+   }
+  ],
+  "verified": true
+ },
+ "intermediate-hypothalamic-area": {
+  "what": "The middle part of the hypothalamus, above the stalk of the pituitary.",
+  "does": "Controls hunger and fullness, and sends signals to the front of the pituitary.",
+  "link": "The hormone leptin, made by body fat, acts here to say that you have eaten enough.",
+  "clues": {
+   "role": {
+    "text": "Senses hormones that report hunger and fullness.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 16.4 Neural Control of Feeding Behavior",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/16-4-neural-control-of-feeding-behavior"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-hypothalamic-area": {
+  "what": "The back part of the hypothalamus, around the mammillary bodies.",
+  "does": "Helps keep you awake, with cells that make histamine.",
+  "link": "Older allergy pills block histamine in the brain. That is why they make people sleepy.",
+  "clues": {
+   "role": {
+    "text": "Makes the brain’s histamine, which helps keep you awake.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Blocking its histamine, as old allergy pills do, makes you sleepy.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 3.2 Neurotransmitters Made from Amino Acids",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/3-2-neurotransmitters-made-from-amino-acids"
+   }
+  ],
+  "verified": true
+ },
+ "septal-nuclei": {
+  "what": "Cell groups on the midline, just below the front of the septum pellucidum.",
+  "does": "Send acetylcholine to the hippocampus, which helps with memory.",
+  "link": "The septum pellucidum is the thin sheet above them. It has almost no nerve cells, so the two are easy to mix up.",
+  "clues": {
+   "role": {
+    "text": "Midline cell groups that send acetylcholine to the hippocampus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   }
+  ],
+  "verified": true
+ },
+ "medial-amygdaloid-nucleus": {
+  "what": "A small part of the amygdala near the surface of the temporal lobe.",
+  "does": "Takes part in social behavior that is steered by smell. Most of what is known comes from animals.",
+  "link": "In rats and mice it is larger in males than in females.",
+  "clues": {
+   "role": {
+    "text": "Small part of the amygdala for social behavior steered by smell.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 11.2 Mechanisms of Sexual Determination and Differentiation",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/11-2-mechanisms-of-sexual-determination-and-differentiation"
+   },
+   {
+    "title": "Understanding Emotions: Origins and Roles of the Amygdala (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228195/"
+   }
+  ],
+  "verified": true
+ },
+ "cortical-amygdaloid-nucleus": {
+  "what": "The surface part of the amygdala, built in layers like cortex.",
+  "does": "Gets signals straight from the olfactory system and helps process smells.",
+  "link": "This short route is part of why a smell can bring up a feeling so fast.",
+  "clues": {
+   "role": {
+    "text": "Layered surface part of the amygdala that gets smell directly.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Understanding Emotions: Origins and Roles of the Amygdala (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228195/"
+   }
+  ],
+  "verified": true
+ },
+ "magnocellular-nuclei-of-basal-forebrain": {
+  "what": "Large cells at the base of the forebrain. The best known group is the nucleus basalis of Meynert.",
+  "does": "Make most of the acetylcholine for the cortex, which helps with attention and memory.",
+  "link": "Many of these cells die in Alzheimer’s disease. Some drugs for the disease keep acetylcholine from breaking down.",
+  "clues": {
+   "role": {
+    "text": "Large cells that supply the cortex with acetylcholine.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Lost in Alzheimer’s disease, so the cortex runs short of acetylcholine.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   }
+  ],
+  "verified": true
+ },
+ "dentate-gyrus": {
+  "what": "A narrow, toothed band of cortex tucked inside the hippocampus.",
+  "does": "Is the way into the hippocampus. It helps keep similar memories apart.",
+  "link": "It helps you remember where you parked today, and not where you parked yesterday.",
+  "clues": {
+   "role": {
+    "text": "Way into the hippocampus; keeps similar memories apart.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 18.4 Synaptic Mechanisms of Long-Term Memory",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory"
+   },
+   {
+    "title": "The impact of ageing reveals distinct roles for human dentate gyrus and CA3 in pattern separation and object recognition memory (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5656671/"
+   }
+  ],
+  "verified": true
+ },
+ "subiculum": {
+  "what": "The part of the hippocampal formation between CA1 and the cortex below it.",
+  "does": "Is the main way out of the hippocampus, by way of the fornix and the nearby cortex.",
+  "link": "The name is Latin for “support”: the hippocampus rests on it.",
+  "clues": {
+   "role": {
+    "text": "Main way out of the hippocampus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Overshadowed by the amygdala: the bed nucleus of the stria terminalis emerges as key to psychiatric disorders (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4804181/"
+   }
+  ],
+  "verified": true
+ },
+ "ca1": {
+  "what": "The last step of the circuit inside the hippocampus. CA is short for cornu ammonis, “Ammon’s horn”.",
+  "does": "Is the last stage of the hippocampal circuit: it gets signals from CA3 and passes them on.",
+  "link": "Much of what is known about how connections grow stronger with learning comes from this region, mostly in rats and mice.",
+  "clues": {
+   "role": {
+    "text": "Last stage of the memory circuit, after CA3.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 18.4 Synaptic Mechanisms of Long-Term Memory",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory"
+   },
+   {
+    "title": "The impact of ageing reveals distinct roles for human dentate gyrus and CA3 in pattern separation and object recognition memory (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5656671/"
+   }
+  ],
+  "verified": true
+ },
+ "presubiculum": {
+  "what": "A strip of cortex between the subiculum and the entorhinal cortex.",
+  "does": "Helps with the sense of direction. In animals, part of it holds cells that work like a compass.",
+  "link": "Together with the grid cells of the entorhinal cortex, it helps keep track of where you are.",
+  "clues": {
+   "role": {
+    "text": "Strip beside the main way out of the hippocampus; holds “compass” cells.",
+    "fits": [
+     "lateral-dorsal-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 18.3 Explicit Memories: Episodic and Semantic Memories",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-3-explicit-memories-episodic-and-semantic-memories"
+   }
+  ],
+  "verified": true
+ },
+ "ca2-and-ca3": {
+  "what": "Two regions of the hippocampus between the dentate gyrus and CA1.",
+  "does": "CA3 can bring back a whole memory from a small part of it. CA2 helps recognize others.",
+  "link": "One line of a song brings back the rest. That filling-in is thought to rely on CA3.",
+  "clues": {
+   "role": {
+    "text": "Brings back a whole memory from one small part of it.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Parallel processing streams in the hippocampus (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136469/"
+   },
+   {
+    "title": "Functional differentiation in the transverse plane of the hippocampus: an update on activity segregation within the DG and CA3 subfields (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8068647/"
+   }
+  ],
+  "verified": true
+ }
+}

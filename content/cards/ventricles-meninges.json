@@ -1,0 +1,364 @@
+{
+ "lateral-ventricle": {
+  "what": "A pair of C-shaped spaces, one deep inside each cerebral hemisphere. They are the largest of the four ventricles.",
+  "does": "Make and hold cerebrospinal fluid (CSF), which then flows on into the third ventricle.",
+  "link": "On a brain scan, bleeding on one side can squeeze these spaces and push them across the midline.",
+  "clues": {
+   "role": {
+    "text": "Fluid space inside each cerebral hemisphere, where the flow of CSF begins.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.1 Overview of the Neurological Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-1-overview-of-the-neurological-exam"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 1.2 Organization of the Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-2-organization-of-the-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "third-ventricle": {
+  "what": "A narrow, slit-like space on the midline, between the left and right halves of the thalamus and hypothalamus.",
+  "does": "Receives CSF from both lateral ventricles, adds more, and passes it down the aqueduct.",
+  "link": "In most brains the two halves of the thalamus touch across the middle of it.",
+  "clues": {
+   "role": {
+    "text": "Fluid slit between the two halves of the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "fourth-ventricle": {
+  "what": "A space between the cerebellum behind and the pons and upper medulla in front.",
+  "does": "Collects CSF from the aqueduct and lets it out through three small openings to the space around the brain and spinal cord.",
+  "link": "The brain’s vomiting trigger zone sits beside it. That area has a weak blood–brain barrier, so it can detect poisons in the blood.",
+  "clues": {
+   "role": {
+    "text": "CSF leaves the inside of the brain here, through three small openings.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.4 Drugs that Affect the Autonomic System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-4-drugs-that-affect-the-autonomic-system"
+   }
+  ],
+  "verified": true
+ },
+ "aqueduct-of-midbrain": {
+  "what": "A thin channel through the midbrain, also called the cerebral aqueduct.",
+  "does": "Carries CSF from the third ventricle to the fourth.",
+  "link": "It is narrow, so a small tumor or bleed beside it can block it. Fluid then builds up above the block: hydrocephalus.",
+  "clues": {
+   "role": {
+    "text": "Narrow channel that carries CSF from the third to the fourth ventricle.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A block here traps CSF in the ventricles above and swells them.",
+    "fits": [
+     "interventricular-foramen"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   },
+   {
+    "title": "The functional anatomy of central auditory processing (2015)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4518744/"
+   }
+  ],
+  "verified": true
+ },
+ "choroid-plexus-of-lateral-ventricle": {
+  "what": "A frilly band of small blood vessels covered by special cells, inside the lateral ventricle.",
+  "does": "Filters blood to make CSF.",
+  "link": "All four ventricles have some of this tissue. Together they make the fluid that the brain floats in.",
+  "clues": {
+   "role": {
+    "text": "Filters blood to make CSF.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 12.2 Nervous Tissue",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "falx-cerebri": {
+  "what": "A sickle-shaped fold of dura mater that hangs down between the two cerebral hemispheres.",
+  "does": "Stands between the two hemispheres, and carries the superior sagittal sinus along its top edge.",
+  "link": "That sinus is a large vein that drains most of the blood from the top of the brain. In a surgeon’s view between the hemispheres, this fold is the wall down the middle.",
+  "clues": {
+   "role": {
+    "text": "Dural fold down the midline that separates the two hemispheres.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 20.5 Circulatory Pathways",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways"
+   },
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   },
+   {
+    "title": "The Tentorium Cerebelli: A Comprehensive Review Including Its Anatomy, Embryology, and Surgical Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168052/"
+   }
+  ],
+  "verified": true
+ },
+ "tentorium-cerebelli": {
+  "what": "A tent-shaped fold of dura mater that roofs the back part of the skull.",
+  "does": "Separates the occipital and temporal lobes above from the cerebellum below.",
+  "link": "The midbrain passes through a gap in its front edge. When the brain swells, the temporal lobe can be pushed through that gap and press on the oculomotor nerve.",
+  "clues": {
+   "role": {
+    "text": "Dural “tent” that holds the back of the cerebrum up off the structures below.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Tentorium Cerebelli: A Comprehensive Review Including Its Anatomy, Embryology, and Surgical Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168052/"
+   }
+  ],
+  "verified": true
+ },
+ "septum-pellucidum": {
+  "what": "A thin, almost see-through wall on the midline, below the corpus callosum.",
+  "does": "Separates the front parts of the two lateral ventricles.",
+  "link": "It normally stays right on the midline, so surgeons use it as a guide. If it has moved, something is pushing the brain sideways.",
+  "clues": {
+   "role": {
+    "text": "Thin wall between the left and right lateral ventricles.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The anterior perforated substance (APS) revisited: Commented anatomical and imagenological views (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726791/"
+   },
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   }
+  ],
+  "verified": true
+ },
+ "central-canal": {
+  "what": "A tiny channel down the middle of the spinal cord. It is what remains of the hollow center of the neural tube.",
+  "does": "Carries very little fluid. It opens from the fourth ventricle and ends blindly at the bottom of the cord.",
+  "link": "The brain’s ventricles come from the same hollow tube in the embryo. In the brain it widened; in the cord it stayed small.",
+  "clues": {
+   "role": {
+    "text": "Last remnant of the hollow neural tube inside the spinal cord.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.1 The Embryologic Perspective",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective"
+   }
+  ],
+  "verified": true
+ },
+ "spinal-dura": {
+  "what": "The tough outer sleeve of membrane around the spinal cord and its nerve roots.",
+  "does": "Protects the cord and holds in the CSF that surrounds it.",
+  "link": "In a lumbar puncture, a needle goes through it low in the back to draw CSF for testing.",
+  "clues": {
+   "role": {
+    "text": "Tough sleeve that protects the cord and holds in its CSF.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "interventricular-foramen": {
+  "what": "A small opening on each side, also called the foramen of Monro.",
+  "does": "Lets CSF flow from each lateral ventricle into the third ventricle.",
+  "link": "A block here traps fluid in the lateral ventricle, which then swells.",
+  "clues": {
+   "role": {
+    "text": "Opening between each lateral ventricle and the third.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   },
+   {
+    "title": "Development and functions of the choroid plexus–cerebrospinal fluid system (2015)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4629451/"
+   }
+  ],
+  "verified": true
+ },
+ "frontal-horn": {
+  "what": "The front end of the lateral ventricle, which reaches forward into the frontal lobe.",
+  "does": "Holds CSF. The head of the caudate nucleus forms its outer wall.",
+  "link": "A standard place to insert a drain when fluid builds up in the brain. Surgeons reach it through a landmark called Kocher’s point.",
+  "clues": {
+   "role": {
+    "text": "Front end of the fluid space, reached by a drain through Kocher’s point.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   },
+   {
+    "title": "Immersive Surgical Anatomy of the Craniometric Points (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "body-of-lateral-ventricle": {
+  "what": "The long middle part of the lateral ventricle, below the corpus callosum.",
+  "does": "Holds CSF and joins the frontal horn to the atrium.",
+  "link": "The caudate nucleus runs along its outer wall and the thalamus lies in its floor, so it is a useful guide on a scan.",
+  "clues": {
+   "role": {
+    "text": "Long middle part, with the thalamus in its floor.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   },
+   {
+    "title": "Immersive Surgical Anatomy of the Craniometric Points (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "occipital-horn": {
+  "what": "The back end of the lateral ventricle, which reaches into the occipital lobe.",
+  "does": "Holds CSF and passes it on toward the rest of the ventricle.",
+  "link": "When the corpus callosum never formed, this part can be enlarged, a sign called colpocephaly.",
+  "clues": {
+   "role": {
+    "text": "Back end of the fluid space, often enlarged when the corpus callosum never formed.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   },
+   {
+    "title": "Alternate Seizure Spread with Agenesis of the Corpus Callosum (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8357560/"
+   }
+  ],
+  "verified": true
+ },
+ "temporal-horn": {
+  "what": "The part of the lateral ventricle that curves down and forward into the temporal lobe.",
+  "does": "Holds CSF. The hippocampus lies right beside it.",
+  "link": "In Alzheimer’s disease the brain shrinks and the ventricles widen to fill the space.",
+  "clues": {
+   "role": {
+    "text": "Downward curve of the fluid space, right beside the hippocampus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 18.1 Memory is Classified Based on Time Course and Type of Information Stored",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-1-memory-is-classified-based-on-time-course-and-type-of-information-stored"
+   },
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   },
+   {
+    "title": "The Bulb, the Brain and the Being: New Insights into Olfactory System Anatomy, Organization and Connectivity (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12025486/"
+   }
+  ],
+  "verified": true
+ },
+ "atrium-of-lateral-ventricle": {
+  "what": "The wide, triangular part of the lateral ventricle where the body, occipital horn and temporal horn meet.",
+  "does": "Holds CSF and joins the other parts of the ventricle.",
+  "link": "A tumor here is hard to reach: the way in from the side crosses the fibers that carry sight.",
+  "clues": {
+   "role": {
+    "text": "Triangular meeting place of the body and the back and lower horns.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Microsurgical resection of tumors of the lateral and third ventricles: operative corridors for difficult-to-reach lesions (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090015/"
+   }
+  ],
+  "verified": true
+ }
+}

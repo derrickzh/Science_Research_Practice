@@ -1,0 +1,697 @@
+{
+ "olfactory-nerve": {
+  "what": "The first cranial nerve (CN I). It is many short threads that pass through the roof of the nose.",
+  "does": "Carries smell from the nose to the olfactory bulb.",
+  "link": "A hard blow to the head can tear the threads, and the sense of smell is lost.",
+  "clues": {
+   "role": {
+    "text": "Short threads that carry smell from the nose.",
+    "fits": []
+   },
+   "harm": {
+    "text": "No sense of smell after a blow to the head.",
+    "fits": [
+     "olfactory-bulb",
+     "olfactory-tract"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   }
+  ],
+  "verified": true
+ },
+ "optic-nerve": {
+  "what": "The second cranial nerve (CN II), a thick cable from the back of the eye.",
+  "does": "Carries sight from the eye to the brain. It also carries the signal that makes the pupil shrink in bright light.",
+  "link": "If one is cut, that eye goes blind. If the loss is on the same side in both eyes, the damage is behind the crossing.",
+  "clues": {
+   "role": {
+    "text": "Carries sight from the eye.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Blind in one eye.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.2 Autonomic Reflexes and Homeostasis",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "oculomotor-nerve": {
+  "what": "The third cranial nerve (CN III).",
+  "does": "Moves the eye up, down and inward, lifts the upper eyelid, and makes the pupil smaller.",
+  "link": "When it fails, the eyelid droops, the eye turns outward and the pupil stays wide.",
+  "clues": {
+   "role": {
+    "text": "Moves the eye most ways, lifts the eyelid and shrinks the pupil.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A drooping eyelid and a wide pupil.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "trochlear-nerve": {
+  "what": "The fourth cranial nerve (CN IV), the thinnest of the twelve.",
+  "does": "Works one small muscle that rolls the eye and turns it down.",
+  "link": "When it fails, the two eyes no longer point at the same spot, so people see double.",
+  "clues": {
+   "role": {
+    "text": "Works one small muscle that rolls the eye and turns it down.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "trigeminal-nerve": {
+  "what": "The fifth cranial nerve (CN V), a thick nerve with three branches.",
+  "does": "Feels the whole face, the teeth and the inside of the mouth, and works the chewing muscles.",
+  "link": "In trigeminal neuralgia it causes sharp, stabbing pain, usually on one side of the face.",
+  "clues": {
+   "role": {
+    "text": "Feels the face and works the chewing muscles.",
+    "fits": [
+     "mandibular-nerve"
+    ]
+   },
+   "harm": {
+    "text": "Sharp, stabbing pain, usually on one side of the face.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "Ultrasound-Guided Intervention for Treatment of Trigeminal Neuralgia: An Updated Review of Anatomy and Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902000/"
+   }
+  ],
+  "verified": true
+ },
+ "abducens-nerve": {
+  "what": "The sixth cranial nerve (CN VI).",
+  "does": "Turns the eye outward.",
+  "link": "When it fails, the eye drifts toward the nose and people see double when they look to that side.",
+  "clues": {
+   "role": {
+    "text": "Turns the eye outward.",
+    "fits": []
+   },
+   "harm": {
+    "text": "One eye cannot look out to its side.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "facial-nerve": {
+  "what": "The seventh cranial nerve (CN VII).",
+  "does": "Moves the muscles of the face, carries taste from the front of the tongue, and makes tears and saliva.",
+  "link": "In Bell’s palsy it stops working on one side: that side of the face droops and the eye will not close.",
+  "clues": {
+   "role": {
+    "text": "Moves the face and carries taste from the front of the tongue.",
+    "fits": []
+   },
+   "harm": {
+    "text": "One side of the face droops, forehead included.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "Trigeminal–Facial Nerve Anatomical Connections and Their Clinical Value: A Narrative Review (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298086/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "vestibulocochlear-nerve": {
+  "what": "The eighth cranial nerve (CN VIII).",
+  "does": "Carries hearing and balance from the inner ear.",
+  "link": "Damage can cause deafness, ringing in the ear, or dizziness.",
+  "clues": {
+   "role": {
+    "text": "Carries both hearing and balance from the inner ear.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Deafness together with dizziness.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "glossopharyngeal-nerve": {
+  "what": "The ninth cranial nerve (CN IX).",
+  "does": "Carries taste and feeling from the back of the tongue and the throat. It also reports blood pressure from the neck artery.",
+  "link": "It is the feeling half of the gag reflex.",
+  "clues": {
+   "role": {
+    "text": "Feels the throat and tastes at the back of the tongue.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   }
+  ],
+  "verified": true
+ },
+ "vagus-nerve": {
+  "what": "The tenth cranial nerve (CN X). The name is Latin for “wandering”.",
+  "does": "Slows the heart, runs digestion, and moves the throat and voice box.",
+  "link": "It reaches from the brainstem down into the belly. Mild electrical pulses to it are used to treat some kinds of epilepsy.",
+  "clues": {
+   "role": {
+    "text": "Slows the heart, runs digestion and moves the voice box.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Hoarse voice, and the uvula pulls to one side.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 1.5 The Peripheral Nervous System: PNS",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-5-the-peripheral-nervous-system-pns"
+   }
+  ],
+  "verified": true
+ },
+ "accessory-nerve": {
+  "what": "The eleventh cranial nerve (CN XI). Its fibers start in the neck part of the cord.",
+  "does": "Works the muscles that turn the head and shrug the shoulders.",
+  "link": "A doctor tests it by asking you to shrug against the pressure of their hands.",
+  "clues": {
+   "role": {
+    "text": "Turns the head and shrugs the shoulders.",
+    "fits": []
+   },
+   "harm": {
+    "text": "One shoulder droops and will not shrug.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "hypoglossal-nerve": {
+  "what": "The twelfth cranial nerve (CN XII).",
+  "does": "Moves the tongue, for speaking and swallowing.",
+  "link": "When one side fails, the tongue points toward that side when it is stuck out.",
+  "clues": {
+   "role": {
+    "text": "Moves the tongue.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The tongue points to one side when it is stuck out.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   }
+  ],
+  "verified": true
+ },
+ "olfactory-bulb": {
+  "what": "A small oval swelling under the frontal lobe, one on each side.",
+  "does": "Is the first stop for smell. It sorts the signals that come up from the nose.",
+  "link": "New smell cells grow in the nose all through life, and each has to find its right place here.",
+  "clues": {
+   "role": {
+    "text": "First stop for smell, just above the nose.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   }
+  ],
+  "verified": true
+ },
+ "olfactory-tract": {
+  "what": "A thin band under the frontal lobe, running back from the olfactory bulb.",
+  "does": "Carries smell on to the olfactory cortex and the amygdala.",
+  "link": "Smell is the only sense that reaches the cortex without passing through the thalamus first.",
+  "clues": {
+   "role": {
+    "text": "Band that carries smell back to the cortex and amygdala.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   }
+  ],
+  "verified": true
+ },
+ "ophthalmic-nerve": {
+  "what": "The upper of the three branches of the trigeminal nerve, called V1.",
+  "does": "Feels the forehead, the upper eyelid, the front of the eye and the nose.",
+  "link": "It is the feeling half of the blink reflex: something touches the front of the eye, and you blink.",
+  "clues": {
+   "role": {
+    "text": "Feels the forehead and the front of the eye.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Trigeminal–Facial Nerve Anatomical Connections and Their Clinical Value: A Narrative Review (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298086/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   }
+  ],
+  "verified": true
+ },
+ "maxillary-nerve": {
+  "what": "The middle of the three branches of the trigeminal nerve, called V2.",
+  "does": "Feels the cheek, the side of the nose, the upper lip and the upper teeth.",
+  "link": "In people with stabbing face pain (trigeminal neuralgia), an injection near this nerve can calm it.",
+  "clues": {
+   "role": {
+    "text": "Feels the cheek, upper lip and upper teeth.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound-Guided Intervention for Treatment of Trigeminal Neuralgia: An Updated Review of Anatomy and Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902000/"
+   },
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "mandibular-nerve": {
+  "what": "The lower of the three branches of the trigeminal nerve, called V3.",
+  "does": "Feels the lower jaw, lower teeth and lower lip, and works the chewing muscles.",
+  "link": "It is the only one of the three branches that moves muscles.",
+  "clues": {
+   "role": {
+    "text": "Feels the lower jaw and works the chewing muscles.",
+    "fits": [
+     "trigeminal-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound-Guided Intervention for Treatment of Trigeminal Neuralgia: An Updated Review of Anatomy and Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902000/"
+   },
+   {
+    "title": "A basic review on the inferior alveolar nerve block techniques (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/"
+   }
+  ],
+  "verified": true
+ },
+ "lingual-nerve": {
+  "what": "A branch of the mandibular nerve that runs to the tongue.",
+  "does": "Feels the front two thirds of the tongue. Taste fibers from the chorda tympani travel along with it.",
+  "link": "It runs close to the lower wisdom tooth. Taking out that tooth can injure it, which costs both feeling and taste.",
+  "clues": {
+   "role": {
+    "text": "Feels touch and pain on the front of the tongue.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A numb tongue after a lower wisdom tooth is taken out.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Trigeminal–Facial Nerve Anatomical Connections and Their Clinical Value: A Narrative Review (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298086/"
+   },
+   {
+    "title": "Ultrasound-Guided Intervention for Treatment of Trigeminal Neuralgia: An Updated Review of Anatomy and Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902000/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-alveolar-nerve": {
+  "what": "A branch of the mandibular nerve that runs inside the lower jaw bone.",
+  "does": "Feels the lower teeth. Its end comes out at the chin as the mental nerve.",
+  "link": "This is the nerve a dentist numbs before working on a lower tooth.",
+  "clues": {
+   "role": {
+    "text": "Runs inside the jaw bone and feels the lower teeth.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Numb lower teeth and lip after a dentist’s injection.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Beyond the Mandibular Canal: A Narrative Review of Inferior Alveolar Nerve Variations and Their Clinical Significance (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13676312/"
+   },
+   {
+    "title": "A basic review on the inferior alveolar nerve block techniques (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/"
+   }
+  ],
+  "verified": true
+ },
+ "chorda-tympani": {
+  "what": "A thin branch of the facial nerve that crosses the middle ear, past the eardrum.",
+  "does": "Carries taste from the front two thirds of the tongue, and drives two pairs of salivary glands.",
+  "link": "Because it crosses the middle ear, ear surgery can change the sense of taste.",
+  "clues": {
+   "role": {
+    "text": "Crosses the middle ear with taste from the front of the tongue.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 8.2 The Gustatory System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/8-2-the-gustatory-system"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "vestibular-nerve": {
+  "what": "The balance part of the vestibulocochlear nerve.",
+  "does": "Carries head movement and tilt from the inner ear to the brainstem.",
+  "link": "When balance signals go wrong, the world can seem to spin. That feeling is called vertigo.",
+  "clues": {
+   "role": {
+    "text": "Carries only balance from the inner ear.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Balance signals are lost on one side, but hearing is normal.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.3 The Cranial Nerve Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam"
+   },
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   }
+  ],
+  "verified": true
+ },
+ "cochlear-nerve": {
+  "what": "The hearing part of the vestibulocochlear nerve.",
+  "does": "Carries sound from the cochlea to the cochlear nuclei of the brainstem.",
+  "link": "A cochlear implant works by sending small electrical pulses straight into this nerve.",
+  "clues": {
+   "role": {
+    "text": "Carries only sound from the inner ear.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Deaf in one ear, but balance is normal.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 5.4 Experience Dependent Plasticity",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/5-4-experience-dependent-plasticity"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   }
+  ],
+  "verified": true
+ },
+ "buccal-nerve": {
+  "what": "A branch of the mandibular nerve that runs to the cheek.",
+  "does": "Feels the skin and the inner lining of the cheek.",
+  "link": "Do not mix it up with the buccal branches of the facial nerve, which move the cheek muscle but feel nothing.",
+  "clues": {
+   "role": {
+    "text": "Feels the inside of the cheek.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A basic review on the inferior alveolar nerve block techniques (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/"
+   },
+   {
+    "title": "Trigeminal–Facial Nerve Anatomical Connections and Their Clinical Value: A Narrative Review (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298086/"
+   }
+  ],
+  "verified": true
+ },
+ "mental-nerve": {
+  "what": "The end of the inferior alveolar nerve, where it comes out of the jaw bone at the chin.",
+  "does": "Feels the chin and the lower lip.",
+  "link": "When a dentist numbs it, the lower lip also moves a little less for a while.",
+  "clues": {
+   "role": {
+    "text": "Feels the chin and lower lip.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A numb chin and lower lip.",
+    "fits": [
+     "inferior-alveolar-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Trigeminal–Facial Nerve Anatomical Connections and Their Clinical Value: A Narrative Review (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298086/"
+   },
+   {
+    "title": "Ultrasound-Guided Intervention for Treatment of Trigeminal Neuralgia: An Updated Review of Anatomy and Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902000/"
+   }
+  ],
+  "verified": true
+ },
+ "nerve-to-mylohyoid-muscle": {
+  "what": "A small branch that leaves the inferior alveolar nerve just before it enters the jaw bone.",
+  "does": "Works the mylohyoid, the muscle that forms the floor of the mouth, and the front belly of the digastric.",
+  "link": "In some people it also carries feeling from the lower teeth. Then the usual dentist’s injection may not numb them fully.",
+  "clues": {
+   "role": {
+    "text": "Works the muscle that forms the floor of the mouth.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Anomalies and Clinical Significance of Mylohyoid Nerve: A Review (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7586056/"
+   },
+   {
+    "title": "A basic review on the inferior alveolar nerve block techniques (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/"
+   }
+  ],
+  "verified": true
+ },
+ "meningeal-branch-of-maxillary-nerve": {
+  "what": "A thin branch that leaves the maxillary nerve while it is still inside the skull.",
+  "does": "Feels part of the dura mater, the tough covering of the brain.",
+  "link": "The brain’s coverings can feel pain, thanks to small branches like this one.",
+  "clues": {
+   "role": {
+    "text": "Stays inside the skull and feels part of the brain’s tough covering.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound-Guided Intervention for Treatment of Trigeminal Neuralgia: An Updated Review of Anatomy and Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902000/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-division-of-mandibular-nerve": {
+  "what": "The smaller, front division of the mandibular nerve.",
+  "does": "Works most of the chewing muscles. Its one feeling branch is the buccal nerve.",
+  "link": "It splits off just below the skull base, deep under the cheekbone.",
+  "clues": {
+   "role": {
+    "text": "Front division: works most of the chewing muscles.",
+    "fits": [
+     "mandibular-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "A basic review on the inferior alveolar nerve block techniques (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-division-of-mandibular-nerve": {
+  "what": "The larger, back division of the mandibular nerve.",
+  "does": "Mostly carries feeling, from the tongue, lower teeth and skin near the ear.",
+  "link": "It gives off the lingual and inferior alveolar nerves, the two that dentists think about most.",
+  "clues": {
+   "role": {
+    "text": "Back division: feels the tongue, lower teeth and skin near the ear.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A basic review on the inferior alveolar nerve block techniques (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/"
+   }
+  ],
+  "verified": true
+ }
+}

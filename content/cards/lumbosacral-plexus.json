@@ -1,0 +1,852 @@
+{
+ "femoral-nerve": {
+  "what": "A large nerve that enters the front of the thigh beside the groin.",
+  "does": "Straightens the knee and helps bend the hip. Feels the front of the thigh and the inner leg.",
+  "link": "The knee-jerk test checks it. When it fails, the knee buckles on stairs.",
+  "clues": {
+   "role": {
+    "text": "Straightens the knee; tested by the knee-jerk.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The knee buckles, and the knee-jerk is gone.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "obturator-nerve": {
+  "what": "A nerve that leaves the pelvis through a hole in the hip bone, to the inner thigh.",
+  "does": "Pulls the thighs together and feels a patch of the inner thigh.",
+  "link": "Riders use it to grip a horse with their knees.",
+  "clues": {
+   "role": {
+    "text": "Pulls the thighs together.",
+    "fits": [
+     "anterior-branch-of-obturator-nerve"
+    ]
+   },
+   "harm": {
+    "text": "The legs are weak to squeeze together.",
+    "fits": [
+     "anterior-branch-of-obturator-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Unique Anatomical Variations of the Lateral Femoral Cutaneous Nerve (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407572/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "sciatic-nerve": {
+  "what": "The thickest nerve in the body. It runs from the buttock down the back of the thigh.",
+  "does": "Bends the knee, then splits into two nerves that work everything below it.",
+  "link": "When the nerve or its roots are pinched, pain shoots down the back of the leg. This is called sciatica.",
+  "clues": {
+   "role": {
+    "text": "Runs down the back of the thigh and splits in two near the knee.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Pain that shoots from the buttock down the back of the leg.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "tibial-nerve": {
+  "what": "The larger of the two branches of the sciatic nerve. It runs down the back of the calf and behind the inner ankle.",
+  "does": "Points the foot down and curls the toes. Feels the sole.",
+  "link": "You use it to stand on your toes. Behind the ankle it can be squeezed, which is called tarsal tunnel syndrome.",
+  "clues": {
+   "role": {
+    "text": "Points the foot down and feels the sole.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Cannot stand on the toes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "Diagnostic Approach to Lower Limb Entrapment Neuropathies: A Narrative Literature Review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10647627/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "common-fibular-nerve": {
+  "what": "The smaller branch of the sciatic nerve. It winds around the outer side of the leg, just below the knee.",
+  "does": "Splits into two nerves that lift the foot and turn it out.",
+  "link": "It lies just under the skin there. A tight cast can press on it, and then the foot drops and the toes drag.",
+  "clues": {
+   "role": {
+    "text": "Winds around the outer knee, then splits to lift the foot and turn it out.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Foot drop, with a numb outer shin and top of the foot.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "Diagnostic Approach to Lower Limb Entrapment Neuropathies: A Narrative Literature Review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10647627/"
+   }
+  ],
+  "verified": true
+ },
+ "pudendal-nerve": {
+  "what": "A nerve from the sacral plexus to the floor of the pelvis.",
+  "does": "Feels the genitals and the skin between the legs, and works the muscles that hold in urine and stool.",
+  "link": "It is what lets you wait until you reach a toilet.",
+  "clues": {
+   "role": {
+    "text": "Lets you hold in urine and stool by choice.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Loss of control over urine and stool.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 25.2 Gross Anatomy of Urine Transport",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport"
+   }
+  ],
+  "verified": true
+ },
+ "saphenous-nerve": {
+  "what": "The long skin branch of the femoral nerve. It runs all the way down to the inner ankle.",
+  "does": "Feels the inner side of the lower leg and ankle. It moves no muscles.",
+  "link": "Knee surgery can injure it, most often the small branch below the kneecap.",
+  "clues": {
+   "role": {
+    "text": "Feels the inner side of the lower leg, down to the ankle.",
+    "fits": [
+     "medial-crural-cutaneous-branches-of-saphenous-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "superficial-fibular-nerve": {
+  "what": "A branch of the common fibular nerve along the outer side of the leg.",
+  "does": "Turns the foot out, and feels the lower shin and the top of the foot.",
+  "link": "After an ankle sprain it can be stretched. The top of the foot can then go numb.",
+  "clues": {
+   "role": {
+    "text": "Turns the foot out and feels most of the top of the foot.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "The clinical triad: a structured approach to diagnosing peripheral nerve compressions (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11971183/"
+   }
+  ],
+  "verified": true
+ },
+ "deep-fibular-nerve": {
+  "what": "A branch of the common fibular nerve down the front of the shin.",
+  "does": "Lifts the foot and toes, and feels only the skin between the first two toes.",
+  "link": "That small web of skin is where a doctor tests it.",
+  "clues": {
+   "role": {
+    "text": "Lifts the foot, and feels the skin between the first two toes.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The foot will not lift, and the skin between the first two toes is numb.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "sural-nerve": {
+  "what": "A skin nerve that runs down the back of the calf and behind the outer ankle.",
+  "does": "Feels the outer side of the foot and lower calf.",
+  "link": "Surgeons often use it as a graft to repair other nerves, because losing it leaves only a small numb patch.",
+  "clues": {
+   "role": {
+    "text": "Feels the outer edge of the foot; often used as a spare part for nerve repair.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Diagnostic Approach to Lower Limb Entrapment Neuropathies: A Narrative Literature Review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10647627/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-gluteal-nerve": {
+  "what": "A nerve that leaves the pelvis above the piriformis muscle.",
+  "does": "Works the gluteus medius and minimus, which keep the hips level as you walk.",
+  "link": "When it fails, the hip drops on the side of the lifted foot. This is called the Trendelenburg sign.",
+  "clues": {
+   "role": {
+    "text": "Keeps the hips level when you stand on one leg.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The hip drops on the side of the lifted foot.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Demystifying MR Neurography of the Lumbosacral Plexus: From Protocols to Pathologies (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5832061/"
+   },
+   {
+    "title": "Rare entrapment neuropathies of the lower extremity: A narrative review (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365641/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-femoral-cutaneous-nerve": {
+  "what": "A skin nerve that passes under the outer end of the groin crease.",
+  "does": "Feels the outer thigh. It moves no muscles.",
+  "link": "Tight clothing or pregnancy can squeeze it. The outer thigh then tingles and hurts, which is called meralgia paresthetica.",
+  "clues": {
+   "role": {
+    "text": "Feels the outer side, from hip to knee.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Tingling and pain down the outer side, from hip to knee, often from tight clothes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Unique Anatomical Variations of the Lateral Femoral Cutaneous Nerve (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407572/"
+   },
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-femoral-cutaneous-nerve": {
+  "what": "A skin nerve that runs down the back of the thigh, near the sciatic nerve.",
+  "does": "Feels the back of the thigh and the lower buttock.",
+  "link": "It is a skin nerve only, though it runs next to the biggest mixed nerve in the body.",
+  "clues": {
+   "role": {
+    "text": "Feels the skin over the hamstrings, from buttock to knee.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   },
+   {
+    "title": "Origin, course, and distribution of the posterior femoral cutaneous nerve and the spatial relationship among its branches (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10366308/"
+   }
+  ],
+  "verified": true
+ },
+ "genitofemoral-nerve": {
+  "what": "A thin nerve that runs down the front of the psoas muscle and then splits in two.",
+  "does": "Feels a small patch at the top of the thigh and part of the genitals. In males it also lifts the testis.",
+  "link": "The muscle that lifts the testis also responds to cold, to keep the testis warm.",
+  "clues": {
+   "role": {
+    "text": "Pierces the psoas muscle, then splits for the upper thigh and the genitals.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Unique Anatomical Variations of the Lateral Femoral Cutaneous Nerve (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407572/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
+   }
+  ],
+  "verified": true
+ },
+ "ilio-inguinal-nerve": {
+  "what": "A thin nerve from L1 that passes through the inguinal canal.",
+  "does": "Feels the groin, the upper inner thigh and nearby genital skin.",
+  "link": "Doctors often numb it, along with its neighbor, for hernia surgery.",
+  "clues": {
+   "role": {
+    "text": "Passes through the canal in the groin and feels the skin there.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Unique Anatomical Variations of the Lateral Femoral Cutaneous Nerve (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407572/"
+   },
+   {
+    "title": "Transversus Abdominis Plane Versus Ilioinguinal and Iliohypogastric Nerve Blocks for Analgesia Following Open Inguinal Herniorrhaphy* (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5001793/"
+   }
+  ],
+  "verified": true
+ },
+ "iliohypogastric-nerve": {
+  "what": "The highest nerve of the lumbar plexus, from T12 and L1.",
+  "does": "Helps work the lower belly muscles, and feels the skin just above the pubic bone.",
+  "link": "It often starts from the same trunk as the ilio-inguinal nerve, which runs just below it.",
+  "clues": {
+   "role": {
+    "text": "Highest of the plexus; feels the skin just above the pubic bone.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Unique Anatomical Variations of the Lateral Femoral Cutaneous Nerve (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407572/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-plantar-nerve": {
+  "what": "A branch of the tibial nerve along the inner side of the sole.",
+  "does": "Feels the inner sole and the first three and a half toes, and works a few small foot muscles.",
+  "link": "Long-distance runners can irritate it at the arch, which is known as “jogger’s foot”.",
+  "clues": {
+   "role": {
+    "text": "Feels the inner sole and the first three toes.",
+    "fits": []
+   },
+   "harm": {
+    "text": "“Jogger’s foot”: pain at the inner arch.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-plantar-nerve": {
+  "what": "A branch of the tibial nerve along the outer side of the sole.",
+  "does": "Feels the outer sole and the last one and a half toes, and works most of the small foot muscles.",
+  "link": "It is a lot like the ulnar nerve in the hand: little skin, but many small muscles.",
+  "clues": {
+   "role": {
+    "text": "Feels the outer sole and works most small foot muscles.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "nerve-to-piriformis-muscle": {
+  "what": "A short branch of the sacral plexus inside the pelvis.",
+  "does": "Works the piriformis, which turns the thigh outward.",
+  "link": "The sciatic nerve usually passes just below this muscle. In some people it passes right through it.",
+  "clues": {
+   "role": {
+    "text": "Works a deep hip muscle that the sciatic nerve passes under.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Origin, course, and distribution of the posterior femoral cutaneous nerve and the spatial relationship among its branches (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10366308/"
+   },
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "nerve-to-quadratus-femoris-muscle": {
+  "what": "A small branch of the sacral plexus that runs deep to the sciatic nerve.",
+  "does": "Works the quadratus femoris, which turns the thigh outward. It also reaches the hip joint.",
+  "link": "Because it feels the hip joint, doctors can numb it to ease hip pain.",
+  "clues": {
+   "role": {
+    "text": "Works a square muscle that turns the thigh out; also reaches the hip joint.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Peripheral Nerve Blocks for Hip Fractures (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11204338/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "medial-sural-cutaneous-nerve": {
+  "what": "A skin branch that leaves the tibial nerve behind the knee.",
+  "does": "Feels the back of the calf, and then helps to form the sural nerve.",
+  "link": "The sural nerve is a joint project: one part comes from the tibial nerve and one from the common fibular nerve.",
+  "clues": {
+   "role": {
+    "text": "Tibial nerve’s share of the calf’s main skin nerve.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Diagnostic Approach to Lower Limb Entrapment Neuropathies: A Narrative Literature Review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10647627/"
+   },
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "sural-communicating-branch-of-common-fibular-nerve": {
+  "what": "A thin link from the fibular side of the knee to the skin nerve of the calf.",
+  "does": "Brings fibers from the common fibular nerve into the sural nerve.",
+  "link": "How and where the two parts join differs a lot from person to person.",
+  "clues": {
+   "role": {
+    "text": "Outer side’s share of the calf’s main skin nerve.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "genital-branch-of-genitofemoral-nerve": {
+  "what": "The inner branch of the genitofemoral nerve. It enters the inguinal canal.",
+  "does": "In males it works the cremaster, which lifts the testis. In females it feels the labia majora.",
+  "link": "Doctors may numb it separately for hernia surgery.",
+  "clues": {
+   "role": {
+    "text": "Works the muscle that lifts the testis, or feels the labia majora.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Unique Anatomical Variations of the Lateral Femoral Cutaneous Nerve (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407572/"
+   },
+   {
+    "title": "Transversus Abdominis Plane Versus Ilioinguinal and Iliohypogastric Nerve Blocks for Analgesia Following Open Inguinal Herniorrhaphy* (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5001793/"
+   }
+  ],
+  "verified": true
+ },
+ "femoral-branch-of-genitofemoral-nerve": {
+  "what": "The outer branch of the genitofemoral nerve. It passes under the groin crease.",
+  "does": "Feels a small patch of skin at the top of the front of the thigh.",
+  "link": "The patch lies over the femoral triangle, where doctors feel for the pulse in the groin.",
+  "clues": {
+   "role": {
+    "text": "Feels a small patch at the top of the front of the thigh.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Unique Anatomical Variations of the Lateral Femoral Cutaneous Nerve (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407572/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-branch-of-obturator-nerve": {
+  "what": "The front branch of the obturator nerve, in front of the adductor brevis muscle.",
+  "does": "Works most of the muscles that pull the thighs together, including the gracilis.",
+  "link": "Its skin patch on the inner thigh is not the same in everyone.",
+  "clues": {
+   "role": {
+    "text": "Lies in front of the adductor brevis; works the gracilis.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound-Guided Obturator Nerve Block: A Focused Review on Anatomy and Updated Techniques (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322453/"
+   },
+   {
+    "title": "An update around the evidence base for the lower extremity ultrasound regional block technique (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4755408/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-branch-of-obturator-nerve": {
+  "what": "The back branch of the obturator nerve, behind the adductor brevis muscle.",
+  "does": "Works the adductor magnus and obturator externus. It also sends a branch to the knee joint.",
+  "link": "That branch is one reason why hip trouble can feel like knee pain.",
+  "clues": {
+   "role": {
+    "text": "Lies behind the adductor brevis; reaches the knee joint.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "An update around the evidence base for the lower extremity ultrasound regional block technique (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4755408/"
+   },
+   {
+    "title": "Ultrasound-Guided Obturator Nerve Block: A Focused Review on Anatomy and Updated Techniques (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322453/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-cutaneous-branches-of-femoral-nerve": {
+  "what": "Skin branches of the femoral nerve in the thigh.",
+  "does": "Feel the skin on the front and inner side of the thigh.",
+  "link": "The femoral nerve’s other skin branch, the saphenous nerve, takes over below the knee.",
+  "clues": {
+   "role": {
+    "text": "Feel the front and inner side of the thigh.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "infrapatellar-branch-of-saphenous-nerve": {
+  "what": "A small skin branch that crosses below the kneecap.",
+  "does": "Feels the skin just below the kneecap, on the inner side.",
+  "link": "Knee surgery can injure it, which leaves a numb patch below the kneecap.",
+  "clues": {
+   "role": {
+    "text": "Feels the skin just below the kneecap.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A numb patch just below the kneecap after knee surgery.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-crural-cutaneous-branches-of-saphenous-nerve": {
+  "what": "Skin branches of the saphenous nerve along the shin bone.",
+  "does": "Feel the inner side of the lower leg.",
+  "link": "They run along the edge of the shin bone, just under the skin.",
+  "clues": {
+   "role": {
+    "text": "Small branches along the inner side of the shin.",
+    "fits": [
+     "saphenous-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-dorsal-cutaneous-nerve-of-foot": {
+  "what": "The inner of the two end branches of the superficial fibular nerve.",
+  "does": "Feels the top of the foot on the big toe side.",
+  "link": "Doctors can test it with small electrodes near the ankle.",
+  "clues": {
+   "role": {
+    "text": "Inner end branch: feels the skin over the arch and toward the big toe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The distribution pattern of the dorsal cutaneous nerves of the foot and its clinical implications (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7343570/"
+   },
+   {
+    "title": "Diagnostic Approach to Lower Limb Entrapment Neuropathies: A Narrative Literature Review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10647627/"
+   }
+  ],
+  "verified": true
+ },
+ "intermediate-dorsal-cutaneous-nerve-of-foot": {
+  "what": "The outer of the two end branches of the superficial fibular nerve.",
+  "does": "Feels the top of the foot toward the smaller toes.",
+  "link": "The sural nerve takes over at the very outer edge of the foot.",
+  "clues": {
+   "role": {
+    "text": "Outer end branch: feels the skin on top, toward the smaller toes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The distribution pattern of the dorsal cutaneous nerves of the foot and its clinical implications (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7343570/"
+   },
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "dorsal-digital-branches-of-superficial-fibular-nerve": {
+  "what": "The last skin branches of the superficial fibular nerve, on the top of the toes.",
+  "does": "Feel the top of most toes, except where the first two toes face each other.",
+  "link": "That missing spot belongs to the deep fibular nerve.",
+  "clues": {
+   "role": {
+    "text": "Feel the top of most toes, except between the first two.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "dorsal-digital-branches-of-deep-fibular-nerve": {
+  "what": "The last skin branches of the deep fibular nerve, between the first two toes.",
+  "does": "Feel the facing sides of the big toe and second toe.",
+  "link": "Numbness only here points to the deep fibular nerve.",
+  "clues": {
+   "role": {
+    "text": "Feel only the facing sides of the big toe and second toe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "muscular-branches-of-deep-fibular-nerve": {
+  "what": "Branches of the deep fibular nerve to the front of the shin.",
+  "does": "Work the tibialis anterior and the muscles that lift the toes.",
+  "link": "When they fail, the foot drops and the toes drag.",
+  "clues": {
+   "role": {
+    "text": "Work the shin muscles that lift the foot and toes.",
+    "fits": [
+     "deep-fibular-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   },
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "common-plantar-digital-branches-of-medial-plantar-nerve": {
+  "what": "Branches in the sole that come from the medial plantar nerve.",
+  "does": "Carry feeling from the first toes, and split at the webs between them.",
+  "link": "The one near the third web can thicken into a painful lump called Morton’s neuroma.",
+  "clues": {
+   "role": {
+    "text": "Lie in the inner sole; carry feeling from the first toes.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Morton’s neuroma: a painful lump near the third toe web.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "Rare entrapment neuropathies of the lower extremity: A narrative review (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365641/"
+   }
+  ],
+  "verified": true
+ },
+ "proper-plantar-digital-branches-of-medial-plantar-nerve": {
+  "what": "The small nerves along the sides of the first three and a half toes.",
+  "does": "Feel the underside of those toes.",
+  "link": "The one along the big toe can swell from pressure or injury. This is called Joplin’s neuroma.",
+  "clues": {
+   "role": {
+    "text": "Run along the big toe and its neighbors and feel their underside.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Joplin’s neuroma: a sore nerve along the big toe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ },
+ "common-plantar-digital-branches-of-lateral-plantar-nerve": {
+  "what": "Branches in the sole that come from the lateral plantar nerve.",
+  "does": "Carry feeling from the facing sides of the fourth and fifth toes.",
+  "link": "One often links up with its neighbor from the medial plantar nerve, which makes the nerve at the third web thicker.",
+  "clues": {
+   "role": {
+    "text": "Lie in the outer sole; carry feeling from the last toes.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   },
+   {
+    "title": "Rare entrapment neuropathies of the lower extremity: A narrative review (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365641/"
+   }
+  ],
+  "verified": true
+ },
+ "proper-plantar-digital-branches-of-lateral-plantar-nerve": {
+  "what": "The small nerves along the sides of the little toe and half of the fourth toe.",
+  "does": "Feel the underside of those toes.",
+  "link": "They match the ulnar nerve’s branches to the little finger.",
+  "clues": {
+   "role": {
+    "text": "Run along the little toe and feel its underside.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Nerve entrapment syndromes of the lower limb: a pictorial review (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10545616/"
+   }
+  ],
+  "verified": true
+ }
+}

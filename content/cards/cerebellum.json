@@ -1,0 +1,768 @@
+{
+ "vermis-of-cerebellum": {
+  "what": "The narrow strip down the middle of the cerebellum. The name is Latin for “worm”.",
+  "does": "Uses signals from the body, eyes and inner ear to steady the trunk, posture and walking.",
+  "link": "Damage here makes a person sway and walk with the feet wide apart. It is also linked to emotion.",
+  "clues": {
+   "role": {
+    "text": "Middle strip that steadies the trunk and walking.",
+    "fits": [
+     "flocculonodular-lobe"
+    ]
+   },
+   "harm": {
+    "text": "Swaying, and walking with the feet wide apart.",
+    "fits": [
+     "anterior-lobe-of-cerebellum",
+     "flocculonodular-lobe",
+     "fastigial-nucleus",
+     "emboliform-and-globose-nuclei"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   },
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   }
+  ],
+  "verified": true
+ },
+ "hemisphere-of-cerebellum": {
+  "what": "The large side part of the cerebellum, one on each side of the vermis.",
+  "does": "Helps plan and time skilled movements of the arms and legs. Its outer parts also help with thinking and language.",
+  "link": "Its way out to the red nucleus crosses to the other side of the brainstem, so each half works with the opposite half of the brain.",
+  "clues": {
+   "role": {
+    "text": "Large side part that times skilled limb movements and helps with thinking.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   },
+   {
+    "title": "Palatal Tremor – Pathophysiology, Clinical Features, Investigations, Management and Future Challenges (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7546106/"
+   },
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-lobe-of-cerebellum": {
+  "what": "The front part of the cerebellum, above the primary fissure.",
+  "does": "Compares the movement you meant to make with what your muscles and joints report, and corrects it.",
+  "link": "When this lobe shrinks, walking becomes unsteady and the legs are clumsy.",
+  "clues": {
+   "role": {
+    "text": "Checks movements against reports from the muscles and joints.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Unsteady walking and clumsy legs.",
+    "fits": [
+     "vermis-of-cerebellum"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   },
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-lobe-of-cerebellum": {
+  "what": "The largest lobe of the cerebellum, between the primary fissure and the flocculonodular lobe.",
+  "does": "Works mostly with the thinking parts of the cortex: planning, language, space and mood.",
+  "link": "Damage here can cause the cerebellar cognitive affective syndrome: trouble with planning, words, space and emotions, even when movement is normal.",
+  "clues": {
+   "role": {
+    "text": "Largest lobe; works with the cortex on planning, language and mood.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Trouble with planning, words, space and emotions, though walking can be fine.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   },
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   }
+  ],
+  "verified": true
+ },
+ "flocculonodular-lobe": {
+  "what": "The smallest lobe, tucked under the cerebellum. It is made of the two flocculi and the nodule.",
+  "does": "Works with the inner ear to keep balance and hold the eyes steady.",
+  "link": "Damage here causes unsteadiness and jerky eye movements called nystagmus.",
+  "clues": {
+   "role": {
+    "text": "Smallest lobe; works with the inner ear for balance and steady eyes.",
+    "fits": [
+     "flocculus",
+     "nodule-of-vermis"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   }
+  ],
+  "verified": true
+ },
+ "tonsil-of-cerebellum": {
+  "what": "A rounded lobule on the underside of each half of the cerebellum, next to the medulla.",
+  "does": "Its job is still being worked out. On scans, this area is active together with brain networks for language and inner thought.",
+  "link": "When pressure in the skull rises, it can be pushed down through the opening at the base of the skull.",
+  "clues": {
+   "role": {
+    "text": "Rounded underside lobule that can be pushed down out of the skull when pressure rises.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Cerebro-cerebellar circuits in autism spectrum disorder (2015)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4633503/"
+   },
+   {
+    "title": "The Tentorium Cerebelli: A Comprehensive Review Including Its Anatomy, Embryology, and Surgical Techniques (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168052/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-cerebellar-peduncle": {
+  "what": "A bundle of fibers from the cerebellum up to the midbrain, one on each side.",
+  "does": "Is the main way out: it carries the cerebellum’s corrections to the red nucleus and thalamus.",
+  "link": "From the thalamus, the corrections go back to the motor cortex.",
+  "clues": {
+   "role": {
+    "text": "Main way out of the cerebellum, up to the red nucleus and thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   }
+  ],
+  "verified": true
+ },
+ "flocculus": {
+  "what": "A small tuft on the underside of the cerebellum, one on each side.",
+  "does": "Keeps the eyes on target while the head moves.",
+  "link": "It helps tune the reflex that turns your eyes the opposite way when you turn your head.",
+  "clues": {
+   "role": {
+    "text": "Small side tuft that keeps the eyes on target while the head moves.",
+    "fits": [
+     "flocculonodular-lobe"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.4 Balance: A Sense of Where You Are",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-4-balance-a-sense-of-where-you-are"
+   },
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   }
+  ],
+  "verified": true
+ },
+ "nodule-of-vermis": {
+  "what": "The last lobule of the vermis (lobule X), on the underside of the cerebellum.",
+  "does": "Receives signals from the inner ear about head tilt and motion, and helps with balance and eye movement.",
+  "link": "Damage here can make a person drift or fall to one side.",
+  "clues": {
+   "role": {
+    "text": "Last midline lobule; uses inner-ear signals about head tilt for balance.",
+    "fits": [
+     "flocculonodular-lobe",
+     "uvula-of-vermis"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   },
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   }
+  ],
+  "verified": true
+ },
+ "lingula-of-cerebellum": {
+  "what": "The first and smallest lobule of the vermis (lobule I), at the very front.",
+  "does": "Sends signals to the vestibular nuclei, which help with balance.",
+  "link": "Its name means “little tongue”. It lies flat against the roof of the fourth ventricle.",
+  "clues": {
+   "role": {
+    "text": "First midline lobule; its signals reach the vestibular nuclei.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Systematic Review of Direct Outputs from the Cerebellum to the Brainstem and Diencephalon in Mammals (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10864519/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 7.2 The Skull",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull"
+   }
+  ],
+  "verified": true
+ },
+ "central-lobule": {
+  "what": "The second lobule of the vermis (lobules II and III), behind the lingula.",
+  "does": "Takes part in standing and walking.",
+  "link": "Damage to this part of the vermis has been linked to unsteady posture and walking.",
+  "clues": {
+   "role": {
+    "text": "Midline lobules II and III; take part in standing and walking.",
+    "fits": [
+     "culmen"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Roles of the Declive, Folium, and Tuber Cerebellar Vermian Lobules in Sportspeople (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765239/"
+   },
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   }
+  ],
+  "verified": true
+ },
+ "culmen": {
+  "what": "The highest part of the vermis (lobules IV and V), just in front of the primary fissure.",
+  "does": "Takes part in controlling movement, posture and walking.",
+  "link": "Damage here can make a person drift or fall to one side. The name is Latin for “summit”.",
+  "clues": {
+   "role": {
+    "text": "Highest point of the vermis (lobules IV and V); controls posture and walking.",
+    "fits": [
+     "central-lobule"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   },
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   },
+   {
+    "title": "The Cerebellum as an Embodying Machine (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10928951/"
+   }
+  ],
+  "verified": true
+ },
+ "declive": {
+  "what": "The part of the vermis that slopes down behind the culmen (lobule VI).",
+  "does": "Helps steer quick eye jumps and balance, together with the folium and tuber.",
+  "link": "When this area is damaged, the eyes jump too far or not far enough.",
+  "clues": {
+   "role": {
+    "text": "Slopes down behind the culmen (lobule VI); helps aim quick eye jumps.",
+    "fits": [
+     "folium-of-vermis",
+     "tuber-of-vermis"
+    ]
+   },
+   "harm": {
+    "text": "Quick eye jumps that miss their target.",
+    "fits": [
+     "folium-of-vermis",
+     "tuber-of-vermis",
+     "fastigial-nucleus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Roles of the Declive, Folium, and Tuber Cerebellar Vermian Lobules in Sportspeople (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765239/"
+   },
+   {
+    "title": "MRI shows a region-specific pattern of atrophy in spinocerebellar ataxia type 2 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3785794/"
+   },
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   }
+  ],
+  "verified": true
+ },
+ "folium-of-vermis": {
+  "what": "A narrow leaf at the very back of the vermis. With the tuber it makes up lobule VII.",
+  "does": "Helps steer quick eye jumps and balance, together with the declive and tuber.",
+  "link": "Quick eye jumps are how you read: your eyes hop from word to word.",
+  "clues": {
+   "role": {
+    "text": "Narrow leaf at the back of the vermis; helps aim quick eye jumps.",
+    "fits": [
+     "declive",
+     "tuber-of-vermis"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Roles of the Declive, Folium, and Tuber Cerebellar Vermian Lobules in Sportspeople (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765239/"
+   },
+   {
+    "title": "MRI shows a region-specific pattern of atrophy in spinocerebellar ataxia type 2 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3785794/"
+   }
+  ],
+  "verified": true
+ },
+ "tuber-of-vermis": {
+  "what": "The part of the vermis just below the folium. Together they make up lobule VII.",
+  "does": "Helps steer quick eye jumps and balance, together with the declive and folium.",
+  "link": "The cerebellum keeps adjusting eye jumps so that they stay accurate. This area is central to that learning.",
+  "clues": {
+   "role": {
+    "text": "Just below the folium; helps keep quick eye jumps accurate.",
+    "fits": [
+     "declive",
+     "folium-of-vermis"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Roles of the Declive, Folium, and Tuber Cerebellar Vermian Lobules in Sportspeople (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765239/"
+   },
+   {
+    "title": "MRI shows a region-specific pattern of atrophy in spinocerebellar ataxia type 2 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3785794/"
+   }
+  ],
+  "verified": true
+ },
+ "pyramis-of-vermis": {
+  "what": "The part of the vermis (lobule VIII) between the tuber and the uvula.",
+  "does": "Lies in a level of the cerebellum that takes part in movement and feeling from the body.",
+  "link": "The cerebellum holds the body’s movement map twice: once at the front, and again at this level.",
+  "clues": {
+   "role": {
+    "text": "Midline part of lobule VIII, the level of the cerebellum’s second movement map.",
+    "fits": [
+     "biventral-lobule"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "MRI shows a region-specific pattern of atrophy in spinocerebellar ataxia type 2 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3785794/"
+   },
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   }
+  ],
+  "verified": true
+ },
+ "uvula-of-vermis": {
+  "what": "The part of the vermis (lobule IX) between the two tonsils.",
+  "does": "Receives balance signals from the inner ear, and helps control posture and the eyes.",
+  "link": "It works closely with the nodule, its neighbor below.",
+  "clues": {
+   "role": {
+    "text": "Midline lobule IX; uses inner-ear signals for posture and the eyes.",
+    "fits": [
+     "nodule-of-vermis"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   },
+   {
+    "title": "MRI shows a region-specific pattern of atrophy in spinocerebellar ataxia type 2 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3785794/"
+   }
+  ],
+  "verified": true
+ },
+ "wing-of-central-lobule": {
+  "what": "The side part of the central lobule, one on each side of the vermis (lobules II and III).",
+  "does": "Belongs to the anterior lobe, which corrects movement as it happens.",
+  "link": "The movement map of the cerebellum covers this lobe and the lobule just behind it.",
+  "clues": {
+   "role": {
+    "text": "Side part of lobules II and III, in the movement map of the front lobe.",
+    "fits": [
+     "anterior-quadrangular-lobule"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   },
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-quadrangular-lobule": {
+  "what": "The side part of the anterior lobe beside the culmen (lobules IV and V).",
+  "does": "Helps control movement and compares it with feeling from the body.",
+  "link": "It is part of the first of two movement maps in the cerebellum. The second is in the biventral lobule.",
+  "clues": {
+   "role": {
+    "text": "Side part of lobules IV and V; the front movement map.",
+    "fits": [
+     "wing-of-central-lobule"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "The structural connectivity mapping of the intralaminar thalamic nuclei (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10366221/"
+   },
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-quadrangular-lobule": {
+  "what": "The side part of lobule VI, just behind the primary fissure.",
+  "does": "Takes part in movement, and also in thinking and emotion.",
+  "link": "On brain scans it is active when people feel for someone else’s pain.",
+  "clues": {
+   "role": {
+    "text": "Lobule VI, just behind the primary fissure: movement meets thinking and emotion.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   },
+   {
+    "title": "The Cerebellum as an Embodying Machine (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10928951/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-semilunar-lobule": {
+  "what": "A large crescent on the side of the cerebellum, just above the horizontal fissure. Usually called crus I.",
+  "does": "Works with the prefrontal cortex on planning, language, and guessing what others think.",
+  "link": "The right one is active when people work out what somebody else is thinking.",
+  "clues": {
+   "role": {
+    "text": "Large crescent above the horizontal fissure; helps with planning, words and reading other minds.",
+    "fits": [
+     "inferior-semilunar-lobule"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "The Cerebellum as an Embodying Machine (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10928951/"
+   },
+   {
+    "title": "The underpinnings of cerebellar ataxias (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9731828/"
+   },
+   {
+    "title": "The Human Cerebellum: A Digital Anatomical Atlas at the Level of Individual Folia (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383303/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-semilunar-lobule": {
+  "what": "A large crescent just below the horizontal fissure. Usually called crus II.",
+  "does": "Works with the cortex on language and on understanding other people.",
+  "link": "With crus I and the gracile lobule it makes up lobule VII, the largest part of the human cerebellum.",
+  "clues": {
+   "role": {
+    "text": "Large crescent below the horizontal fissure; helps with words and understanding people.",
+    "fits": [
+     "superior-semilunar-lobule"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "The Cerebellum as an Embodying Machine (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10928951/"
+   },
+   {
+    "title": "Cerebro-cerebellar circuits in autism spectrum disorder (2015)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4633503/"
+   },
+   {
+    "title": "The Human Cerebellum: A Digital Anatomical Atlas at the Level of Individual Folia (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383303/"
+   }
+  ],
+  "verified": true
+ },
+ "gracile-lobule": {
+  "what": "A slim lobule below crus II (lobule VIIB).",
+  "does": "Works mostly with the thinking areas of the cortex, like its neighbors above.",
+  "link": "Below it begins the second movement map, so it lies on the border between thinking and moving.",
+  "clues": {
+   "role": {
+    "text": "Slim lobule VIIB, at the border between the thinking part and the second movement map.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   },
+   {
+    "title": "The Human Cerebellum: A Digital Anatomical Atlas at the Level of Individual Folia (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383303/"
+   }
+  ],
+  "verified": true
+ },
+ "biventral-lobule": {
+  "what": "A lobule with two bellies on the underside of the cerebellum (lobule VIII).",
+  "does": "Holds the cerebellum’s second map of body movement.",
+  "link": "The first map is in the anterior lobe. Why there are two is still not settled.",
+  "clues": {
+   "role": {
+    "text": "Two-bellied underside lobule with the second map of body movement.",
+    "fits": [
+     "pyramis-of-vermis"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   },
+   {
+    "title": "The Human Cerebellum: A Digital Anatomical Atlas at the Level of Individual Folia (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383303/"
+   }
+  ],
+  "verified": true
+ },
+ "peduncle-of-flocculus": {
+  "what": "A thin stalk of fibers that joins the flocculus to the rest of the cerebellum.",
+  "does": "Carries the flocculus’s signals about eye movement toward the vestibular nuclei.",
+  "link": "The flocculus and the vestibular nuclei work together to hold your view steady.",
+  "clues": {
+   "role": {
+    "text": "Thin stalk that carries steady-gaze signals toward the vestibular nuclei.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Systematic Review of Direct Outputs from the Cerebellum to the Brainstem and Diencephalon in Mammals (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10864519/"
+   }
+  ],
+  "verified": true
+ },
+ "middle-cerebellar-peduncle": {
+  "what": "The largest of the three stalks. It joins the pons to the cerebellum on each side.",
+  "does": "Carries copies of the cortex’s movement plans into the cerebellum.",
+  "link": "It is only a way in. The way out is mostly the superior cerebellar peduncle.",
+  "clues": {
+   "role": {
+    "text": "Largest stalk; brings copies of movement plans in from the pons.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   },
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-cerebellar-peduncle": {
+  "what": "A stalk that joins the medulla to the cerebellum on each side.",
+  "does": "Brings in reports from the muscles, joints and inferior olive about how a movement is going.",
+  "link": "The cerebellum compares these reports with the plan that arrives through the middle stalk.",
+  "clues": {
+   "role": {
+    "text": "Stalk from the medulla that brings in reports from muscles and joints.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   }
+  ],
+  "verified": true
+ },
+ "cerebellar-nuclei": {
+  "what": "Clusters of cells deep in the white matter of the cerebellum: the dentate, emboliform, globose and fastigial nuclei.",
+  "does": "Send out nearly everything the cerebellum has to say.",
+  "link": "The Purkinje cells of the cortex talk mainly to these nuclei, and they do it by holding them back.",
+  "clues": {
+   "role": {
+    "text": "Deep cell clusters that send out nearly all of the cerebellum’s signals.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   },
+   {
+    "title": "The Cerebellum as an Embodying Machine (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10928951/"
+   }
+  ],
+  "verified": true
+ },
+ "dentate-nucleus": {
+  "what": "The largest and outermost of the deep nuclei, a folded sheet shaped like a crumpled bag.",
+  "does": "Sends the plans and corrections of the side of the cerebellum to the thalamus, on their way to the cortex.",
+  "link": "Damage here makes movements overshoot: the hand reaches past the cup.",
+  "clues": {
+   "role": {
+    "text": "Largest deep nucleus; sends plans to the cortex by way of the thalamus.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Movements that overshoot, such as reaching past a cup.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.5 The Coordination and Gait Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+   }
+  ],
+  "verified": true
+ },
+ "emboliform-and-globose-nuclei": {
+  "what": "Two small deep nuclei between the dentate and fastigial nuclei. Together they are called the interposed nuclei.",
+  "does": "Help correct arm and leg movements while they are under way.",
+  "link": "Damage here affects walking as well.",
+  "clues": {
+   "role": {
+    "text": "Two small deep nuclei that correct limb movements under way.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   },
+   {
+    "title": "Pediatric post-operative cerebellar mutism syndrome, cerebellar cognitive affective syndrome, and posterior fossa syndrome: Historical review and proposed resolution to guide future study. (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020253/"
+   }
+  ],
+  "verified": true
+ },
+ "fastigial-nucleus": {
+  "what": "The deep nucleus closest to the midline.",
+  "does": "Sends the vermis’s signals to the brainstem, for balance, posture and eye movement.",
+  "link": "Damage here affects walking and makes quick eye jumps miss their target.",
+  "clues": {
+   "role": {
+    "text": "Deep nucleus nearest the midline; serves balance and eye movement.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Parinaud syndrome as an unusual presentation of intracranial hypotension (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265414/"
+   },
+   {
+    "title": "Consensus Paper: Revisiting the Symptoms and Signs of Cerebellar Syndrome (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565264/"
+   },
+   {
+    "title": "A journey through the anatomy of the cerebellum (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/"
+   }
+  ],
+  "verified": true
+ }
+}

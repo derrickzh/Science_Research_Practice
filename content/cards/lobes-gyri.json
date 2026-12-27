@@ -1,0 +1,1053 @@
+{
+ "frontal-lobe": {
+  "what": "The front part of each hemisphere, ahead of the central sulcus.",
+  "does": "Plans and starts movement. Its front part, the prefrontal cortex, handles planning, judgment, reasoning and working memory.",
+  "link": "After an iron rod went through this part of his brain, Phineas Gage survived, but people said his personality had changed.",
+  "clues": {
+   "role": {
+    "text": "Home of planning, judgment, working memory and the commands for movement.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The famous case of Phineas Gage: survival, but a changed personality.",
+    "fits": [
+     "orbital-gyri"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   }
+  ],
+  "verified": true
+ },
+ "parietal-lobe": {
+  "what": "The upper part of the hemisphere, behind the central sulcus and above the lateral sulcus.",
+  "does": "Processes the sensations of the body, such as touch, and combines them with vision to guide movement.",
+  "link": "Damage to its lower back part can cause neglect: the person stops attending to one side of space, though the eyes work.",
+  "clues": {
+   "role": {
+    "text": "Processes body sensation, and joins it with vision to guide movement.",
+    "fits": [
+     "superior-parietal-lobule"
+    ]
+   },
+   "harm": {
+    "text": "One side of space stops getting attention, although the eyes still work.",
+    "fits": [
+     "inferior-parietal-lobule",
+     "supramarginal-gyrus",
+     "angular-gyrus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.5 How Do Clinical Disorders Affect Attentional Function?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-5-how-do-clinical-disorders-affect-attentional-function"
+   }
+  ],
+  "verified": true
+ },
+ "temporal-lobe": {
+  "what": "The part of the hemisphere below the lateral sulcus, at the side of the head.",
+  "does": "Holds the cortex for hearing. Its inner side, with the hippocampus and amygdala, is needed for memory.",
+  "link": "The left side usually helps you understand language. Damage near its upper back end can leave speech fluent but take away understanding.",
+  "clues": {
+   "role": {
+    "text": "Holds the cortex for hearing and, on its inner side, the structures for memory.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Both inner sides were removed in the patient HM, who could then form no new long-term memories.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   }
+  ],
+  "verified": true
+ },
+ "occipital-lobe": {
+  "what": "The back part of the hemisphere, behind the parieto-occipital sulcus.",
+  "does": "Holds the primary visual cortex, where conscious seeing begins, and the areas around it that process sight further.",
+  "link": "From here, vision splits into two streams: one to the temporal lobe for what a thing is, one to the parietal lobe for where it is.",
+  "clues": {
+   "role": {
+    "text": "Receives signals from the eyes and starts both the “what” and the “where” streams.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "insula": {
+  "what": "A patch of cortex folded away deep in the lateral sulcus, hidden by the lobes around it.",
+  "does": "Handles taste and the sense of the body’s inner state, such as hunger, fullness and heartbeat.",
+  "link": "After damage here, patients may show no disgust at scenes that disgust other people.",
+  "clues": {
+   "role": {
+    "text": "Handles taste and the sense of the inner body, such as hunger and fullness.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Loss of the feeling of disgust.",
+    "fits": [
+     "short-gyri-of-insula"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 16.4 Neural Control of Feeding Behavior",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/16-4-neural-control-of-feeding-behavior"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 13.3 What Is the Contribution of Brain Structures in Emotional States?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/13-3-what-is-the-contribution-of-brain-structures-in-emotional-states"
+   },
+   {
+    "title": "The insula: an underestimated brain area in clinical neuroscience, psychiatry, and neurology (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538352/"
+   }
+  ],
+  "verified": true
+ },
+ "precentral-gyrus": {
+  "what": "The ridge just in front of the central sulcus, at the back of the frontal lobe.",
+  "does": "The primary motor cortex. It sends movement commands down to the spinal cord, mostly for the opposite side of the body.",
+  "link": "A stroke in the left one weakens the right side of the body.",
+  "clues": {
+   "role": {
+    "text": "Sends out the commands that move the opposite side of the body.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weakness on the opposite side of the body.",
+    "fits": [
+     "paracentral-lobule",
+     "frontal-lobe"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 12.3 The Function of Nervous Tissue",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-3-the-function-of-nervous-tissue"
+   }
+  ],
+  "verified": true
+ },
+ "postcentral-gyrus": {
+  "what": "The ridge just behind the central sulcus, at the front of the parietal lobe.",
+  "does": "The primary somatosensory cortex. Touch, pain, temperature and body position from the opposite side of the body arrive here first.",
+  "link": "It holds a map of the body, the sensory homunculus. The map is distorted: the lips, for example, take up far more of it than their size suggests.",
+  "clues": {
+   "role": {
+    "text": "First cortex to receive touch from the opposite side, laid out as a map of the body.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Loss of touch on the opposite side of the body.",
+    "fits": [
+     "parietal-lobe",
+     "paracentral-lobule"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 23.3 The Mouth, Pharynx, and Esophagus",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.2 Autonomic Reflexes and Homeostasis",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+   }
+  ],
+  "verified": true
+ },
+ "superior-frontal-gyrus": {
+  "what": "The long top ridge of the frontal lobe, which folds over onto its inner side.",
+  "does": "Its back part, on the inner side, holds the supplementary motor area, which puts the steps of a movement in order.",
+  "link": "A short tract links it to the speech region of the inferior frontal gyrus, and that tract is tied to starting speech and speaking fluently.",
+  "clues": {
+   "role": {
+    "text": "Its back part, the supplementary motor area, puts the steps of a movement in order.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 10.3 Our Brain Gets Involved – Responsibilities of Upper Motor Systems",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-3-our-brain-gets-involved-responsibilities-of-upper-motor-systems"
+   },
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "middle-frontal-gyrus": {
+  "what": "The ridge between the superior and inferior frontal sulci, on the side of the frontal lobe.",
+  "does": "Holds part of the prefrontal cortex used for working memory and, at its back end, the frontal eye field, which steers the eyes toward what you attend to.",
+  "link": "You use the frontal eye field when you choose to look at something, and also when you shift attention without moving your eyes.",
+  "clues": {
+   "role": {
+    "text": "Holds the eye field that turns your gaze toward whatever you choose to attend to.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.4 What is the Relationship between Attention and Eye Movements?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-4-what-is-the-relationship-between-attention-and-eye-movements"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-frontal-gyrus": {
+  "what": "The lowest ridge on the side of the frontal lobe, just above the lateral sulcus.",
+  "does": "On the left in most people, its back part is Broca’s area, which produces speech.",
+  "link": "Damage here can cause expressive aphasia: the person usually understands, but struggles to get words out.",
+  "clues": {
+   "role": {
+    "text": "On the left in most people, it produces the movements of speech.",
+    "fits": [
+     "opercular-part-of-inferior-frontal-gyrus",
+     "triangular-part-of-inferior-frontal-gyrus"
+    ]
+   },
+   "harm": {
+    "text": "Expressive aphasia: the person struggles to get words out.",
+    "fits": [
+     "opercular-part-of-inferior-frontal-gyrus",
+     "triangular-part-of-inferior-frontal-gyrus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   },
+   {
+    "title": "Adapting to Changes in Communication: The Orbitofrontal Cortex in Language and Speech Processing (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969001/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-temporal-gyrus": {
+  "what": "The top ridge of the temporal lobe, along the lower edge of the lateral sulcus.",
+  "does": "Processes sound. In the left hemisphere its back end is part of Wernicke’s area, which helps you understand language.",
+  "link": "Damage near the left back end can cause receptive aphasia: speech still flows, but the person does not understand what is said.",
+  "clues": {
+   "role": {
+    "text": "Processes sound; on the left, its back end helps you understand speech.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Receptive aphasia: speech flows, but the meaning of words is lost.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   }
+  ],
+  "verified": true
+ },
+ "middle-temporal-gyrus": {
+  "what": "The middle of the three ridges on the side of the temporal lobe.",
+  "does": "On the left, it helps you find and recognize words.",
+  "link": "One model of speaking has its back part turn an idea into a rough sentence and pass it to the inferior frontal gyrus.",
+  "clues": {
+   "role": {
+    "text": "On the left, helps you find the right word and turn an idea into a rough sentence.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-temporal-gyrus": {
+  "what": "The lowest ridge on the side of the temporal lobe, curling onto its underside.",
+  "does": "Lies along the “what” stream of vision, where the brain works out which object it is seeing.",
+  "link": "In monkeys, single nerve cells in this region respond to whole objects and faces rather than to edges or spots of light.",
+  "clues": {
+   "role": {
+    "text": "A stop on the side of the brain for the “what” stream: working out which object you see.",
+    "fits": [
+     "lateral-occipitotemporal-gyrus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 6.5 Extrastriate Cortex",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-5-extrastriate-cortex"
+   }
+  ],
+  "verified": true
+ },
+ "cingulate-gyrus": {
+  "what": "A long, curved ridge on the inner side of the hemisphere, just above the corpus callosum.",
+  "does": "Takes part in emotion and in the control of thinking.",
+  "link": "Its front part responds to pain and helps give a bodily feeling its emotional meaning.",
+  "clues": {
+   "role": {
+    "text": "A belt above the corpus callosum that takes part in emotion and self-control.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 1.4 The Brain: Structure and Function",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-4-the-brain-structure-and-function"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.6 How Do We Use Executive Functions to Make Decisions and Achieve Goals?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-6-how-do-we-use-executive-functions-to-make-decisions-and-achieve-goals"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 13.3 What Is the Contribution of Brain Structures in Emotional States?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/13-3-what-is-the-contribution-of-brain-structures-in-emotional-states"
+   }
+  ],
+  "verified": true
+ },
+ "parahippocampal-gyrus": {
+  "what": "A ridge on the inner underside of the temporal lobe, beside the hippocampus.",
+  "does": "Links the cortex with the hippocampus for memory. One part responds strongly to places and scenes.",
+  "link": "Damage to its back part, on the right, can leave a person lost in surroundings they know well.",
+  "clues": {
+   "role": {
+    "text": "Responds strongly to places, and helps you stay oriented in familiar surroundings.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Getting lost in places that used to be familiar.",
+    "fits": [
+     "isthmus-of-cingulate-gyrus",
+     "lingual-gyrus",
+     "precuneus",
+     "lateral-occipitotemporal-gyrus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 6.6 Unsolved Questions In Visual Perception",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-6-unsolved-questions-in-visual-perception"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 8.3 The Olfactory System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/8-3-the-olfactory-system"
+   },
+   {
+    "title": "The neural correlates of topographical disorientation—a lesion analysis study (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10863913/"
+   }
+  ],
+  "verified": true
+ },
+ "limbic-lobe": {
+  "what": "A ring of cortex around the inner edge of the hemisphere, made of the cingulate and parahippocampal gyri and nearby areas.",
+  "does": "Its structures take part in emotion and memory, and influence the hypothalamus.",
+  "link": "Because it reaches the hypothalamus, strong emotion can change your heart rate, sweating and stress hormones.",
+  "clues": {
+   "role": {
+    "text": "A ring around the inner edge of the hemisphere that takes part in emotion and memory.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.3 Central Control",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+   }
+  ],
+  "verified": true
+ },
+ "opercular-part-of-inferior-frontal-gyrus": {
+  "what": "The back part of the inferior frontal gyrus, just in front of the precentral gyrus.",
+  "does": "On the left in most people, it is the back half of Broca’s area (area 44) and helps produce speech.",
+  "link": "Together with the triangular part it makes up Broca’s area. Damage there makes speaking slow and hard.",
+  "clues": {
+   "role": {
+    "text": "The back half of Broca’s area (area 44).",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Adapting to Changes in Communication: The Orbitofrontal Cortex in Language and Speech Processing (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969001/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "triangular-part-of-inferior-frontal-gyrus": {
+  "what": "The wedge-shaped middle part of the inferior frontal gyrus, between two short branches of the lateral sulcus.",
+  "does": "On the left in most people, it is the front half of Broca’s area (area 45) and has been tied to grammar.",
+  "link": "For years it was seen as the main region for working out how the words of a sentence fit together. Newer studies spread that job over a wider network.",
+  "clues": {
+   "role": {
+    "text": "The front half of Broca’s area (area 45), long tied to grammar.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Adapting to Changes in Communication: The Orbitofrontal Cortex in Language and Speech Processing (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969001/"
+   },
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "orbital-part-of-inferior-frontal-gyrus": {
+  "what": "The front, lowest part of the inferior frontal gyrus, above the eye socket.",
+  "does": "Is one of the frontal ends of a long tract, the inferior occipitofrontal fasciculus, which has been tied to word meaning.",
+  "link": "It sits in front of Broca’s area. On the underside it runs on into the orbital gyri.",
+  "clues": {
+   "role": {
+    "text": "A front end of the long tract from the back of the brain that is tied to word meaning.",
+    "fits": [
+     "triangular-part-of-inferior-frontal-gyrus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "orbital-gyri": {
+  "what": "Several ridges on the underside of the frontal lobe, resting above the eye sockets.",
+  "does": "Weigh the value of what you sense: whether it is a reward or a punishment, and what to expect next.",
+  "link": "People with damage here may show extreme anger, poor self-control and quick, thoughtless aggression.",
+  "clues": {
+   "role": {
+    "text": "Judges the value of what you sense: reward or punishment.",
+    "fits": [
+     "straight-gyrus"
+    ]
+   },
+   "harm": {
+    "text": "Extreme anger, poor self-control and quick aggression.",
+    "fits": [
+     "straight-gyrus",
+     "frontal-lobe"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 13.3 What Is the Contribution of Brain Structures in Emotional States?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/13-3-what-is-the-contribution-of-brain-structures-in-emotional-states"
+   }
+  ],
+  "verified": true
+ },
+ "straight-gyrus": {
+  "what": "A narrow ridge at the inner edge of the frontal lobe’s underside, beside the olfactory tract.",
+  "does": "Belongs to the ventromedial prefrontal cortex. What it does on its own is not well known.",
+  "link": "Surgeons sometimes remove part of it to reach deep tumors or arteries, taking care to spare the olfactory tract beside it.",
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "Understanding Emotions: Origins and Roles of the Amygdala (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228195/"
+   }
+  ],
+  "verified": false
+ },
+ "paracentral-lobule": {
+  "what": "The bridge on the inner side of the hemisphere where the precentral and postcentral gyri join around the end of the central sulcus.",
+  "does": "Carries the foot, lower leg and genital parts of the body maps for movement and touch.",
+  "link": "Because it holds the leg part of the maps, damage limited to this spot affects the opposite leg and spares the arm and face.",
+  "clues": {
+   "role": {
+    "text": "Holds the foot and leg part of the brain’s body maps.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weakness and numbness, mostly in the opposite foot and leg.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "superior-parietal-lobule": {
+  "what": "The upper part of the parietal lobe, above the intraparietal sulcus.",
+  "does": "Helps guide reaching with the eyes and direct attention to places you choose.",
+  "link": "Damage to its back part can cause optic ataxia: the person sees an object well but misses it when reaching.",
+  "clues": {
+   "role": {
+    "text": "Uses vision to guide reaching, and steers attention to places you choose.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Optic ataxia: an object is seen clearly, but the reaching hand misses it.",
+    "fits": [
+     "parietal-lobe"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.2 How is Attention Implemented in the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-2-how-is-attention-implemented-in-the-brain"
+   },
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-parietal-lobule": {
+  "what": "The lower part of the parietal lobe, below the intraparietal sulcus. It holds the supramarginal and angular gyri.",
+  "does": "Brings touch, sight and sound together, and on the left takes part in language.",
+  "link": "Damage to this region is a typical cause of neglect, in which the person ignores one side of space.",
+  "clues": {
+   "role": {
+    "text": "Meeting place of touch, sight and sound; on the left, part of the language network.",
+    "fits": [
+     "supramarginal-gyrus",
+     "angular-gyrus"
+    ]
+   },
+   "harm": {
+    "text": "Neglect: one side of space is ignored.",
+    "fits": [
+     "supramarginal-gyrus",
+     "angular-gyrus",
+     "parietal-lobe"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.5 How Do Clinical Disorders Affect Attentional Function?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-5-how-do-clinical-disorders-affect-attentional-function"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.1 Overview of the Neurological Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-1-overview-of-the-neurological-exam"
+   }
+  ],
+  "verified": true
+ },
+ "supramarginal-gyrus": {
+  "what": "The front part of the inferior parietal lobule, curving around the back end of the lateral sulcus.",
+  "does": "On the left, helps you process speech sounds and hold them in mind for a few seconds.",
+  "link": "Repeating a new phone number under your breath leans on this kind of short-term store for sounds.",
+  "clues": {
+   "role": {
+    "text": "On the left, handles speech sounds and keeps them in mind for a few seconds.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "angular-gyrus": {
+  "what": "The back part of the inferior parietal lobule, curving around the end of the superior temporal sulcus.",
+  "does": "On the left, takes part in the meaning of words. It also belongs to the default mode network, which is active while the mind wanders.",
+  "link": "It is quieter while you focus on a hard task in front of you, and busier when your thoughts drift.",
+  "clues": {
+   "role": {
+    "text": "On the left, takes part in word meaning; also part of the network active while the mind wanders.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.2 How is Attention Implemented in the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-2-how-is-attention-implemented-in-the-brain"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "precuneus": {
+  "what": "The part of the parietal lobe on the inner side of the hemisphere, in front of the parieto-occipital sulcus.",
+  "does": "Belongs to the default mode network, which is active at rest and quiets down during a demanding task.",
+  "link": "In inherited Alzheimer’s disease, this cortex can begin to thin years before the diagnosis.",
+  "clues": {
+   "role": {
+    "text": "Inner parietal cortex that is active at rest and quiets down during a demanding task.",
+    "fits": [
+     "angular-gyrus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "Review of the Midbrain Ascending Arousal Network Nuclei and Implications for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS), Gulf War Illness (GWI) and Postexertional Malaise (PEM) (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8870178/"
+   },
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   }
+  ],
+  "verified": true
+ },
+ "cuneus": {
+  "what": "A wedge of cortex on the inner side of the occipital lobe, between the parieto-occipital and calcarine sulci.",
+  "does": "Processes vision. Its lower edge is primary visual cortex for the lower half of the visual field.",
+  "link": "Damage here can leave a blind patch in the lower visual field on the opposite side.",
+  "clues": {
+   "role": {
+    "text": "Visual cortex above the calcarine sulcus: it handles the lower half of what you see.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A blind patch in the lower half of the view, on the opposite side.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Immersive Surgical Anatomy of the Craniometric Points (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "lingual-gyrus": {
+  "what": "A tongue-shaped ridge on the inner side of the occipital lobe, just below the calcarine sulcus.",
+  "does": "Processes vision. Its upper edge is primary visual cortex for the upper half of the visual field.",
+  "link": "It has also been tied to getting lost in familiar places after damage on the right.",
+  "clues": {
+   "role": {
+    "text": "Visual cortex below the calcarine sulcus: it handles the upper half of what you see.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A blind patch in the upper half of the view, on the opposite side.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "The neural correlates of topographical disorientation—a lesion analysis study (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10863913/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-occipitotemporal-gyrus": {
+  "what": "A long ridge on the underside of the temporal and occipital lobes. Usually called the fusiform gyrus.",
+  "does": "Helps recognize what you see. Part of it, the fusiform face area, responds strongly to faces.",
+  "link": "Damage here can cause prosopagnosia: a person can see a face but not tell whose it is.",
+  "clues": {
+   "role": {
+    "text": "Responds strongly to faces and helps you recognize them.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Prosopagnosia: faces are seen, but not recognized.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 6.5 Extrastriate Cortex",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-5-extrastriate-cortex"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.1 Overview of the Neurological Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-1-overview-of-the-neurological-exam"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "transverse-temporal-gyri": {
+  "what": "One or two small ridges on the top of the temporal lobe, hidden inside the lateral sulcus.",
+  "does": "Hold the primary auditory cortex, the first cortex to receive sound.",
+  "link": "Its spots are ordered by pitch, a bit like the keys of a piano.",
+  "clues": {
+   "role": {
+    "text": "First cortex to receive sound, laid out by pitch.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 7.2 How Does Acoustic Information Enter the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-2-how-does-acoustic-information-enter-the-brain"
+   }
+  ],
+  "verified": true
+ },
+ "temporal-pole": {
+  "what": "The rounded front end of the temporal lobe.",
+  "does": "Together with the front of the temporal lobe, it is tied to what words and things mean.",
+  "link": "The uncinate fasciculus, a hook-shaped tract, joins it to the orbital part of the frontal lobe.",
+  "clues": {
+   "role": {
+    "text": "Front tip tied to the meaning of words and things.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "occipital-pole": {
+  "what": "The rounded back end of the hemisphere, where the occipital gyri come together.",
+  "does": "Holds the part of the primary visual cortex for the center of your view, where sight is sharpest.",
+  "link": "The center of your view gets far more cortex than its small size would suggest. That is why you move your eyes to read.",
+  "clues": {
+   "role": {
+    "text": "Back tip that handles the very center of your view, where sight is sharpest.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 6.4 The Thalamus and Primary Visual Cortex",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-4-the-thalamus-and-primary-visual-cortex"
+   }
+  ],
+  "verified": true
+ },
+ "isthmus-of-cingulate-gyrus": {
+  "what": "The narrow part of the limbic lobe behind the corpus callosum, where the cingulate gyrus turns down into the parahippocampal gyrus.",
+  "does": "Belongs to the retrosplenial region, which helps with memory and with finding your way.",
+  "link": "Activity in this region is among the first to fall in Alzheimer’s disease, before that of the hippocampus.",
+  "clues": {
+   "role": {
+    "text": "Narrow bridge behind the corpus callosum that helps with memory and finding your way.",
+    "fits": [
+     "parahippocampal-gyrus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "The neural correlates of topographical disorientation—a lesion analysis study (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10863913/"
+   },
+   {
+    "title": "Looking beyond the hippocampus: old and new neurological targets for understanding memory disorders (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4046414/"
+   }
+  ],
+  "verified": true
+ },
+ "subcallosal-area": {
+  "what": "A small patch of cortex below the front end of the corpus callosum.",
+  "does": "Takes part in the handling of sad and unpleasant feelings.",
+  "link": "It is overactive in some people with depression that resists treatment. Deep brain stimulation here is being studied as a treatment.",
+  "clues": {
+   "role": {
+    "text": "Takes part in sad feelings, and is a target of deep brain stimulation for depression.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 13.4 Mood and Emotional Disorders Associated with Depression",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/13-4-mood-and-emotional-disorders-associated-with-depression"
+   },
+   {
+    "title": "Subcallosal Cingulate Cortex Deep Brain Stimulation for Treatment-Resistant Depression: A Systematic Review (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9012165/"
+   }
+  ],
+  "verified": true
+ },
+ "short-gyri-of-insula": {
+  "what": "Usually three small ridges that make up the front part of the insula.",
+  "does": "Combine signals from inside the body with emotion and motivation.",
+  "link": "The front insula works closely with the anterior cingulate cortex. Together they flag what matters most right now.",
+  "clues": {
+   "role": {
+    "text": "Front ridges that combine signals from inside the body with emotion.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The insula: an underestimated brain area in clinical neuroscience, psychiatry, and neurology (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538352/"
+   }
+  ],
+  "verified": true
+ },
+ "long-gyrus-of-insula": {
+  "what": "One or two long ridges that make up the back part of the insula.",
+  "does": "Receive the first cortical signals about the state of the body, such as heartbeat, pain and temperature.",
+  "link": "Signals then move forward to the short gyri, where they are combined with emotion.",
+  "clues": {
+   "role": {
+    "text": "Back ridges where raw signals from inside the body first reach the cortex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The insula: an underestimated brain area in clinical neuroscience, psychiatry, and neurology (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538352/"
+   }
+  ],
+  "verified": true
+ },
+ "temporal-plane": {
+  "what": "The flat top of the temporal lobe behind the transverse temporal gyri, hidden in the lateral sulcus.",
+  "does": "Holds higher auditory cortex and takes part in the sounds of speech.",
+  "link": "It is usually larger on the left, the side that handles language in most people. Some studies find this difference is smaller in autism.",
+  "clues": {
+   "role": {
+    "text": "Higher auditory cortex, just behind the primary area; usually larger on the language side.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "Adapting to Changes in Communication: The Orbitofrontal Cortex in Language and Speech Processing (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969001/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-occipital-gyri": {
+  "what": "Ridges at the top of the outer side of the occipital lobe.",
+  "does": "Lie along the “where” stream of vision, on the way to the parietal lobe.",
+  "link": "This stream locates things in space and helps guide your movements toward them.",
+  "clues": {
+   "role": {
+    "text": "High on the back of the brain, on the “where” stream toward the parietal lobe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-occipital-gyri": {
+  "what": "Ridges on the outer side of the occipital lobe, below the superior occipital gyri.",
+  "does": "Process vision after the primary visual cortex, and are joined to the temporal lobe by short fibers.",
+  "link": "From here, signals pass forward to temporal areas that work out what you are looking at.",
+  "clues": {
+   "role": {
+    "text": "Outer side: passes sight on through short fibers to the temporal lobe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Nomenclature of Human White Matter Association Pathways: Proposal for a Systematic Taxonomic Anatomical Classification (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6232419/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ }
+}

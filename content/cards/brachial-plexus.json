@@ -1,0 +1,1123 @@
+{
+ "median-nerve": {
+  "what": "A main nerve of the arm that runs down the middle of the forearm into the hand.",
+  "does": "Bends the wrist and most fingers, moves the thumb across the palm, and feels the thumb, index and middle fingers.",
+  "link": "It passes through the narrow carpal tunnel at the wrist. When it is squeezed there, those fingers tingle and the thumb gets weak.",
+  "clues": {
+   "role": {
+    "text": "Moves the thumb across the palm and feels the first three fingers.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Carpal tunnel syndrome: a tingling thumb, index and middle finger.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+   },
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "ulnar-nerve": {
+  "what": "A main nerve of the arm that passes behind the inner side of the elbow.",
+  "does": "Works most of the small muscles of the hand, and feels the little finger and half of the ring finger.",
+  "link": "It is the “funny bone” nerve. Damage beyond the elbow can curl the ring and little fingers into a claw.",
+  "clues": {
+   "role": {
+    "text": "Works most small hand muscles and feels the little finger.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The ring and little fingers curl into a claw.",
+    "fits": [
+     "deep-branch-of-ulnar-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   },
+   {
+    "title": "Entrapment Neuropathies in the Upper and Lower Limbs: Anatomy and MRI Features (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3483739/"
+   }
+  ],
+  "verified": true
+ },
+ "radial-nerve": {
+  "what": "A main nerve of the arm that winds around the back of the upper arm bone.",
+  "does": "Straightens the elbow, wrist and fingers, and feels the back of the hand.",
+  "link": "A break in the upper arm bone can injure it. Then the wrist hangs down and will not lift.",
+  "clues": {
+   "role": {
+    "text": "Straightens the elbow, wrist and fingers.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The wrist hangs down and will not lift.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   },
+   {
+    "title": "Anatomical Variants of the Upper Limb Nerves: Clinical and Preoperative Relevance (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10069954/"
+   },
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "musculocutaneous-nerve": {
+  "what": "A nerve that runs through the front of the upper arm.",
+  "does": "Bends the elbow by working the biceps and brachialis. It ends as a skin nerve for the outer forearm.",
+  "link": "The biceps reflex test checks this nerve and segment C5 of the cord.",
+  "clues": {
+   "role": {
+    "text": "Works the biceps, to bend the elbow.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The elbow is weak to bend and the outer forearm is numb.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "axillary-nerve": {
+  "what": "A short nerve that curls around the top of the upper arm bone, just below the shoulder joint.",
+  "does": "Lifts the arm out to the side by working the deltoid, and also works the teres minor.",
+  "link": "A break at the top of the arm bone can injure it. Then the arm is hard to lift, and a patch of skin on the shoulder goes numb.",
+  "clues": {
+   "role": {
+    "text": "Works the deltoid, to lift the arm out to the side.",
+    "fits": [
+     "muscular-branches-of-axillary-nerve"
+    ]
+   },
+   "harm": {
+    "text": "Hard to lift the arm out to the side, with a numb patch on the shoulder.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "Electrodiagnosis in traumatic brachial plexus injury (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644777/"
+   },
+   {
+    "title": "Clinically Relevant Anatomical Variations in the Brachial Plexus (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10001373/"
+   }
+  ],
+  "verified": true
+ },
+ "roots-of-brachial-plexus": {
+  "what": "The five nerve roots, C5 to T1, that start the brachial plexus in the neck.",
+  "does": "Together they supply the whole arm and hand.",
+  "link": "The plexus sorts their fibers in steps: roots, trunks, divisions, cords, then the nerves of the arm.",
+  "clues": {
+   "role": {
+    "text": "First step of the network: C5 to T1 leave the neck to supply the arm.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Simplicity of the Brachial Plexus: Common Nerve Roots for Synergistic Function (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756667/"
+   },
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   }
+  ],
+  "verified": true
+ },
+ "trunks-of-brachial-plexus": {
+  "what": "The second step of the brachial plexus, where five roots join into three trunks above the collarbone.",
+  "does": "Bring the roots together: C5 with C6, C7 alone, and C8 with T1.",
+  "link": "A hard fall on the shoulder tends to hurt the upper one. A sudden pull on a raised arm tends to hurt the lower one.",
+  "clues": {
+   "role": {
+    "text": "Second step of the network: five roots join into three.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Electrodiagnosis in traumatic brachial plexus injury (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644777/"
+   },
+   {
+    "title": "Brachial Plexus Injuries in Adults: Evaluation and Diagnostic Approach (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4045362/"
+   }
+  ],
+  "verified": true
+ },
+ "long-thoracic-nerve": {
+  "what": "A long nerve that runs down the side of the chest, straight from roots C5, C6 and C7.",
+  "does": "Works the serratus anterior, the muscle that holds the shoulder blade flat against the ribs.",
+  "link": "When it fails, the shoulder blade sticks out like a wing when the person pushes on a wall.",
+  "clues": {
+   "role": {
+    "text": "Holds the shoulder blade flat against the ribs.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The shoulder blade sticks out like a wing.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "Sonographic tracking of trunk nerves: essential for ultrasound-guided pain management and research (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5222601/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-trunk-of-brachial-plexus": {
+  "what": "The top trunk, where roots C5 and C6 join.",
+  "does": "Supplies the shoulder and the muscles that bend the elbow.",
+  "link": "It can tear when the head is forced away from the shoulder in a fall, for example from a motorbike.",
+  "clues": {
+   "role": {
+    "text": "C5 and C6 join here, for the shoulder and elbow bending.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weak shoulder, and trouble bending the elbow, after a motorbike fall.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Brachial Plexus Injuries in Adults: Evaluation and Diagnostic Approach (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4045362/"
+   },
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "The Simplicity of the Brachial Plexus: Common Nerve Roots for Synergistic Function (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756667/"
+   }
+  ],
+  "verified": true
+ },
+ "middle-trunk-of-brachial-plexus": {
+  "what": "The middle trunk. It is simply root C7 carrying on alone.",
+  "does": "Carries fibers for muscles that straighten the elbow, wrist and fingers.",
+  "link": "The two trunks beside it each join two roots. This one has only one.",
+  "clues": {
+   "role": {
+    "text": "Just C7 carrying on alone; mainly for straightening the elbow.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Electrodiagnosis in traumatic brachial plexus injury (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644777/"
+   },
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-trunk-of-brachial-plexus": {
+  "what": "The bottom trunk, where roots C8 and T1 join.",
+  "does": "Supplies the small muscles of the hand.",
+  "link": "It can tear when the arm is jerked upward, for example when someone grabs a branch while falling. The hand becomes weak and clawed.",
+  "clues": {
+   "role": {
+    "text": "C8 and T1 join here, for the small muscles of the hand.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weak, clawed hand after the arm is jerked upward.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "Brachial Plexus Injuries in Adults: Evaluation and Diagnostic Approach (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4045362/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-cord-of-brachial-plexus": {
+  "what": "A cord behind the armpit artery, made from the back divisions of all three trunks.",
+  "does": "Gives rise to the radial and axillary nerves, which straighten the arm and lift it to the side.",
+  "link": "It also gives off small nerves to the big muscles around the shoulder blade.",
+  "clues": {
+   "role": {
+    "text": "Splits into the radial and axillary nerves.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Electrodiagnosis in traumatic brachial plexus injury (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644777/"
+   },
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   }
+  ],
+  "verified": true
+ },
+ "suprascapular-nerve": {
+  "what": "A nerve from the upper trunk that passes through a notch at the top of the shoulder blade.",
+  "does": "Works two rotator cuff muscles: the supraspinatus, which starts lifting the arm, and the infraspinatus, which turns it out.",
+  "link": "It can be pinched in that notch, because a ligament closes it into a small tunnel.",
+  "clues": {
+   "role": {
+    "text": "Works two rotator cuff muscles behind the shoulder blade.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weak when starting to lift the arm and turning it outward.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "Entrapment Neuropathies in the Upper and Lower Limbs: Anatomy and MRI Features (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3483739/"
+   }
+  ],
+  "verified": true
+ },
+ "dorsal-scapular-nerve": {
+  "what": "A small nerve that comes straight from the C4 and C5 roots.",
+  "does": "Works the rhomboids, the muscles that pull the shoulder blades together.",
+  "link": "You use it when you stand up straight and pull your shoulders back.",
+  "clues": {
+   "role": {
+    "text": "Pulls the shoulder blades together.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "thoracodorsal-nerve": {
+  "what": "A nerve from the posterior cord that runs down the back wall of the armpit.",
+  "does": "Works the latissimus dorsi, the broad back muscle that pulls the arm down and back.",
+  "link": "It is the muscle you use in a pull-up.",
+  "clues": {
+   "role": {
+    "text": "Works the broad back muscle that pulls the arm down.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Brachial Plexus Injuries in Adults: Evaluation and Diagnostic Approach (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4045362/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-pectoral-nerve": {
+  "what": "A nerve to the front of the chest, with fibers from C5 to C7.",
+  "does": "Works the upper part of the pectoralis major, the big chest muscle.",
+  "link": "It is called “lateral” after the cord it comes from, not after its place on the chest.",
+  "clues": {
+   "role": {
+    "text": "Works the big chest muscle, with fibers from C5 to C7.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Simplicity of the Brachial Plexus: Common Nerve Roots for Synergistic Function (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756667/"
+   },
+   {
+    "title": "Clinically Relevant Anatomical Variations in the Brachial Plexus (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10001373/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-pectoral-nerve": {
+  "what": "A nerve to the front of the chest, with fibers from C8 and T1.",
+  "does": "Works the pectoralis minor and the lower part of the pectoralis major.",
+  "link": "The pectoralis major is unusual: fibers from every root of the plexus reach it.",
+  "clues": {
+   "role": {
+    "text": "Works the chest muscles, with fibers from C8 and T1.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Simplicity of the Brachial Plexus: Common Nerve Roots for Synergistic Function (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756667/"
+   },
+   {
+    "title": "Clinically Relevant Anatomical Variations in the Brachial Plexus (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10001373/"
+   }
+  ],
+  "verified": true
+ },
+ "deep-branch-of-radial-nerve": {
+  "what": "The moving branch of the radial nerve. It starts at the elbow and dives through the supinator muscle.",
+  "does": "Works muscles that turn the palm up and straighten the wrist and fingers.",
+  "link": "Below the supinator it is called the posterior interosseous nerve. Some books use the two names for the same nerve.",
+  "clues": {
+   "role": {
+    "text": "Starts at the elbow; works the muscles that lift the wrist and fingers.",
+    "fits": [
+     "posterior-interosseous-nerve-of-forearm"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Entrapment Neuropathies in the Upper and Lower Limbs: Anatomy and MRI Features (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3483739/"
+   },
+   {
+    "title": "Posterior Interosseous Nerve Compression (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3919107/"
+   }
+  ],
+  "verified": true
+ },
+ "superficial-branch-of-radial-nerve": {
+  "what": "The feeling branch of the radial nerve. It runs along the thumb side of the forearm.",
+  "does": "Feels the back of the hand on the thumb side.",
+  "link": "A tight watch or handcuffs can press on it. The back of the thumb goes numb, but no muscle is weak.",
+  "clues": {
+   "role": {
+    "text": "Feels the back of the hand on the thumb side.",
+    "fits": []
+   },
+   "harm": {
+    "text": "The back of the thumb goes numb, but no muscle is weak.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   },
+   {
+    "title": "Entrapment Neuropathies in the Upper and Lower Limbs: Anatomy and MRI Features (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3483739/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-interosseous-nerve-of-forearm": {
+  "what": "A branch of the median nerve that runs deep in the front of the forearm.",
+  "does": "Bends the tips of the thumb and index finger, for a fine pinch.",
+  "link": "When it fails, a person cannot make a round “OK” sign. The skin keeps its feeling.",
+  "clues": {
+   "role": {
+    "text": "Bends the tips of the thumb and index finger for a fine pinch.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Cannot make a round “OK” sign, yet no skin is numb.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   },
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-antebrachial-cutaneous-nerve": {
+  "what": "A skin nerve that runs down the inner side of the arm into the forearm.",
+  "does": "Feels the skin of the inner forearm.",
+  "link": "A needle for a blood test at the elbow sometimes hurts it.",
+  "clues": {
+   "role": {
+    "text": "Feels the skin on the little finger side, from elbow to wrist.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-antebrachial-cutaneous-nerve": {
+  "what": "A skin nerve, the last part of the musculocutaneous nerve below the elbow.",
+  "does": "Feels the skin of the outer forearm.",
+  "link": "Its numbness is a clue. A weak biceps with a numb outer forearm points to the musculocutaneous nerve.",
+  "clues": {
+   "role": {
+    "text": "Feels the skin on the thumb side, from elbow to wrist.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-brachial-cutaneous-nerve": {
+  "what": "A thin skin nerve that starts in the armpit.",
+  "does": "Feels the skin of the inner upper arm.",
+  "link": "Its neighbor in the armpit is not part of the plexus at all. It comes from between the ribs.",
+  "clues": {
+   "role": {
+    "text": "Feels the skin from the armpit down the inner side to the elbow.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-divisions-of-brachial-plexus": {
+  "what": "The front branches of the three trunks, behind the collarbone.",
+  "does": "Carry fibers for the front of the arm, mostly the muscles that bend it.",
+  "link": "Here the plexus sorts front from back: bending muscles go one way and straightening muscles the other.",
+  "clues": {
+   "role": {
+    "text": "Front branches of the three trunks; lead to the muscles that bend the arm.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Electrodiagnosis in traumatic brachial plexus injury (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644777/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-divisions-of-brachial-plexus": {
+  "what": "The back branches of the three trunks, behind the collarbone.",
+  "does": "Join into the posterior cord, for the muscles that straighten the arm.",
+  "link": "All three join the same cord, so the radial nerve can hold fibers from every root of the plexus.",
+  "clues": {
+   "role": {
+    "text": "Back branches of the three trunks; all join into one cord.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Electrodiagnosis in traumatic brachial plexus injury (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644777/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-subscapular-nerve": {
+  "what": "A small nerve from the posterior cord to the front of the shoulder blade.",
+  "does": "Works the upper part of the subscapularis, which turns the arm inward.",
+  "link": "The subscapularis is one of the four rotator cuff muscles that hold the shoulder joint together.",
+  "clues": {
+   "role": {
+    "text": "Works only the subscapularis, which turns the arm inward.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-subscapular-nerve": {
+  "what": "A small nerve from the posterior cord, just below its partner.",
+  "does": "Works the teres major and the lower part of the subscapularis. Both turn the arm inward.",
+  "link": "You use these muscles when you reach behind your back.",
+  "clues": {
+   "role": {
+    "text": "Works the teres major, which turns the arm inward and pulls it back.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "subclavian-nerve": {
+  "what": "A tiny nerve from the upper trunk to the muscle under the collarbone. Also called the nerve to subclavius.",
+  "does": "Works the subclavius, a small muscle that steadies the collarbone.",
+  "link": "There is no good bedside test for it, because no one can move this muscle alone.",
+  "clues": {
+   "role": {
+    "text": "Works the small muscle that steadies the collarbone.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-interosseous-nerve-of-forearm": {
+  "what": "The part of the deep branch of the radial nerve that lies in the back of the forearm.",
+  "does": "Straightens the fingers and thumb.",
+  "link": "When it is pinched, the fingers get weak to straighten, but no skin goes numb.",
+  "clues": {
+   "role": {
+    "text": "Straightens the fingers and thumb, after passing through the supinator.",
+    "fits": [
+     "deep-branch-of-radial-nerve"
+    ]
+   },
+   "harm": {
+    "text": "The fingers will not straighten, but no skin is numb.",
+    "fits": [
+     "deep-branch-of-radial-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Posterior Interosseous Nerve Compression (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3919107/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-antebrachial-cutaneous-nerve": {
+  "what": "A skin branch that leaves the radial nerve just above the elbow.",
+  "does": "Feels a strip of skin down the back of the forearm.",
+  "link": "Its patch lies between the areas of the two other skin nerves of the forearm.",
+  "clues": {
+   "role": {
+    "text": "Feels a strip down the back, from elbow to wrist.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   },
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-lateral-brachial-cutaneous-nerve": {
+  "what": "The skin branch of the axillary nerve.",
+  "does": "Feels a patch of skin over the lower part of the deltoid, on the outer shoulder.",
+  "link": "After a shoulder injury, a doctor touches this patch to check the axillary nerve.",
+  "clues": {
+   "role": {
+    "text": "Feels a patch of skin on the outer shoulder.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Clinically Relevant Anatomical Variations in the Brachial Plexus (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10001373/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-lateral-brachial-cutaneous-nerve": {
+  "what": "A skin branch of the radial nerve in the lower part of the upper arm.",
+  "does": "Feels the skin on the outer side of the upper arm, just above the elbow.",
+  "link": "The open sources checked for this app name it but do not describe its area, so it is never quizzed.",
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   }
+  ],
+  "verified": false
+ },
+ "muscular-branches-of-radial-nerve": {
+  "what": "Branches of the radial nerve to the muscles at the back of the arm.",
+  "does": "Straighten the elbow by working the triceps.",
+  "link": "Tapping the triceps tendon tests these branches and segment C7 of the cord.",
+  "clues": {
+   "role": {
+    "text": "Work the triceps, to straighten the elbow.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   },
+   {
+    "title": "The Simplicity of the Brachial Plexus: Common Nerve Roots for Synergistic Function (2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756667/"
+   }
+  ],
+  "verified": true
+ },
+ "muscular-branches-of-axillary-nerve": {
+  "what": "Branches of the axillary nerve to the shoulder muscles.",
+  "does": "Work the deltoid and the teres minor.",
+  "link": "The deltoid does most of the work of holding the arm out to the side.",
+  "clues": {
+   "role": {
+    "text": "Branches that work the deltoid and teres minor.",
+    "fits": [
+     "axillary-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Electrodiagnosis in traumatic brachial plexus injury (2013)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644777/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 11.1 Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems"
+   }
+  ],
+  "verified": true
+ },
+ "muscular-branches-of-median-nerve": {
+  "what": "Branches of the median nerve to the front of the forearm.",
+  "does": "Turn the palm down, and bend the wrist and fingers.",
+  "link": "The palm-down turning comes from the pronator teres, one of the first muscles they reach.",
+  "clues": {
+   "role": {
+    "text": "Turn the palm down and bend the wrist and fingers.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   }
+  ],
+  "verified": true
+ },
+ "muscular-branches-of-ulnar-nerve": {
+  "what": "Branches of the ulnar nerve to the forearm.",
+  "does": "Bend the wrist toward the little finger, and bend the tips of the ring and little fingers.",
+  "link": "The ulnar nerve works only one and a half muscles in the forearm. Its main job is in the hand.",
+  "clues": {
+   "role": {
+    "text": "Bend the wrist toward the little finger.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Examination Approaches to Brachial Plexus Injury for Neurosurgical Residents (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/"
+   }
+  ],
+  "verified": true
+ },
+ "dorsal-digital-branches-of-radial-nerve": {
+  "what": "The last skin branches of the radial nerve, on the back of the thumb and nearby fingers.",
+  "does": "Feel the back of the thumb, index and middle fingers, but not their tips.",
+  "link": "The skin around the nails of these fingers belongs to the median nerve, which wraps over from the palm.",
+  "clues": {
+   "role": {
+    "text": "Feel the back of the thumb and index finger, but not the tips.",
+    "fits": [
+     "superficial-branch-of-radial-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   },
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "deep-branch-of-ulnar-nerve": {
+  "what": "A branch of the ulnar nerve that dives into the palm.",
+  "does": "Works most of the small hand muscles, which spread the fingers and close them.",
+  "link": "Cyclists can press on it at the heel of the hand. The hand gets weak, but the skin keeps its feeling.",
+  "clues": {
+   "role": {
+    "text": "Dives into the palm to spread and close the fingers.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weak at spreading the fingers, but no skin is numb.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   },
+   {
+    "title": "The clinical triad: a structured approach to diagnosing peripheral nerve compressions (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11971183/"
+   }
+  ],
+  "verified": true
+ },
+ "superficial-branch-of-ulnar-nerve": {
+  "what": "A branch of the ulnar nerve that stays near the skin of the palm.",
+  "does": "Feels the palm side of the little finger and half of the ring finger.",
+  "link": "Together with the deep branch, it passes through a small channel at the wrist called Guyon’s canal.",
+  "clues": {
+   "role": {
+    "text": "Feels the palm side of the little finger and half the ring finger.",
+    "fits": [
+     "common-palmar-digital-branches-of-ulnar-nerve",
+     "proper-palmar-digital-branches-of-ulnar-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   },
+   {
+    "title": "The clinical triad: a structured approach to diagnosing peripheral nerve compressions (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11971183/"
+   }
+  ],
+  "verified": true
+ },
+ "dorsal-branch-of-ulnar-nerve": {
+  "what": "A skin branch that leaves the ulnar nerve above the wrist and turns to the back of the hand.",
+  "does": "Feels the back of the hand on the little finger side.",
+  "link": "It leaves above the wrist. So if this skin is numb, the ulnar nerve is hurt higher up than the wrist.",
+  "clues": {
+   "role": {
+    "text": "Feels the back of the hand on the little finger side.",
+    "fits": [
+     "dorsal-digital-branches-of-ulnar-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "palmar-branch-of-ulnar-nerve": {
+  "what": "A thin skin branch that leaves the ulnar nerve in the forearm.",
+  "does": "Feels the skin at the heel of the palm, on the little finger side.",
+  "link": "It leaves 5 to 10 cm above the wrist, so trouble at the wrist itself can spare this skin.",
+  "clues": {
+   "role": {
+    "text": "Feels the heel of the palm on the little finger side.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "dorsal-digital-branches-of-ulnar-nerve": {
+  "what": "The last skin branches of the ulnar nerve on the back of the fingers.",
+  "does": "Feel the back of the little finger and part of the ring finger.",
+  "link": "Each finger has two pairs of small nerves: one pair on the palm side and one pair on the back.",
+  "clues": {
+   "role": {
+    "text": "Feel the back of the little finger.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   },
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "common-palmar-digital-branches-of-ulnar-nerve": {
+  "what": "Branches in the palm that come from the superficial branch of the ulnar nerve.",
+  "does": "Carry feeling from the facing sides of the ring and little fingers.",
+  "link": "Each “common” nerve splits near the knuckles into two “proper” nerves, one for each of two neighboring fingers.",
+  "clues": {
+   "role": {
+    "text": "Lie in the palm; carry feeling from the facing sides of the ring and little fingers.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   },
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   }
+  ],
+  "verified": true
+ },
+ "proper-palmar-digital-branches-of-ulnar-nerve": {
+  "what": "The small nerves along the sides of the little finger and half of the ring finger.",
+  "does": "Feel the skin on the palm side of those fingers, right to the tips.",
+  "link": "These are the nerves a doctor numbs before stitching a cut finger.",
+  "clues": {
+   "role": {
+    "text": "Run along the little finger itself and feel its palm side, right to the tip.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   },
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   }
+  ],
+  "verified": true
+ },
+ "palmar-branch-of-median-nerve": {
+  "what": "A thin skin branch that leaves the median nerve above the wrist.",
+  "does": "Feels the base of the thumb and the near part of the palm.",
+  "link": "It passes over the carpal tunnel, not through it. So the palm keeps its feeling in carpal tunnel syndrome.",
+  "clues": {
+   "role": {
+    "text": "Feels the palm near the base of the thumb.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "common-palmar-digital-branches-of-median-nerve": {
+  "what": "Branches of the median nerve in the palm, beyond the carpal tunnel.",
+  "does": "Carry feeling from the index and middle fingers and the near side of the ring finger.",
+  "link": "They split close to the knuckles, at the webs between the fingers.",
+  "clues": {
+   "role": {
+    "text": "Lie in the palm; carry feeling from the index, middle and half the ring finger.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   },
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "proper-palmar-digital-branches-of-median-nerve": {
+  "what": "The small nerves along the sides of the thumb, index and middle fingers and half of the ring finger.",
+  "does": "Feel the palm side of these fingers, right to the tips.",
+  "link": "You use them to feel for a coin or fasten a button.",
+  "clues": {
+   "role": {
+    "text": "Run along the thumb and first fingers and feel their palm side, right to the tips.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   },
+   {
+    "title": "Ultrasound Imaging and Guidance for Distal Peripheral Nerve Pathologies at the Wrist/Hand (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253229/"
+   }
+  ],
+  "verified": true
+ },
+ "communicating-branch-of-median-nerve-with-ulnar-nerve": {
+  "what": "A thin link in the palm between the median and ulnar nerves.",
+  "does": "Lets skin fibers cross from one nerve to the other.",
+  "link": "Most people have one. It is a reason why numb areas do not always match the textbook.",
+  "clues": {
+   "role": {
+    "text": "Thin link in the palm that joins two main nerves of the hand.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Review of Hand Neuroanatomy, Anesthesia, and Bedside Blockade (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13243145/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-branch-of-medial-antebrachial-cutaneous-nerve": {
+  "what": "The front one of two branches into which the inner forearm’s skin nerve splits.",
+  "does": "Feels the front of the inner forearm.",
+  "link": "It crosses the bend of the elbow, close to the veins used for blood tests.",
+  "clues": {
+   "role": {
+    "text": "Feels the front half of the skin on the little finger side, below the elbow.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-branch-of-medial-antebrachial-cutaneous-nerve": {
+  "what": "The back one of two branches into which the inner forearm’s skin nerve splits.",
+  "does": "Feels the back of the inner forearm, down from the elbow.",
+  "link": "Surgery on the ulnar nerve at the elbow (the cubital tunnel) can hurt it.",
+  "clues": {
+   "role": {
+    "text": "Feels the back half of the skin on the little finger side, below the elbow.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Ultrasound Imaging for the Cutaneous Nerves of the Extremities and Relevant Entrapment Syndromes: From Anatomy to Clinical Implications (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262579/"
+   }
+  ],
+  "verified": true
+ }
+}

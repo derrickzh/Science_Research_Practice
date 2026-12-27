@@ -1,0 +1,729 @@
+{
+ "cervical-part-of-spinal-cord": {
+  "what": "The neck part of the cord, with eight segments (C1 to C8).",
+  "does": "Serves the neck, shoulders, arms and hands, and drives the diaphragm for breathing.",
+  "link": "An injury high in the neck can stop breathing and take away movement in all four limbs.",
+  "clues": {
+   "role": {
+    "text": "Serves the arms and hands, and drives the diaphragm.",
+    "fits": []
+   },
+   "harm": {
+    "text": "An injury high up here can stop breathing.",
+    "fits": [
+     "cervical-segment-3",
+     "cervical-segment-4"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Segmental Anatomy as a Common Basis for Neural Therapy, Osteopathy, and Acupuncture: A Narrative Review of Dermatomal, Myotomal, and Sclerotomal Discordance (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13849185/"
+   },
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.2 Autonomic Reflexes and Homeostasis",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-part-of-spinal-cord": {
+  "what": "The chest part of the cord, with twelve segments (T1 to T12).",
+  "does": "Serves the chest and belly, and sends out most “fight or flight” signals.",
+  "link": "It has a small side horn of gray matter, where those signals start.",
+  "clues": {
+   "role": {
+    "text": "Serves the chest and belly; most “fight or flight” signals leave from here.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "lumbar-part-of-spinal-cord": {
+  "what": "The lower back part of the cord, with five segments (L1 to L5).",
+  "does": "Serves the front of the thighs and much of the legs.",
+  "link": "The knee-jerk test checks this part of the cord.",
+  "clues": {
+   "role": {
+    "text": "Serves the front of the thighs; tested by the knee-jerk.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "sacral-part-of-spinal-cord": {
+  "what": "The lowest part of the cord above its tip, with five segments (S1 to S5).",
+  "does": "Serves the back of the legs, the feet, the bladder and the bowel.",
+  "link": "“Rest and digest” signals to the bladder, bowel and sex organs start here.",
+  "clues": {
+   "role": {
+    "text": "Serves the back of the legs, the bladder and the bowel.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-1": {
+  "what": "The first segment of the neck part of the cord, called C1.",
+  "does": "Helps with nodding the head.",
+  "link": "No strip of skin belongs to it, because it usually has no sensory root.",
+  "clues": {
+   "role": {
+    "text": "Highest segment: helps nod the head and has no strip of skin of its own.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-2": {
+  "what": "The second segment of the neck part of the cord, called C2.",
+  "does": "Helps with tipping the head back.",
+  "link": "It feels the back of the head.",
+  "clues": {
+   "role": {
+    "text": "Feels the back of the head and helps tip the head back.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-3": {
+  "what": "The third segment of the neck part of the cord, called C3.",
+  "does": "Helps with bending the neck to the side.",
+  "link": "It feels the upper neck, and helps drive the diaphragm.",
+  "clues": {
+   "role": {
+    "text": "Feels the upper neck and helps bend it to the side.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Segmental Anatomy as a Common Basis for Neural Therapy, Osteopathy, and Acupuncture: A Narrative Review of Dermatomal, Myotomal, and Sclerotomal Discordance (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13849185/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-4": {
+  "what": "The fourth segment of the neck part of the cord, called C4.",
+  "does": "Helps with shrugging the shoulders.",
+  "link": "It feels the skin over the collarbones, and helps drive the diaphragm.",
+  "clues": {
+   "role": {
+    "text": "Lifts the shoulder girdle and helps drive the diaphragm.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Segmental Anatomy as a Common Basis for Neural Therapy, Osteopathy, and Acupuncture: A Narrative Review of Dermatomal, Myotomal, and Sclerotomal Discordance (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13849185/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-5": {
+  "what": "The fifth segment of the neck part of the cord, called C5.",
+  "does": "Helps with lifting the arm to the side and bending the elbow.",
+  "link": "Tapping the biceps tendon tests this segment.",
+  "clues": {
+   "role": {
+    "text": "Lifts the arm to the side; tested by the biceps reflex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-6": {
+  "what": "The sixth segment of the neck part of the cord, called C6.",
+  "does": "Helps with bending the wrist back.",
+  "link": "It feels the thumb side of the forearm and hand.",
+  "clues": {
+   "role": {
+    "text": "Bends the wrist back and feels the thumb.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A weak wrist and pain running down to the thumb.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-7": {
+  "what": "The seventh segment of the neck part of the cord, called C7.",
+  "does": "Helps with straightening the elbow.",
+  "link": "It feels the middle finger. Tapping the triceps tendon tests it.",
+  "clues": {
+   "role": {
+    "text": "Straightens the elbow and feels the middle finger.",
+    "fits": []
+   },
+   "harm": {
+    "text": "A weak triceps and pain running to the middle finger.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "cervical-segment-8": {
+  "what": "The eighth segment of the neck part of the cord, called C8.",
+  "does": "Helps with bending the fingers to make a fist.",
+  "link": "It feels the little finger.",
+  "clues": {
+   "role": {
+    "text": "Bends the fingers to make a fist and feels the little finger.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A clinical review of hand manifestations of cervical myelopathy, cervical radiculopathy, radial, ulnar, and median nerve neuropathies (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"
+   },
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-1": {
+  "what": "The first segment of the chest part of the cord, called T1.",
+  "does": "Feels the inner side of the forearm near the elbow, and helps move the fingers and thumb.",
+  "link": "It lies on the border between the arm and the chest, and works with both.",
+  "clues": {
+   "role": {
+    "text": "Highest chest segment: feels the inner forearm and helps move the fingers.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-2": {
+  "what": "The second segment of the chest part of the cord, called T2.",
+  "does": "Feels the inner upper arm, up to the armpit.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels the inner upper arm, up to the armpit.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-3": {
+  "what": "The third segment of the chest part of the cord, called T3.",
+  "does": "Feels a band around the chest at the level of the lower armpit.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels a band around the chest just below the armpit.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-4": {
+  "what": "The fourth segment of the chest part of the cord, called T4.",
+  "does": "Feels a band around the chest at the level of the nipples.",
+  "link": "Doctors use the nipple line as a landmark to find how high a cord injury reaches.",
+  "clues": {
+   "role": {
+    "text": "Feels a band at the level of the nipples.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-5": {
+  "what": "The fifth segment of the chest part of the cord, called T5.",
+  "does": "Feels a band around the chest just below the nipples.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels a band just below the nipples.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-6": {
+  "what": "The sixth segment of the chest part of the cord, called T6.",
+  "does": "Feels a band around the chest at the bottom tip of the breastbone.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels a band at the bottom tip of the breastbone.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-7": {
+  "what": "The seventh segment of the chest part of the cord, called T7.",
+  "does": "Feels a band just below the breastbone.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels a band just below the tip of the breastbone.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-8": {
+  "what": "The eighth segment of the chest part of the cord, called T8.",
+  "does": "Feels a band around the upper belly.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels a band halfway between the breastbone’s tip and the navel.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-9": {
+  "what": "The ninth segment of the chest part of the cord, called T9.",
+  "does": "Feels a band around the belly, just above the navel.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels a band just above the navel.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-10": {
+  "what": "The tenth segment of the chest part of the cord, called T10.",
+  "does": "Feels a band around the belly at the level of the navel.",
+  "link": "Early pain from the appendix is often felt near here, around the navel.",
+  "clues": {
+   "role": {
+    "text": "Feels a band at the level of the navel.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Segmental Anatomy as a Common Basis for Neural Therapy, Osteopathy, and Acupuncture: A Narrative Review of Dermatomal, Myotomal, and Sclerotomal Discordance (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13849185/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-11": {
+  "what": "The eleventh segment of the chest part of the cord, called T11.",
+  "does": "Feels a band around the belly, just below the navel.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Feels a band just below the navel.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "thoracic-segment-12": {
+  "what": "The twelfth segment of the chest part of the cord, called T12.",
+  "does": "Feels a band just above the hips and groin.",
+  "link": "Each segment of the chest feels a band that runs around the trunk like a belt. Its neighbors overlap it a little.",
+  "clues": {
+   "role": {
+    "text": "Lowest chest segment: feels a band just above the hips.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "lumbar-segment-1": {
+  "what": "The first segment of the lower back part of the cord, called L1.",
+  "does": "Feels the groin, and helps bend the hip.",
+  "link": "It also starts “fight or flight” signals, like the chest segments above it.",
+  "clues": {
+   "role": {
+    "text": "Feels the groin.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "lumbar-segment-2": {
+  "what": "The second segment of the lower back part of the cord, called L2.",
+  "does": "Feels the front of the upper thigh, and helps bend the hip.",
+  "link": "It is the last segment that starts “fight or flight” signals.",
+  "clues": {
+   "role": {
+    "text": "Feels the front of the upper thigh and helps bend the hip.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "lumbar-segment-3": {
+  "what": "The third segment of the lower back part of the cord, called L3.",
+  "does": "Feels the inner side of the thigh, down to the knee, and helps straighten the knee.",
+  "link": "The spot to test is just above the inner side of the knee.",
+  "clues": {
+   "role": {
+    "text": "Feels the inner thigh just above the knee and helps straighten the knee.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "lumbar-segment-4": {
+  "what": "The fourth segment of the lower back part of the cord, called L4.",
+  "does": "Feels the inner side of the lower leg and ankle, and helps straighten the knee.",
+  "link": "Tapping the tendon below the kneecap tests this segment.",
+  "clues": {
+   "role": {
+    "text": "Feels the inner ankle; tested by the knee-jerk.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "lumbar-segment-5": {
+  "what": "The fifth segment of the lower back part of the cord, called L5.",
+  "does": "Feels the outer side of the lower leg and the top of the foot, and helps lift the foot.",
+  "link": "When it fails, the foot is hard to lift and may drag.",
+  "clues": {
+   "role": {
+    "text": "Feels the top of the foot and helps lift it.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "sacral-segment-1": {
+  "what": "The first segment of the sacral part of the cord, called S1.",
+  "does": "Feels the outer side of the heel and the sole. Helps push the foot down, as when you stand on your toes.",
+  "link": "Tapping the Achilles tendon tests this segment.",
+  "clues": {
+   "role": {
+    "text": "Feels the outer heel; tested by the ankle-jerk.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "sacral-segment-2": {
+  "what": "The second segment of the sacral part of the cord, called S2.",
+  "does": "Feels the back of the thigh and the hollow behind the knee. Helps bend the knee.",
+  "link": "It also starts some of the “rest and digest” signals to the bladder and bowel.",
+  "clues": {
+   "role": {
+    "text": "Feels the hollow behind the knee and helps bend the knee.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "sacral-segment-3": {
+  "what": "The third segment of the sacral part of the cord, called S3.",
+  "does": "Feels skin around the genitals and sit bones.",
+  "link": "“Rest and digest” signals from here help empty the bladder.",
+  "clues": {
+   "role": {
+    "text": "Feels the skin over the sit bones; helps control the bladder.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "sacral-segment-4": {
+  "what": "The fourth segment of the sacral part of the cord, called S4.",
+  "does": "Feels the skin close around the anus.",
+  "link": "Doctors test S4 and S5 together, as one level.",
+  "clues": {
+   "role": {
+    "text": "Feels the skin close around the anus; lowest one that sends “rest and digest” signals.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "sacral-segment-5": {
+  "what": "The fifth segment of the sacral part of the cord, called S5.",
+  "does": "Feels the skin right beside the anus.",
+  "link": "It is the lowest point on the body’s map of skin strips.",
+  "clues": {
+   "role": {
+    "text": "Lowest of the five: feels only the skin right beside the anus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ }
+}

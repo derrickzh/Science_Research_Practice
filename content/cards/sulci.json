@@ -1,0 +1,528 @@
+{
+ "central-sulcus": {
+  "what": "A long, deep groove that runs down the side of the hemisphere from its top edge.",
+  "does": "Marks the border between the frontal and parietal lobes: movement cortex in front, touch cortex behind.",
+  "link": "On a brain scan it bends into the shape of an omega (Ω) around the hand area. Doctors use that bend to find the motor cortex.",
+  "clues": {
+   "role": {
+    "text": "Divides the frontal lobe from the parietal lobe: movement in front, touch behind.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "The Fork sign: a new cortical landmark in the human brain (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576098/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-sulcus": {
+  "what": "The deep groove along the side of the brain, also called the Sylvian fissure.",
+  "does": "Separates the temporal lobe below from the frontal and parietal lobes above.",
+  "link": "The insula lies hidden at the bottom of it.",
+  "clues": {
+   "role": {
+    "text": "Divides the temporal lobe below from the frontal and parietal lobes above.",
+    "fits": [
+     "posterior-ramus-of-lateral-sulcus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "The insula: an underestimated brain area in clinical neuroscience, psychiatry, and neurology (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538352/"
+   }
+  ],
+  "verified": true
+ },
+ "parieto-occipital-sulcus": {
+  "what": "A deep groove on the inner side of the hemisphere, near the back.",
+  "does": "Marks the border between two lobes there, with the precuneus in front of it and the cuneus behind.",
+  "link": "At its lower end it meets the calcarine sulcus. Together they frame the wedge-shaped cuneus.",
+  "clues": {
+   "role": {
+    "text": "Divides the precuneus in front from the cuneus behind.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "calcarine-sulcus": {
+  "what": "A deep groove on the inner side of the occipital lobe, running back to the occipital pole.",
+  "does": "Lies in the middle of the primary visual cortex, with the cuneus above it and the lingual gyrus below.",
+  "link": "The visual map is upside down: cortex above this groove handles the lower half of your view, and cortex below it the upper half.",
+  "clues": {
+   "role": {
+    "text": "Runs through the primary visual cortex, between the cuneus and the lingual gyrus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "Immersive Surgical Anatomy of the Craniometric Points (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "precentral-sulcus": {
+  "what": "A groove that runs parallel to the central sulcus, one ridge in front of it.",
+  "does": "Marks the front edge of the precentral gyrus, the primary motor cortex.",
+  "link": "The superior and inferior frontal sulci run into it at right angles and make T shapes. Doctors look for those Ts on scans.",
+  "clues": {
+   "role": {
+    "text": "Front edge of the primary motor cortex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "The Fork sign: a new cortical landmark in the human brain (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576098/"
+   }
+  ],
+  "verified": true
+ },
+ "postcentral-sulcus": {
+  "what": "A groove that runs parallel to the central sulcus, one ridge behind it.",
+  "does": "Marks the back edge of the postcentral gyrus, the primary touch cortex.",
+  "link": "The intraparietal sulcus branches off it and runs toward the back of the head.",
+  "clues": {
+   "role": {
+    "text": "Back edge of the primary touch cortex.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-temporal-sulcus": {
+  "what": "A long groove along the side of the temporal lobe, parallel to the lateral sulcus.",
+  "does": "Separates the superior and middle temporal gyri. Its walls help process speech sounds.",
+  "link": "On the right, cortex in and around it also belongs to the network that processes faces.",
+  "clues": {
+   "role": {
+    "text": "Divides the top two ridges on the side of the lobe for hearing; its walls help process speech sounds.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   },
+   {
+    "title": "The inferior fronto-occipital fasciculus: bridging phylogeny, ontogeny and functional anatomy (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074009/"
+   }
+  ],
+  "verified": true
+ },
+ "superior-frontal-sulcus": {
+  "what": "A long groove, often broken into pieces, that runs from front to back near the top of the frontal lobe.",
+  "does": "Separates the superior and middle frontal gyri.",
+  "link": "Its back end meets the precentral sulcus, which helps doctors find the motor cortex on a scan.",
+  "clues": {
+   "role": {
+    "text": "Divides the top ridge from the middle ridge on the side of the front lobe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "The Fork sign: a new cortical landmark in the human brain (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576098/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-frontal-sulcus": {
+  "what": "A groove that runs from front to back low on the side of the frontal lobe.",
+  "does": "Separates the middle and inferior frontal gyri.",
+  "link": "One model of speech uses the left one’s back end as a short store: it holds what you are about to say until you say it.",
+  "clues": {
+   "role": {
+    "text": "Divides the middle ridge of the front lobe from the ridge that holds Broca’s area.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "A narrative review of the anatomy and function of the white matter tracts in language production and comprehension (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/"
+   }
+  ],
+  "verified": true
+ },
+ "inferior-temporal-sulcus": {
+  "what": "A broken groove low on the side of the temporal lobe.",
+  "does": "Separates the middle and inferior temporal gyri.",
+  "link": "It is rarely one clean line: it is usually broken into several pieces, so it is harder to follow than the groove above it.",
+  "clues": {
+   "role": {
+    "text": "Divides the middle ridge from the lowest one on the side of the lobe for hearing.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "intraparietal-sulcus": {
+  "what": "A deep groove that runs back from the postcentral sulcus across the side of the parietal lobe.",
+  "does": "Divides the superior from the inferior parietal lobule. Its walls help direct attention to places and things you choose.",
+  "link": "It works with the frontal eye field when you deliberately search for something, such as a friend in a crowd.",
+  "clues": {
+   "role": {
+    "text": "Divides the two parietal lobules; its walls help you direct attention on purpose.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.2 How is Attention Implemented in the Brain?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-2-how-is-attention-implemented-in-the-brain"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 19.4 What is the Relationship between Attention and Eye Movements?",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-4-what-is-the-relationship-between-attention-and-eye-movements"
+   }
+  ],
+  "verified": true
+ },
+ "marginal-branch-of-cingulate-sulcus": {
+  "what": "The upturned back end of the cingulate sulcus, on the inner side of the hemisphere.",
+  "does": "Separates the paracentral lobule in front from the precuneus behind.",
+  "link": "Find this branch and you have found the leg part of the motor and touch maps, which lies just in front of it.",
+  "clues": {
+   "role": {
+    "text": "Divides the paracentral lobule in front from the precuneus behind.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "collateral-sulcus": {
+  "what": "A long groove on the underside of the temporal and occipital lobes.",
+  "does": "Separates the parahippocampal and lingual gyri on the inner side from the fusiform gyrus on the outer side.",
+  "link": "It is part of the ring of grooves that marks the outer edge of the limbic lobe.",
+  "clues": {
+   "role": {
+    "text": "Divides the parahippocampal gyrus from the fusiform gyrus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "olfactory-sulcus": {
+  "what": "A straight groove on the underside of the frontal lobe, close to the midline.",
+  "does": "Marks the outer edge of the straight gyrus. The bulb and tract for smell rest against it.",
+  "link": "To find the olfactory bulb on a scan or in a specimen, look along this groove.",
+  "clues": {
+   "role": {
+    "text": "Straight groove under the frontal lobe where the bulb and tract for smell rest.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The Bulb, the Brain and the Being: New Insights into Olfactory System Anatomy, Organization and Connectivity (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12025486/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "orbital-sulci": {
+  "what": "A set of grooves on the underside of the frontal lobe, often in the shape of an H.",
+  "does": "Divide the cortex above the eye socket into four gyri: front, back, inner and outer.",
+  "link": "The exact pattern varies from person to person, so the H is not always easy to see.",
+  "clues": {
+   "role": {
+    "text": "Often H-shaped: divide the cortex above the eye socket into four gyri.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "circular-sulcus-of-insula": {
+  "what": "The groove that runs around the edge of the insula, deep inside the lateral sulcus.",
+  "does": "Separates the insula from the frontal, parietal and temporal cortex folded over it.",
+  "link": "You only see it when the lips of the lateral sulcus are pulled apart.",
+  "clues": {
+   "role": {
+    "text": "Runs around the edge of the hidden cortex that handles taste and the inner body.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "The insula: an underestimated brain area in clinical neuroscience, psychiatry, and neurology (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538352/"
+   }
+  ],
+  "verified": true
+ },
+ "sulcus-of-corpus-callosum": {
+  "what": "A curved groove on the inner side of the hemisphere, just above the large bridge between the hemispheres.",
+  "does": "Separates the cingulate gyrus from the bridge of white matter below it.",
+  "link": "It is where gray cortex ends and the brain’s largest bundle of crossing fibers begins.",
+  "clues": {
+   "role": {
+    "text": "Divides the cingulate gyrus from the great white bridge below it.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "occipitotemporal-sulcus": {
+  "what": "A broken groove on the underside of the brain, on the outer side of the fusiform gyrus.",
+  "does": "Separates the fusiform gyrus from the inferior temporal gyrus.",
+  "link": "It is broken up and easy to confuse with the grooves around it, even for experts.",
+  "clues": {
+   "role": {
+    "text": "Outer edge of the fusiform gyrus, on the underside of the brain.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "subparietal-sulcus": {
+  "what": "A short groove on the inner side of the parietal lobe that carries on the curve of the cingulate sulcus.",
+  "does": "Separates the precuneus above from the cingulate gyrus below.",
+  "link": "It often looks like an upside-down T or Y.",
+  "clues": {
+   "role": {
+    "text": "Divides the precuneus above from the cingulate gyrus below.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "lunate-sulcus": {
+  "what": "A curved groove that some people have near the back of the occipital lobe. It varies a lot from person to person.",
+  "does": "In monkeys and apes, a long groove like it marks the front edge of the primary visual cortex. Whether the human one is the same groove is doubted.",
+  "link": "Scientists have argued for a century over where this groove lies in fossil skulls, as a clue to how the human brain changed.",
+  "sources": [
+   {
+    "title": "Interpreting sulci on hominin endocasts: old hypotheses and new findings (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4013485/"
+   }
+  ],
+  "verified": true
+ },
+ "transverse-occipital-sulcus": {
+  "what": "A short groove that crosses the upper outer side of the occipital lobe.",
+  "does": "Crosses the back end of the groove that continues the intraparietal sulcus.",
+  "link": "Fibers from the underside of the temporal and occipital lobes climb to this region, joining the “what” and “where” parts of vision.",
+  "clues": {
+   "role": {
+    "text": "Short cross-groove at the back end of the line that continues the intraparietal sulcus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "The Nomenclature of Human White Matter Association Pathways: Proposal for a Systematic Taxonomic Anatomical Classification (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6232419/"
+   }
+  ],
+  "verified": true
+ },
+ "transverse-temporal-sulci": {
+  "what": "Small grooves on the top of the temporal lobe, hidden in the lateral sulcus.",
+  "does": "Mark the edge between the primary auditory cortex in front and the temporal plane behind.",
+  "link": "Surgeons and scan readers use this groove to tell the first hearing area from the higher ones behind it.",
+  "clues": {
+   "role": {
+    "text": "Divide the primary auditory cortex from the higher hearing cortex behind it.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-ramus-of-lateral-sulcus": {
+  "what": "The long back part of the lateral sulcus. It runs back and upward and ends in the parietal lobe.",
+  "does": "Separates the temporal lobe from the frontal and parietal lobes.",
+  "link": "The supramarginal gyrus curls around its upturned end. On the left, Wernicke’s area lies nearby.",
+  "clues": {
+   "role": {
+    "text": "Long back stretch whose upturned end the supramarginal gyrus curls around.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Immersive Surgical Anatomy of the Craniometric Points (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/"
+   },
+   {
+    "title": "Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937159/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.2 The Mental Status Exam",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-ramus-of-lateral-sulcus": {
+  "what": "A short branch that runs forward from the lateral sulcus into the inferior frontal gyrus.",
+  "does": "Separates the orbital part of that gyrus from the triangular part.",
+  "link": "On the left, it marks the front edge of Broca’s area.",
+  "clues": {
+   "role": {
+    "text": "Short branch that divides the orbital from the triangular part of the inferior frontal gyrus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Immersive Surgical Anatomy of the Craniometric Points (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/"
+   },
+   {
+    "title": "Adapting to Changes in Communication: The Orbitofrontal Cortex in Language and Speech Processing (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969001/"
+   }
+  ],
+  "verified": true
+ },
+ "ascending-ramus-of-lateral-sulcus": {
+  "what": "A short branch that runs upward from the lateral sulcus into the inferior frontal gyrus.",
+  "does": "Separates the triangular part of that gyrus from the opercular part.",
+  "link": "On the left, it runs between the two halves of Broca’s area.",
+  "clues": {
+   "role": {
+    "text": "Short branch that divides the triangular from the opercular part, the two halves of Broca’s area.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Immersive Surgical Anatomy of the Craniometric Points (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/"
+   },
+   {
+    "title": "Adapting to Changes in Communication: The Orbitofrontal Cortex in Language and Speech Processing (2024)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969001/"
+   }
+  ],
+  "verified": true
+ }
+}

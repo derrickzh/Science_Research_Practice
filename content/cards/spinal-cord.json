@@ -1,0 +1,807 @@
+{
+ "anterior-horn-of-spinal-cord": {
+  "what": "The front part of the gray matter of the cord, on each side.",
+  "does": "Holds the motor neurons whose fibers run out to the muscles.",
+  "link": "These cells are the last step of every movement. Without them a muscle goes limp and shrinks, even if the brain is fine.",
+  "clues": {
+   "role": {
+    "text": "Holds the motor neurons that run out to the muscles.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Muscles go limp and shrink, though the brain is fine.",
+    "fits": [
+     "anterior-root-of-spinal-nerve"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.2 Autonomic Reflexes and Homeostasis",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-horn-of-spinal-cord": {
+  "what": "The back part of the gray matter of the cord, on each side.",
+  "does": "Receives touch, pain and temperature signals from the body.",
+  "link": "It can turn pain up or down. That is partly why rubbing a bumped elbow helps.",
+  "clues": {
+   "role": {
+    "text": "Where touch, pain and temperature signals first arrive in the cord.",
+    "fits": [
+     "gray-matter-of-spinal-cord"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.2 Somatosensation in the Central Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-2-somatosensation-in-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "gray-matter-of-spinal-cord": {
+  "what": "The H-shaped core of the cord, made mostly of cell bodies.",
+  "does": "Is where signals are passed on and simple reflexes are worked out: feeling at the back, movement at the front.",
+  "link": "A knee-jerk happens here, without waiting for the brain.",
+  "clues": {
+   "role": {
+    "text": "Core of cell bodies, where reflexes are worked out.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   }
+  ],
+  "verified": true
+ },
+ "white-matter-of-spinal-cord": {
+  "what": "The outer layer of the cord, made of long nerve fibers.",
+  "does": "Carries signals up to the brain and down from it. The fatty myelin around the fibers makes it look white.",
+  "link": "Multiple sclerosis attacks this myelin, so signals slow down or get lost.",
+  "clues": {
+   "role": {
+    "text": "Outer layer of long fibers that run to and from the brain.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Multiple sclerosis strips the myelin here, so signals slow down.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 1.1 Building a Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-1-building-a-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-funiculus": {
+  "what": "The white matter at the back of the cord, between the two posterior horns.",
+  "does": "Carries fine touch, vibration and the sense of where your limbs are up to the brain.",
+  "link": "With damage here you can still feel pain, but not tell where your foot is with your eyes closed.",
+  "clues": {
+   "role": {
+    "text": "Carries fine touch, vibration and body position up the cord.",
+    "fits": [
+     "gracile-fasciculus",
+     "cuneate-fasciculus"
+    ]
+   },
+   "harm": {
+    "text": "With eyes closed, you cannot tell where your feet are, though pain is normal.",
+    "fits": [
+     "gracile-fasciculus"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-corticospinal-tract": {
+  "what": "The main movement pathway in the side of the cord.",
+  "does": "Carries commands from the opposite motor cortex to the arms and legs, above all for skilled hand movement.",
+  "link": "A cut on one side of the cord weakens the body on that same side, because the fibers already crossed in the medulla.",
+  "clues": {
+   "role": {
+    "text": "Carries commands for skilled limb movement, already crossed over in the medulla.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Weakness on the same side as the cut in the cord.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   }
+  ],
+  "verified": true
+ },
+ "spinothalamic-tracts": {
+  "what": "A pair of pathways in the front and side of the cord.",
+  "does": "Carry pain, temperature and crude touch up to the thalamus.",
+  "link": "The fibers cross soon after they enter the cord. So damage on the right takes away pain on the left side of the body.",
+  "clues": {
+   "role": {
+    "text": "Carry pain and temperature up the cord, crossed to the other side.",
+    "fits": [
+     "lateral-spinothalamic-tract"
+    ]
+   },
+   "harm": {
+    "text": "Loss of pain and temperature on the opposite side of the body.",
+    "fits": [
+     "lateral-spinothalamic-tract"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   }
+  ],
+  "verified": true
+ },
+ "spinal-ganglion": {
+  "what": "A small swelling on each posterior root, just outside the cord. Also called the dorsal root ganglion.",
+  "does": "Holds the cell bodies of the sensory neurons that bring in feeling from the body.",
+  "link": "In shingles, a virus wakes up in one of these. The rash follows the strip of skin that it serves.",
+  "clues": {
+   "role": {
+    "text": "Swelling that holds the cell bodies of the body’s sensory neurons.",
+    "fits": []
+   },
+   "harm": {
+    "text": "Shingles: a painful rash along one strip of skin.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.2 Autonomic Reflexes and Homeostasis",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   },
+   {
+    "title": "Lumbar Plexus Disorders Presenting as Low Back Pain: A Narrative Review of a Practical Diagnostic Imaging Approach (2026)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13510788/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-root-of-spinal-nerve": {
+  "what": "The front root that joins each spinal nerve to the cord.",
+  "does": "Carries movement commands out of the cord.",
+  "link": "If it is pinched, muscles grow weak but the skin keeps its feeling.",
+  "clues": {
+   "role": {
+    "text": "Carries only outgoing commands from the cord.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 1.3 The Central Nervous System: CNS",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-3-the-central-nervous-system-cns"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-root-of-spinal-nerve": {
+  "what": "The back root that joins each spinal nerve to the cord.",
+  "does": "Carries feeling into the cord.",
+  "link": "Each root serves its own strip of skin, called a dermatome. Doctors use the map of strips to find a pinched root.",
+  "clues": {
+   "role": {
+    "text": "Carries only incoming feeling to the cord.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.1 Sensory Perception",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+   },
+   {
+    "title": "Surface Anatomy and Sensory Evaluation of Dermatomes: A Guide for Residents (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097171/"
+   }
+  ],
+  "verified": true
+ },
+ "cauda-equina": {
+  "what": "A bundle of nerve roots that hangs below the end of the cord. The name is Latin for “horse’s tail”.",
+  "does": "Serves the legs and the pelvic organs.",
+  "link": "The cord ends high in the lower back. That is why a lumbar puncture can be done below it without hitting the cord.",
+  "clues": {
+   "role": {
+    "text": "“Horse’s tail” of roots below the end of the cord; serves the legs and pelvic organs.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   },
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 1.3 The Central Nervous System: CNS",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-3-the-central-nervous-system-cns"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.3 Circulation and the Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "gracile-fasciculus": {
+  "what": "The inner part of the posterior funiculus, next to the midline.",
+  "does": "Carries fine touch, vibration and position from the legs and lower body.",
+  "link": "Its fibers end in the gracile nucleus of the medulla. The next neurons cross there.",
+  "clues": {
+   "role": {
+    "text": "Carries fine touch and position from the legs and lower body.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "cuneate-fasciculus": {
+  "what": "The outer part of the posterior funiculus, found only in the upper half of the cord. The name means “wedge”.",
+  "does": "Carries fine touch, vibration and position from the arms and upper body.",
+  "link": "This is the route that lets you find a coin in your pocket by feel.",
+  "clues": {
+   "role": {
+    "text": "Carries fine touch and position from the arms and upper body.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.2 Central Processing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-corticospinal-tract": {
+  "what": "A smaller movement pathway beside the front midline of the cord.",
+  "does": "Controls the muscles of the trunk.",
+  "link": "Its fibers do not cross in the medulla, and they serve both sides of the body. So trunk muscles are often spared after a stroke on one side.",
+  "clues": {
+   "role": {
+    "text": "Uncrossed movement pathway that controls the trunk.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 16.4 The Sensory and Motor Exams",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-spinothalamic-tract": {
+  "what": "The side part of the spinothalamic pathway.",
+  "does": "Carries pain and temperature to the thalamus.",
+  "link": "Surgeons sometimes cut it on purpose to relieve severe cancer pain. The operation is called a cordotomy.",
+  "clues": {
+   "role": {
+    "text": "Side pathway that carries pain and temperature to the thalamus.",
+    "fits": [
+     "spinothalamic-tracts"
+    ]
+   },
+   "harm": {
+    "text": "You no longer feel a pinprick or a hot cup on the opposite side.",
+    "fits": [
+     "spinothalamic-tracts"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "Neurosurgical Treatment of Pain (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9688870/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-spinothalamic-tract": {
+  "what": "The front part of the spinothalamic pathway.",
+  "does": "Carries crude touch and pressure to the thalamus.",
+  "link": "Crude touch tells you that something is touching you, but not exactly what or where.",
+  "clues": {
+   "role": {
+    "text": "Front pathway that carries crude touch and pressure to the thalamus.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-spinocerebellar-tract": {
+  "what": "A pathway along the back edge of the side of the cord.",
+  "does": "Tells the cerebellum what the legs and trunk are doing. You are not aware of these signals.",
+  "link": "It does not cross, so each half of the cerebellum hears from its own side of the body.",
+  "clues": {
+   "role": {
+    "text": "Uncrossed route that tells the cerebellum what the legs are doing.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-spinocerebellar-tract": {
+  "what": "A pathway along the front edge of the side of the cord.",
+  "does": "Carries reports about leg movement to the cerebellum, including from the cord’s own movement circuits.",
+  "link": "It crosses twice: once in the cord and again in the cerebellum. It ends up on the side it started from.",
+  "clues": {
+   "role": {
+    "text": "Route to the cerebellum that crosses twice and ends on the side it started from.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Mapping the Rest of the Human Connectome: Atlasing the Spinal Cord and Peripheral Nervous System (2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485987/"
+   }
+  ],
+  "verified": true
+ },
+ "rubrospinal-tract": {
+  "what": "A pathway from the red nucleus of the midbrain down the side of the cord.",
+  "does": "Helps control the limbs, mainly the muscles that bend the arm, using corrections from the cerebellum.",
+  "link": "It is small in people. The corticospinal tract has taken over most of its work.",
+  "clues": {
+   "role": {
+    "text": "Small route from the midbrain that helps bend the limbs.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   },
+   {
+    "title": "Synaptic Plasticity, Neurogenesis, and Functional Recovery after Spinal Cord Injury (2009)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2897707/"
+   }
+  ],
+  "verified": true
+ },
+ "intermediolateral-nucleus": {
+  "what": "A small side horn of gray matter, found from the top of the thoracic cord to the upper lumbar cord.",
+  "does": "Starts the “fight or flight” signals of the sympathetic system.",
+  "link": "A high cord injury cuts it off from the brain, so blood pressure becomes hard to control.",
+  "clues": {
+   "role": {
+    "text": "Side horn where “fight or flight” signals leave the cord.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   },
+   {
+    "title": "Regulation of body temperature by the nervous system (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6034117/"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 25.2 Gross Anatomy of Urine Transport",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport"
+   }
+  ],
+  "verified": true
+ },
+ "sympathetic-trunk": {
+  "what": "A chain of ganglia and fibers that runs down each side of the spine.",
+  "does": "Spreads “fight or flight” signals to the head, chest, sweat glands and blood vessels.",
+  "link": "It is why a fright can speed up your heart and widen your pupils at the same moment.",
+  "clues": {
+   "role": {
+    "text": "Runs down each side of the spine and spreads “fight or flight” signals.",
+    "fits": [
+     "ganglia-of-sympathetic-trunk"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.1 Divisions of the Autonomic Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "intercostal-nerves": {
+  "what": "Nerves that run between the ribs, from the thoracic part of the cord.",
+  "does": "Move the muscles between the ribs, which help you breathe, and feel the skin of the chest and belly.",
+  "link": "Unlike the nerves of the arms and legs, they do not mix in a plexus. Each one keeps to its own strip.",
+  "clues": {
+   "role": {
+    "text": "Run between the ribs; help you breathe.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 22.3 The Process of Breathing",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+   }
+  ],
+  "verified": true
+ },
+ "tectospinal-tract": {
+  "what": "A pathway from the superior colliculus of the midbrain down to the neck part of the cord.",
+  "does": "Turns the head and neck toward something you see.",
+  "link": "Your head turns before you decide to turn it. This is part of the reason.",
+  "clues": {
+   "role": {
+    "text": "Turns the head and neck toward something you see.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 14.3 Motor Responses",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+   },
+   {
+    "title": "Preclinical evidence supporting the clinical development of central pattern generator-modulating therapies for chronic spinal cord-injured patients (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4038974/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "spinotectal-tract": {
+  "what": "A pathway from the cord up to the midbrain.",
+  "does": "Carries pain signals to the midbrain, which can answer by turning the pain down.",
+  "link": "It carries the unpleasant side of pain rather than where it hurts.",
+  "clues": {
+   "role": {
+    "text": "Carries pain to the midbrain, which can answer by turning the pain down.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.2 Somatosensation in the Central Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-2-somatosensation-in-the-central-nervous-system"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-vestibulospinal-tract": {
+  "what": "A pathway from the lateral vestibular nucleus down the whole length of the cord.",
+  "does": "Tightens the muscles that straighten the legs, so that you do not fall.",
+  "link": "When a bus jolts, this reflex stiffens your legs before you think about it.",
+  "clues": {
+   "role": {
+    "text": "Uses balance signals to stiffen the legs so you do not fall.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-vestibulospinal-tract": {
+  "what": "A pathway from the vestibular nuclei to the neck part of the cord.",
+  "does": "Keeps the head steady by adjusting the neck muscles.",
+  "link": "It works with the eye reflexes, so that both your head and your view stay level.",
+  "clues": {
+   "role": {
+    "text": "Uses balance signals to steady the head through the neck muscles.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-reticulospinal-tract": {
+  "what": "A pathway from the reticular formation of the medulla down the cord.",
+  "does": "Adjusts muscle tone, posture and walking without your thinking about it.",
+  "link": "It is also a route for automatic control of blood pressure and breathing.",
+  "clues": {
+   "role": {
+    "text": "From the medulla: adjusts posture and muscle tone without thinking.",
+    "fits": [
+     "medial-reticulospinal-tract"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   },
+   {
+    "title": "Preclinical evidence supporting the clinical development of central pattern generator-modulating therapies for chronic spinal cord-injured patients (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4038974/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "medial-reticulospinal-tract": {
+  "what": "A pathway from the reticular formation of the pons down the front of the cord.",
+  "does": "Helps set the posture of the trunk and legs before and during movement.",
+  "link": "Before you lift your arm, your legs and back already brace. Pathways like this one do that.",
+  "clues": {
+   "role": {
+    "text": "From the pons: sets posture before and during movement.",
+    "fits": [
+     "lateral-reticulospinal-tract"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   },
+   {
+    "title": "A Core Head, Neck, and Neuroanatomy Syllabus for Physical Therapy Student Education (2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060005/"
+   }
+  ],
+  "verified": true
+ },
+ "posterolateral-tract": {
+  "what": "A thin strip of fibers at the tip of the posterior horn. Usually called Lissauer’s tract.",
+  "does": "Lets incoming pain and temperature fibers run up a few segments before they end in the posterior horn.",
+  "link": "Because of this spread, damage at one level of the cord affects pain a little above or below that level.",
+  "clues": {
+   "role": {
+    "text": "Thin strip where pain fibers climb a few segments before they end.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Neuroanatomy and Neuropsychology of Pain (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5718877/"
+   }
+  ],
+  "verified": true
+ },
+ "anterior-fasciculus-proprius": {
+  "what": "A thin layer of fibers against the front of the gray matter.",
+  "does": "Links one level of the cord with another, without going to the brain.",
+  "link": "Links like these let the arms and legs move in rhythm as you walk.",
+  "sources": [
+   {
+    "title": "The Representation of White Matter in the Central Nervous System (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6301254/"
+   }
+  ],
+  "verified": true
+ },
+ "lateral-fasciculus-proprius": {
+  "what": "A thin layer of fibers against the side of the gray matter.",
+  "does": "Links one level of the cord with another, without going to the brain.",
+  "link": "After an injury to the cord, short links like these can help carry signals around the damage.",
+  "sources": [
+   {
+    "title": "The Representation of White Matter in the Central Nervous System (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6301254/"
+   },
+   {
+    "title": "Synaptic Plasticity, Neurogenesis, and Functional Recovery after Spinal Cord Injury (2009)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2897707/"
+   }
+  ],
+  "verified": true
+ },
+ "posterior-fasciculus-proprius": {
+  "what": "A thin layer of fibers against the back of the gray matter.",
+  "does": "Links one level of the cord with another, without going to the brain.",
+  "link": "The three fasciculi proprii do the same kind of job. Only their place around the gray matter differs.",
+  "sources": [
+   {
+    "title": "The Representation of White Matter in the Central Nervous System (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6301254/"
+   }
+  ],
+  "verified": true
+ },
+ "nucleus-proprius": {
+  "what": "The middle part of the posterior horn, below the thin layers that receive pain.",
+  "does": "Receives touch signals from the skin.",
+  "link": "Pain fibers mostly end nearer the tip of the horn, so touch and pain are kept in separate layers.",
+  "clues": {
+   "role": {
+    "text": "Middle layers of the back horn, where touch signals arrive.",
+    "fits": [
+     "posterior-horn-of-spinal-cord"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Introduction to Behavioral Neuroscience, section 9.2 Somatosensation in the Central Nervous System",
+    "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-2-somatosensation-in-the-central-nervous-system"
+   },
+   {
+    "title": "An Historical Perspective: The Second Order Neuron in the Pain Pathway (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8915774/"
+   }
+  ],
+  "verified": true
+ },
+ "intermediomedial-nucleus": {
+  "what": "A small group of cells beside the central canal of the cord.",
+  "does": "It is thought to receive signals from the internal organs.",
+  "link": "The open sources checked for this app do not state its job clearly, so it is never quizzed.",
+  "sources": [
+   {
+    "title": "Neuroanatomy and Neuropsychology of Pain (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5718877/"
+   }
+  ],
+  "verified": false
+ },
+ "lateral-intermediate-substance": {
+  "what": "The gray matter between the anterior and posterior horns.",
+  "does": "Holds linking neurons that turn commands from the brain into patterns of muscle activity.",
+  "link": "Most pathways from the brain end on these linking cells, not directly on motor neurons.",
+  "clues": {
+   "role": {
+    "text": "Gray matter between the two horns, full of linking neurons for movement.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "Descending Influences on Vestibulospinal and Vestibulosympathetic Reflexes (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366978/"
+   }
+  ],
+  "verified": true
+ },
+ "spinal-reticular-process": {
+  "what": "A net of mixed gray and white matter beside the neck of the posterior horn.",
+  "does": "It looks like a continuation of the reticular formation of the brainstem. Its job is not well known.",
+  "link": "It is clearest in the neck part of the cord. The open sources checked for this app do not state its job, so it is never quizzed.",
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.2 The Central Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   }
+  ],
+  "verified": false
+ },
+ "ganglia-of-sympathetic-trunk": {
+  "what": "Small swellings along the sympathetic trunk, one after another beside the spine.",
+  "does": "Are relay stations: the fiber from the cord ends here, and a second neuron goes on to the organ.",
+  "link": "One incoming fiber reaches many second neurons, so a fright affects the whole body at once.",
+  "clues": {
+   "role": {
+    "text": "Relay swellings beside the spine for “fight or flight” signals.",
+    "fits": []
+   }
+  },
+  "sources": [
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 13.4 The Peripheral Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+   },
+   {
+    "title": "OpenStax, Anatomy and Physiology 2e, section 15.1 Divisions of the Autonomic Nervous System",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+   }
+  ],
+  "verified": true
+ }
+}
