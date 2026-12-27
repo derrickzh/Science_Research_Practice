@@ -7,7 +7,7 @@ export const CARDS: Record<string, Card> = { ...(deepCards as Record<string, Car
 export const OPEN_UNITS = ['deep-limbic'];
 
 export async function loadAtlas() {
-  const res = await fetch('/assets/parts.json');
+  const res = await fetch(`${import.meta.env.BASE_URL}assets/parts.json`);
   if (!res.ok) throw new Error(`parts.json: ${res.status}`);
   const atlas = (await res.json()) as Atlas;
   return { atlas, judge: makeJudge(atlas.parts), part: new Map(atlas.parts.map((p) => [p.id, p])), unit: new Map(atlas.units.map((u) => [u.id, u])) };

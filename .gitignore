@@ -5,3 +5,4 @@ raw/*
 test-results
 playwright-report
 dist-test
+dist-page

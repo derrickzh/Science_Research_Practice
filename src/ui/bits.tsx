@@ -1,4 +1,6 @@
-import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { fromFile, toFile } from '../data/db';
+import { installer, saveFile } from '../data/host';
 import { useStage } from '../scene/Viewer';
 import { useStore } from '../data/store';
 
@@ -8,6 +10,7 @@ const PATHS: Record<string, ReactNode> = {
   isolate: <path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M10 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />, label: <path d="M4 5h12v7H9l-3 3v-3H4z" />, group: <path d="M7 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM14 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 13a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />,
   layers: <path d="M10 3l7 4-7 4-7-4zM3 11l7 4 7-4" />, all: <path d="M3 10s2.5-4.5 7-4.5S17 10 17 10s-2.5 4.5-7 4.5S3 10 3 10zM10 8.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z" />,
   sound: <path d="M4 8v4h2.5L10 15V5L6.5 8zM13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.5 6.5 0 0 1 0 9" />, mute: <path d="M4 8v4h2.5L10 15V5L6.5 8zM13 8l4 4M17 8l-4 4" />, sun: <path d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.3 4.3l1 1M14.7 14.7l1 1M4.3 15.7l1-1M14.7 5.3l1-1" />,
+  disk: <path d="M4 4h9l3 3v9H4zM7 4v4h5V4M7 16v-4h6v4" />,
   moon: <path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" />, list: <path d="M4 5.5h12M4 10h12M4 14.5h8" />,
 };
 export const Icon = ({ name }: { name: string }) => <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">{PATHS[name]}</svg>;
@@ -21,9 +24,38 @@ export function TopControls() {
   const { theme, muted } = useStore((s) => s.settings), set = useStore((s) => s.set);
   return (
     <div className="controls">
+      <Progress />
       <Button kind="quiet" icon={muted ? 'mute' : 'sound'} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Turn sound on' : 'Turn sound off'} onClick={() => set({ muted: !muted })} />
       <Button kind="quiet" icon={theme === 'dark' ? 'sun' : 'moon'} aria-label={`Use the ${theme === 'dark' ? 'light' : 'dark'} look`} title={`Use the ${theme === 'dark' ? 'light' : 'dark'} look`} onClick={() => set({ theme: theme === 'dark' ? 'light' : 'dark' })} />
     </div>
+  );
+}
+const SAVED = {
+  local: 'Your progress is saved in this browser only.', connecting: 'Your progress is saved on this device. Connecting to your Claude account…',
+  synced: 'Your progress is saved to your Claude account, so your Mac and iPhone stay in step.', waiting: 'Your progress is saved on this device. It will reach your other devices when the connection is back.',
+};
+/** Where my progress lives, a copy of it in a file, and installing the app where Claude offers that. */
+function Progress() {
+  const box = useRef<HTMLDialogElement>(null), file = useRef<HTMLInputElement>(null), { saving, everything, merge } = useStore(), [note, setNote] = useState(''), [install, setInstall] = useState<Awaited<ReturnType<typeof installer>>>(null);
+  const open = () => { setNote(''); box.current!.showModal(); void installer().then(setInstall); };
+  const save = () => { const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; saveFile(`neuroatlas-${day}.json`, toFile(everything())).then(() => setNote('Copy saved.'), () => setNote('The copy was not saved.')); };
+  const load = async (f: File | undefined) => { if (!f) return; try { const n = merge(fromFile(await f.text())); setNote(n ? `Added ${n} ${n === 1 ? 'answer' : 'answers'} from the copy.` : 'Nothing new in that copy.'); } catch (e) { setNote((e as Error).message); } file.current!.value = ''; };
+  return (
+    <>
+      <Button kind="quiet" icon="disk" aria-label="Saved progress" title="Saved progress" onClick={open} />
+      <dialog ref={box} className="sheet" aria-labelledby="progress-title" onKeyDown={(e) => e.stopPropagation()} onClick={(e) => { if (e.target === box.current) box.current.close(); }}>
+        <div>
+          <h2 id="progress-title">Saved progress</h2>
+          <p>{SAVED[saving]}</p>
+          <p className="aside">You can also keep a copy in a file. Loading one adds to what is here and never removes anything.</p>
+          <p className="row"><Button onClick={save}>Save a copy</Button><Button onClick={() => file.current!.click()}>Load a copy</Button></p>
+          <input ref={file} type="file" accept=".json,application/json" hidden aria-label="Copy to load" onChange={(e) => void load(e.target.files?.[0])} />
+          {install && <p className="row"><Button onClick={() => install.request().then((r) => { if (r === 'installed') setInstall(null); }, () => setNote('Installing did not work.'))}>Install as an app</Button></p>}
+          <p role="status">{note}</p>
+          <Button kind="main" className="wide" onClick={() => box.current!.close()}>Done</Button>
+        </div>
+      </dialog>
+    </>
   );
 }
 export const Wordmark = () => <a className="wordmark" href="#/">NeuroAtlas</a>;

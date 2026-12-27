@@ -16,7 +16,7 @@ export function App() {
   const [data, setData] = useState<Data | null>(null), [error, setError] = useState(''), route = useRoute();
   const { ready, open, problem, settings } = useStore(), failed = useStage((s) => s.failed);
   useEffect(() => { void open(); loading.then(setData, () => setError('The anatomy data could not be loaded. Run “npm run assets” to build it, then reload.')); }, [open]);
-  useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', settings.theme === 'dark' ? '#0e1217' : '#eceff3'); }, [settings.theme]);
+  useEffect(() => { document.documentElement.dataset.look = settings.theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', settings.theme === 'dark' ? '#0e1217' : '#eceff3'); }, [settings.theme]);
   if (error) return <p className="empty" role="alert">{error}</p>;
   if (!data) return <p className="empty">Loading the brain…</p>;
   const unit = data.unit.get(OPEN_UNITS[0]!)!, screen = route[0] === 'explore' || route[0] === 'practice' ? route[0] : 'unit';

@@ -70,7 +70,7 @@ export class Stage {
     return p;
   }
   private async read(file: string) {
-    const gltf = await this.loader.loadAsync(`/assets/${file}.glb`), shell = file === 'shell';
+    const gltf = await this.loader.parseAsync(await model(file), ''), shell = file === 'shell';
     gltf.scene.updateMatrixWorld(true);
     gltf.scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
@@ -208,6 +208,14 @@ export class Stage {
     return { seen, alone, width: w, height: h };
   }
   info() { const { render, memory } = this.gl.info; return { calls: render.calls, triangles: render.triangles, geometries: memory.geometries, frames: this.frames }; }
+}
+
+async function model(file: string): Promise<ArrayBuffer> {
+  const packed = !!import.meta.env.VITE_PACKED, res = await fetch(`${import.meta.env.BASE_URL}assets/${file}.glb${packed ? '.json' : ''}`); // see tools/page.mjs
+  if (!res.ok) throw new Error(`${file}: ${res.status}`);
+  if (!packed) return res.arrayBuffer();
+  const text = atob(((await res.json()) as { glb: string }).glb), bytes = new Uint8Array(text.length); for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
+  return bytes.buffer;
 }
 
 /** Unpack the compressed, quantized vertices into plain body-space centimeters. */

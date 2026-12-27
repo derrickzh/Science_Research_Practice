@@ -21,6 +21,7 @@ export { expect };
 export const ready = async (page: Page) => { await page.waitForFunction(() => window.lab?.stage.has('hippocampus.l')); };
 /** The structure that is lit right now, worked out from the 3D scene and not from the page text. */
 export async function lit(page: Page): Promise<Part> {
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r))))); // the model is painted just after the page changes
   const ids = await page.evaluate(() => [...window.lab.stage.look].filter(([, p]) => p.kind === 'lit').map(([id]) => id));
   const p = deep.find((q) => { const m = q.meshes.filter((id) => !q.camera.hide?.includes(id)); return m.length === ids.length && m.every((id) => ids.includes(id)); });
   if (!p) throw new Error(`no part for ${ids}`); return p;

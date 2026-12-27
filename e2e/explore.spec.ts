@@ -28,6 +28,6 @@ test('the card shows its sources, and no unverified tag when it is verified', as
 });
 
 test('look, level and sound are remembered', async ({ page }) => {
-  await page.goto('/'); await page.getByText('Detailed').click(); await page.getByRole('button', { name: 'Turn sound off' }).click(); await page.getByRole('button', { name: /Use the/ }).click(); const look = await page.locator('html').getAttribute('data-theme');
-  await page.reload(); await expect(page.getByRole('radio', { name: /Detailed/ })).toBeChecked(); await expect(page.getByRole('button', { name: 'Turn sound on' })).toBeVisible(); await expect(page.locator('html')).toHaveAttribute('data-theme', look!);
+  await page.goto('/'); await page.getByText('Detailed').click(); await page.getByRole('button', { name: 'Turn sound off' }).click(); await page.getByRole('button', { name: /Use the/ }).click(); const look = await page.locator('html').getAttribute('data-look');
+  await page.reload(); await expect(page.getByRole('radio', { name: /Detailed/ })).toBeChecked(); await expect(page.getByRole('button', { name: 'Turn sound on' })).toBeVisible(); await expect(page.locator('html')).toHaveAttribute('data-look', look!);
 });
