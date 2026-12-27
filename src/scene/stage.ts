@@ -144,13 +144,19 @@ export class Stage {
   }
   private go(last: (aspect: number) => View, animate: boolean) {
     this.last = last; this.moved = false;
-    const { target: t, position: p } = this.place(last(this.camera.aspect), this.camera.aspect);
+    const c = this.gl.domElement, w = c.clientWidth || 1, h = c.clientHeight || 1, free = { w: Math.max(80, w - this.pad.right), h: Math.max(80, h - this.pad.bottom) }, aspect = this.camera.aspect;
+    // Panels leave less room than the canvas has: step back until the subject fits in what is left.
+    const v = last(aspect), { target: t, position: p } = this.place(v, aspect), size = (v.zoom ?? 1) * Math.min(1, aspect), room = 0.92 * Math.min(free.w, free.h) / h;
+    if ((this.pad.right || this.pad.bottom) && size > room) p.sub(t).multiplyScalar(size / room).add(t);
     void this.controls.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, animate && !this.reducedMotion);
     if (!animate || this.reducedMotion) { this.controls.update(0); this.lightsFollow(); }
     this.invalidate();
   }
   /** Keep the subject clear of a panel that covers the right or bottom of the view (pixels). */
-  inset(right: number, bottom: number) { this.pad = { right, bottom }; this.applyInset(); }
+  inset(right: number, bottom: number) {
+    const same = this.pad.right === right && this.pad.bottom === bottom; this.pad = { right, bottom }; this.applyInset();
+    if (!same && this.last && !this.moved) this.go(this.last, true);
+  }
   private applyInset() {
     const { right, bottom } = this.pad, c = this.gl.domElement, w = c.clientWidth, h = c.clientHeight;
     if (right || bottom) this.camera.setViewOffset(w, h, right / 2, bottom / 2, w, h); else this.camera.clearViewOffset();

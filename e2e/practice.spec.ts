@@ -34,7 +34,7 @@ test('Test it: a full round with the keyboard, with a hint, a shown answer, a wr
     if (i === 2) { await page.keyboard.press('Tab'); await expect(page.locator('.blanks')).toHaveAttribute('aria-label', part.name); await page.keyboard.press('Enter'); missed.push(part.name); continue; }
     if (i === 3) { const other = deep.find((p) => p.name === (part.name === 'Putamen' ? 'Thalamus' : 'Putamen'))!; await page.keyboard.type(other.name); await page.keyboard.press('Enter'); await expect(status).toContainText(`not the ${other.name.toLowerCase()}`); missed.push(part.name); }
     if (i === 4 && part.name.length > 9) { await page.keyboard.type(part.name.slice(0, 4) + part.name.slice(5)); await page.keyboard.press('Enter'); await expect(status).toContainText(part.name); continue; }
-    await page.keyboard.type(part.name); if (i < 10 && (await question(page)) === i) await page.keyboard.press('Enter');
+    await page.keyboard.type(part.name); if (!(await page.locator('.end').count()) && (await question(page)) === i) await page.keyboard.press('Enter'); // a name that also begins a longer one waits for Enter
   }
   await expect(page.locator('.end h2')).toContainText('7 of 10'); await expect(page.locator('.missed li')).toHaveText(missed);
   await page.keyboard.press('Enter'); await expect(page.locator('.missed li')).toHaveCount(3); // an Enter out of habit does not skip the result

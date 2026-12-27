@@ -16,7 +16,7 @@ Written by `npm run assets`. Do not edit.
 | lumbosacral-plexus.glb | Lumbosacral plexus and lower limb nerves | 38 | 80 | 233,280 | 105,423 | 629 KB |
 | deep-nuclei.glb | Nuclei of the thalamus, basal ganglia and hypothalamus | 40 | 80 | 463,004 | 140,992 | 841 KB |
 | cord-segments.glb | Spinal cord segments | 34 | 30 | 24,481 | 9,694 | 103 KB |
-| tracts.glb | White matter tracts | 30 | 56 | 2,575,024 | 281,110 | 1498 KB |
+| tracts.glb | White matter tracts | 30 | 56 | 2,520,248 | 277,044 | 1478 KB |
 | shell.glb | Faint brain outline | 2 | 2 | 0 | 33,908 | 162 KB |
 | overview.glb | Whole body overview | 9 | 9 | 2,398,088 | 43,341 | 252 KB |
-| **Total** | | **446** | | | **1,555,483** | **9.28 MB** |
+| **Total** | | **446** | | | **1,551,417** | **9.26 MB** |

@@ -27,6 +27,12 @@ test('a part of another unit can be picked, and a double-click opens its unit', 
   await page.mouse.dblclick(again.x, again.y); await expect(page).toHaveURL(/explore\/cerebellum\/superior-semilunar-lobule/); await expect(page.locator('.crumbs')).toContainText('Cerebellum');
 });
 
+for (const width of [800, 1000, 1280]) test(`a card leaves the structure and the tools free in a window of ${width} pixels`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 700 }); await page.goto('/#/explore/tracts/dentatothalamic-tract'); await ready(page, 'tracts'); await still(page);
+  const at = await spot(page, atlas.parts.find((p) => p.id === 'dentatothalamic-tract')!), card = (await page.locator('.card').boundingBox())!, tools = (await page.locator('.tools').boundingBox())!;
+  expect(at).not.toBeNull(); expect(at!.x).toBeLessThan(card.x); expect(at!.y).toBeLessThan(tools.y); expect(card.y + card.height).toBeLessThanOrEqual(tools.y); expect(tools.height).toBeLessThan(60);
+});
+
 for (const unit of atlas.units) test(`${unit.id}: explore, and one question of every step`, async ({ page }) => {
   test.setTimeout(120_000); const parts = atlas.parts.filter((p) => p.unit === unit.id), byName = (n: string) => parts.find((p) => p.name === n)!, open = async (h: string) => { await page.goto(`/#/${h}`); await ready(page, unit.id); };
   await open(`explore/${unit.id}`); await expect(page.locator('.tree .here')).toHaveText(unit.title); for (const k of 'glg') await page.keyboard.press(k); await expect(page.locator('.labels span').first()).toBeAttached({ timeout: 20_000 });

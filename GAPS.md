@@ -51,12 +51,13 @@ Everything below now sits in the **one main brain**. There is no separate second
 
 - **Placement of the filled-in deep parts:** they come from other people's brains and are fitted to this one. Expect them to be 1 to 2 mm off, and up to about 5 mm at the ends of long thin shapes. See `docs/alignment.md` and `docs/placement.md`.
 - **Averages:** the MASSP, cerebellar nuclei and tract shapes are averages over many people, so they are smoother than one real brain. The fastigial nucleus varies so much that its place is approximate.
-- **Tracts:** diffusion scans show where fibers run together. They cannot show single fibers, exact endings, or direction. The medial lemniscus is cut at the thalamus, because the source path runs on into the cortex.
+- **Tracts:** diffusion scans show where fibers run together. They cannot show single fibers, exact endings, or direction. The medial lemniscus and the dentatothalamic tract are cut at the thalamus, because the source paths run on into the cortex.
 - **Left and right:** the cortex, tracts, and averaged nuclei have two different halves. The rest is one side mirrored.
 - **Cranial nerve nuclei in the brainstem and tracts in the cord** are still simplified shapes from Z-Anatomy. No open scan shows them one by one.
 - **Nerve roots** leave the cord level with their vertebrae. In a real body the lower roots slope down, because the cord is shorter than the spine. The segments are placed correctly, so they do not line up with these roots.
 - **Cingulate sulcus:** only its marginal branch is separate. The rest is part of the cingulate gyrus piece.
 - **Paracentral lobule:** one piece, counted with the frontal lobe, although its back half is parietal.
+- **Subcentral gyrus:** it joins the frontal and parietal lobes at their lower edge. It is counted with the frontal lobe and has no quiz question of its own.
 - **Lunate, transverse occipital and long insular pieces** each include a small neighbor. The note on the part says which.
 - **Cuneate fasciculus:** stops about 10 cm down the cord in the source.
 

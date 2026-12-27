@@ -33,7 +33,7 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
   const [wide, setWide] = useState<LayerId | null>(null);
   useEffect(() => { if (wide && loaded && stage) { setWide(null); stage.fit([...look].filter(([id]) => !id.startsWith('shell')).map(([id]) => id), homeDir(unit)); } }, [wide, loaded, stage, look, unit]);
   useEffect(() => {
-    if (!stage) return; const card = document.querySelector<HTMLElement>('.card'), view = document.querySelector<HTMLElement>('.view')!, small = view.clientWidth < 750;
+    if (!stage) return; const card = document.querySelector<HTMLElement>('.card'), view = document.querySelector<HTMLElement>('.view')!, small = !!card && card.offsetWidth > view.clientWidth * 0.7;
     // A click must not move the picture under the pointer, unless what was clicked is now behind the card.
     if (card && !small && selected && clicked.current === selected.id && aim.current.x < card.getBoundingClientRect().left) return;
     const fit = () => stage.inset(card && !small ? card.offsetWidth + 12 : 0, card && small ? card.offsetHeight + 60 : 60); fit();
@@ -94,7 +94,7 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
         <Button kind="quiet" icon="layers" aria-expanded={open === 'layers'} onClick={() => setOpen(open === 'layers' ? '' : 'layers')}>Layers</Button>
         <Button kind="quiet" icon="reset" title="Reset the view (R)" onClick={reset}>Reset</Button>
         <Button kind="quiet" icon="pan" title="Drag moves the model instead of turning it (P)" aria-pressed={panning} onClick={() => setPanning(!panning)}>Pan</Button>
-        <label className="apart"><span>Pull apart</span><input type="range" min={0} max={1} step={0.01} value={apart} onChange={(e) => setApart(+e.target.value)} /></label>
+        <label className="apart"><span>Pull apart</span><input type="range" aria-label="Pull apart" min={0} max={1} step={0.01} value={apart} onChange={(e) => setApart(+e.target.value)} /></label>
         <Button kind="quiet" icon="hide" title="Hide the selected structure (H)" disabled={!selected} onClick={hide}>Hide</Button>
         <Button kind="quiet" icon="isolate" title="Show only the selected structure (I)" aria-pressed={!!isolated} disabled={!selected && !isolated} onClick={isolate}>Isolate</Button>
         {changed && <Button kind="quiet" icon="all" onClick={() => { setHidden(new Set()); setIsolated(null); }}>Show all</Button>}

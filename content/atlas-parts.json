@@ -82,7 +82,7 @@
   "Subthalamic fasciculus": {"tract": ["ProjectionBasalGanglia_FasciculusSubthalamicus*"], "share": 0.12},
   "Corticonuclear fibers": {"tract": ["ProjectionBrainstem_CorticobulbarTract*"], "share": 0.12},
   "Corticopontine fibers": {"tract": ["ProjectionBrainstem_CorticopontineTract*_Frontal", "ProjectionBrainstem_CorticopontineTract*_Parietal", "ProjectionBrainstem_CorticopontineTract*_Occipital"], "share": 0.12},
-  "Dentatothalamic tract": {"tract": ["ProjectionBrainstem_DentatorubrothalamicTract-lr", "ProjectionBrainstem_DentatorubrothalamicTract-rl"], "mid": true, "share": 0.12},
+  "Dentatothalamic tract": {"tract": ["ProjectionBrainstem_DentatorubrothalamicTract-lr", "ProjectionBrainstem_DentatorubrothalamicTract-rl"], "mid": true, "maxZ": 8, "share": 0.12},
   "Medial forebrain bundle": {"tract": ["ProjectionBrainstem_MedialForebrainBundle*"], "share": 0.12},
   "Frontal forceps": {"tract": ["Commissure_CorpusCallosum_ForcepsMinor"], "mid": true, "share": 0.12},
   "Occipital forceps": {"tract": ["Commissure_CorpusCallosum_ForcepsMajor"], "mid": true, "share": 0.12},
