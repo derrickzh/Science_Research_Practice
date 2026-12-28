@@ -6,7 +6,7 @@ import { MODES, type Part, type Unit } from '../data/types';
 import { passedIn } from '../logic/rounds';
 import { BODY, bodyLook } from '../scene/looks';
 import { useFiles, useStage } from '../scene/Viewer';
-import { go, Levels, TopControls, Wordmark } from './bits';
+import { go, InstallBar, Levels, TopControls, Wordmark } from './bits';
 import { Found, SearchBox, useSearch } from './search';
 
 const BODY_FILE = ['overview'], FRAME = BODY.map((b) => b.mesh);
@@ -28,7 +28,7 @@ export function Home({ data }: { data: Data }) {
     return () => { el.style.cursor = ''; el.removeEventListener('pointerdown', press); el.removeEventListener('pointerup', lift); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
   }, [stage, loaded, on]);
   const row = (u: Unit) => {
-    const pool = poolFor(data, u, level, 'test'), learned = passedIn(pool, stats, 'test'), steps = MODES.map((m) => ({ m, all: poolFor(data, u, level, m.id) })).filter((s) => s.all.length), done = steps.reduce((n, s) => n + passedIn(s.all, stats, s.m.id), 0), total = steps.reduce((n, s) => n + s.all.length, 0);
+    const pool = poolFor(data, u, level, 'recall'), learned = passedIn(pool, stats, 'recall'), steps = MODES.map((m) => ({ m, all: poolFor(data, u, level, m.id) })).filter((s) => s.all.length), done = steps.reduce((n, s) => n + passedIn(s.all, stats, s.m.id), 0), total = steps.reduce((n, s) => n + s.all.length, 0);
     return (
       <li key={u.id}>
         <a href={`#/unit/${u.id}`} className={u.id === on ? 'on' : ''} onPointerEnter={() => setOn(u.id)} onPointerLeave={() => setOn(null)} onFocus={() => setOn(u.id)} onBlur={() => setOn(null)}>
@@ -46,6 +46,7 @@ export function Home({ data }: { data: Data }) {
         <h1 id="home-title" className="sr">Units</h1>
         <SearchBox search={search} pick={visit} />
         {search.active ? <div className="tree-list"><Found search={search} data={data} pick={visit} /></div> : <>
+          <InstallBar />
           <Levels count={(l) => `${data.atlas.parts.filter((p) => p.level <= l).length} parts`} />
           <ol className="units">{data.atlas.units.filter((u) => partsOf(data, u).length).map(row)}</ol>
         </>}

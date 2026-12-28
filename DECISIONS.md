@@ -20,13 +20,27 @@
 - **How it merges:** each device only adds to its own log, and the logs are joined. Nothing is overwritten when two devices were both offline.
 - **Copies:** saving to and loading from a file was planned for later and came forward, because it is also how old progress moves to the page.
 
-## Fill it in, and the function steps
+## Naming without clues
 
-**Fill it in replaces Type it.** You asked for blanks with only the first letter of each word, instead of a faint name to copy. The letters already shown can be typed or skipped. Because the name is now hidden, this step has a hint and "show answer", and a round only counts a part when you filled it in without them. Parts passed in the old version still count.
+You were getting names right from their first letters, without knowing the structure. So no step shows a letter of a name any more, or how many words or letters it has.
 
-**Test it is unchanged.** It gives only the very first letter of the whole name, and does not check letter by letter.
+**Learn it replaces Fill it in.** A new part is shown with its name, place and function. It is asked again after other parts have come in between, with only the lit place, its function and an empty box. The order cannot be guessed. A miss shows the answer, and the part comes back later in the round. Three misses leave it for another round. Rounds have seven parts, because each part takes two turns.
 
-**Function steps sit between the place steps:** Fill it in, Flashcards, Find it, Function quiz, Test it, Match. Each keeps its own progress, so knowing a name is never counted as knowing a function. This brings part of the function mode from checkpoint 5 forward; answering by clicking the model and the pathways are still to come there.
+**Test it shows only the lit structure.** The function is hidden until you answer. You asked to see the function while naming. Learn it does that, but in the test it would let you answer from the sentence alone, without looking at the model, which is the same shortcut the letters were. You can ask for it with `?`, and then the answer counts as helped. After a right answer, the function appears next to the name.
+
+**Where it sits.** Small parts are shown close up, which hides where they are. Both naming steps add a small picture of the whole brain, or the whole unit further down the body, with a ring around the part. The preview of the next part stays in Test it, except on a phone when there is no room for both.
+
+**Short names and abbreviations need Enter.** Otherwise the first letters of a wrong answer could pass: "ac" of "accumbens" was enough for the anterior commissure. A test types every name in the atlas letter by letter to check this.
+
+**The function quiz gives no letters either.** If you type another structure that fits the line, that is not a mistake: the one that was meant lights up on the model.
+
+**Old passes in Fill it in and Test it do not count.** They were earned with letter clues. The answers stay in the log and in saved copies. Flashcards, Find it, Function quiz and Match keep their progress.
+
+**Installing sits on the front page.** In the Claude desktop app, a button there makes NeuroAtlas an app with its own window and icon. A separate Mac program was considered and left out: it would not share progress with the phone, and without a paid Apple developer account macOS would warn about it.
+
+## Function steps
+
+**Function steps sit between the place steps:** Learn it, Flashcards, Find it, Function quiz, Test it, Match. Each keeps its own progress, so knowing a name is never counted as knowing a function. This brings part of the function mode from checkpoint 5 forward; answering by clicking the model and the pathways are still to come there.
 
 - **Flashcards:** a card must be flipped before you can say you know it.
 - **Function quiz:** starts with four choices. After a right answer, the same part comes back in a harder form, up to typing the name from memory, sometimes from what happens when it is damaged.
@@ -40,13 +54,13 @@
 
 **A round starts from what you have not passed.** New parts first (easiest level first), then ones missed last time, then those not seen for longest. Ten parts by default, never fewer than seven unless you are retrying misses.
 
-**What counts as passed.** Correct with no hint, no shown answer and no wrong try. In Fill it in, one slipped key is forgiven. A hint or a shown answer counts as not known, as you asked.
+**What counts as passed.** Correct with no hint, no shown answer and no wrong try. In Learn it, a part passes when it is named without help after something else was on screen. A hint or a shown answer counts as not known, as you asked.
 
 **Typos.** One slip is forgiven in names of seven letters or more, and the correct spelling is shown. A slip that turns a word into another real anatomical word is never forgiven, whichever structure it belongs to. The test suite checks this against every name in the atlas.
 
-**Answers are taken as soon as the name is complete.** No Enter needed. The results screen ignores Enter for its first 0.9 seconds, so a habitual Enter does not skip it.
+**Answers are taken as soon as the name is complete.** No Enter needed, except for names under five letters. The results screen ignores Enter for its first 0.9 seconds, so a habitual Enter does not skip it.
 
-**Keys.** `Tab` shows the answer in the answer box, as you asked, so `Shift+Tab` is the way out of the box by keyboard. `?` gives the next letter. In Find it, the arrow keys step through the structures and Enter picks one.
+**Keys.** `Tab` shows the answer in the answer box, as you asked, so `Shift+Tab` is the way out of the box by keyboard. `?` shows what the part does (Test it). In Find it, the arrow keys step through the structures and Enter picks one.
 
 **Find it shows the next name, not a picture.** A picture of the next target would give the answer away. Its view is also wider and off-center, so the target is not simply whatever is in the middle.
 

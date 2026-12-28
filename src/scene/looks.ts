@@ -40,6 +40,14 @@ export function frameOf(parts: Part[]): Frame {
   const at = [0, 1, 2].map((i) => parts.reduce((n, p) => n + p.camera.target[i]!, 0) / parts.length) as Vec3;
   return { at, reach: Math.max(...parts.map((p) => Math.hypot(...at.map((m, i) => m - p.camera.target[i]!)) + p.camera.radius)) };
 }
+const BRAIN: Frame = { at: [0, 163, -1.2], reach: 9 }, HEAD: Frame = { at: [0, 160.5, -1], reach: 10.5 }; // HEAD leaves room for what hangs below the brain
+/** The wide picture that shows where a small part sits: the whole brain in outline, or the whole unit further down the body. None when the main view already shows enough. */
+export function whereFrame(part: Part, unit: Unit, parts: Part[]): Frame | null {
+  if (unit.view === 'cross-section') return null; // the main view is the whole section
+  const f = frameOf(parts), frame = ['brachial-plexus', 'lumbosacral-plexus', 'cord-segments'].includes(unit.id) ? { at: [0, f.at[1], f.at[2]] as Vec3, reach: f.reach } : unit.layer === 'cortex' || unit.layer === 'deep' ? BRAIN : HEAD;
+  return part.camera.radius < frame.reach * 0.4 ? frame : null;
+}
+export const whereLook = (part: Part, unit: Unit): Look => { const look = practiceLook(part, unit); if (unit.layer !== 'cortex') for (const id of SHELL) look.set(id, { kind: 'ghost' }); return look; };
 /** Same side as the practice view. A large part is asked for on the whole unit, a small one in a wider picture that leans toward the middle, so the target is not simply what is in the center. */
 export function findView(part: Part, { at, reach }: Frame): View {
   const { dir, target, radius } = part.camera; if (radius > reach * 0.25 && radius >= 1) return { dir, target: [at[0] * 0.4, at[1], at[2]], radius: reach, zoom: 1.25 }; // parts are aimed at on the left; the whole unit has two sides

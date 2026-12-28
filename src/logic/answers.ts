@@ -74,10 +74,10 @@ export function makeJudge(parts: Part[]) {
     return { kind: 'wrong' };
   };
 
-  /** True when the text is a full accepted name and typing on could not lead to a longer one. Used to move on without Enter. */
+  /** True when the text is a full accepted name and typing on could not lead to another one. Used to move on without Enter. Short names and abbreviations wait for Enter, or the start of a wrong answer could pass (“ac” of accumbens for the anterior commissure, or “accessory n” of accessory nucleus for the accessory nerve). */
   const complete = (text: string, target: Part) => {
     const typed = normalize(text), keys = names.get(target.id)!.map((n) => n.key);
-    return keys.includes(typed) && !keys.some((k) => k !== typed && k.startsWith(typed)) && !parts.some((p) => p.id !== target.id && names.get(p.id)!.some((n) => n.key.startsWith(`${typed} `)));
+    return typed.length >= 5 && !/\bnn?$/i.test(text.trim()) && keys.includes(typed) && !keys.some((k) => k !== typed && k.startsWith(typed)) && !parts.some((p) => p.id !== target.id && names.get(p.id)!.some((n) => n.key !== typed && n.key.startsWith(typed)));
   };
 
   return { judge, complete, names };

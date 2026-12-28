@@ -1,21 +1,23 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
-import { alsoKnown, partsOf, poolFor, type Data } from '../data/atlas';
+import { alsoKnown, functionOf, partsOf, poolFor, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import type { Mode, Part, Unit } from '../data/types';
 import { pickRound } from '../logic/rounds';
-import { given, hintable, start, step, type Action, type Session } from '../logic/session';
+import { start, step, type Action, type Session } from '../logic/session';
 import { findLook, findView, frameOf, partOfMesh, practiceLook } from '../scene/looks';
 import { partView } from '../scene/stage';
 import { useFiles } from '../scene/Viewer';
 import { Button, Facing } from './bits';
-import { Aside, End, Letters, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving } from './round';
+import { Aside, Does, End, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
 
 export function Practice({ data, unit, mode, focus }: { data: Data; unit: Unit; mode: Mode; focus: string | null }) {
   const level = useStore((s) => s.settings.level), ready = useFiles(unit.files);
   const first = focus ? data.part.get(focus) : undefined;
   const pick = useCallback(() => {
     const pool = poolFor(data, unit, level, mode), round = pickRound(pool, useStore.getState().stats, mode);
-    return first ? [first, ...round.filter((p) => p.id !== first.id)].slice(0, Math.max(7, round.length)) : round;
+    if (!first) return round;
+    const rest = round.filter((p) => p.id !== first.id).slice(0, Math.max(7, round.length) - 1), k = mode === 'recall' ? 2 : 0; // its card was just open, so other questions come first
+    return [...rest.slice(0, k), first, ...rest.slice(k)];
   }, [data, unit, level, mode, first]);
   const [round, setRound] = useState<{ n: number; parts: Part[] }>(() => ({ n: 0, parts: pick() }));
   return <Round key={round.n} data={data} unit={unit} mode={mode} parts={round.parts} ready={ready} again={(parts) => setRound({ n: round.n + 1, parts: parts ?? pick() })} />;
@@ -70,10 +72,10 @@ function Round({ data, unit, mode, parts, ready, again }: { data: Data; unit: Un
       <RoundTop s={s} clock={clock} />
       <section className="answer" aria-label="Your answer">
         <div className="ask">
-          {mode === 'type' && <TypeBox s={s} part={target} send={send} read={clock.read} />}
           {mode === 'find' && <FindBox s={s} part={target} send={send} read={clock.read} cursor={cursor} total={choices.length} />}
-          {mode === 'test' && <TestBox s={s} part={target} send={send} read={clock.read} />}
+          {mode === 'recall' && <TestBox s={s} part={target} send={send} read={clock.read} />}
         </div>
+        {mode === 'recall' && <Where part={target} data={data} unit={unit} ready={ready} />}
         <Next part={parts[s.at + 1]} unit={unit} mode={mode} ready={ready} />
       </section>
       <div className="over"><Facing /></div>
@@ -83,52 +85,24 @@ function Round({ data, unit, mode, parts, ready, again }: { data: Data; unit: Un
 
 type Box = { s: Session; part: Part; send: (a: Action) => void; read: () => number };
 
-/** The first letter of every word is given. Each right letter fills a blank, a wrong one does not move on. */
-function TypeBox({ s, part, send, read }: Box) {
-  const ref = useKeepFocus(s.at), also = alsoKnown(part), words = s.shown.split(' ').length;
-  let cursor = s.text.length; while (cursor < s.shown.length - 1 && given(s.shown, cursor)) cursor++;
-  const look = (i: number) => (i < s.text.length ? 'typed' : `${given(s.shown, i) ? 'given' : s.revealed ? 'faint' : 'blank'}${i === cursor ? ' now' : ''}`);
-  const key = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') { e.preventDefault(); send({ do: 'submit', ms: read() }); }
-    else if (e.key === 'Tab' && !e.shiftKey && !s.revealed) { e.preventDefault(); send({ do: 'reveal' }); }
-    else if (e.key === '?') { e.preventDefault(); send({ do: 'hint', ms: read() }); }
-  };
-  const back = (f: () => void) => () => { f(); ref.current?.focus({ preventScroll: true }); };
-  return (
-    <>
-      <Message s={s} idle={s.revealed ? 'Type it once to fix it in memory, or press Enter to go on.' : 'What is lit? Fill in the missing letters.'} />
-      <label className="typing">
-        <span key={s.nudge} className={`letters fill ${s.nudge ? 'shake' : ''}`} aria-hidden="true"><Letters text={s.shown} className={look} /></span>
-        <input ref={ref} {...plainInput} aria-label={s.revealed ? `The answer is ${s.shown}. Type it.` : `Fill in the name. ${words} ${words > 1 ? 'words, starting with' : 'word, starting with'} ${s.shown.split(' ').map((w) => w[0]).join(', ')}.`} value={s.text} onChange={(e) => send({ do: 'text', text: e.target.value, ms: read() })} onKeyDown={key} />
-      </label>
-      <div className="entry">
-        {s.revealed && <Button kind="main" onClick={() => send({ do: 'submit', ms: read() })}>Next<kbd>Enter</kbd></Button>}
-        <Button disabled={s.revealed} onClick={back(() => send({ do: 'hint', ms: read() }))}>Hint<kbd>?</kbd></Button>
-        <Button disabled={s.revealed} onClick={back(() => send({ do: 'reveal' }))}>Show answer<kbd>Tab</kbd></Button>
-        {s.revealed && also.length > 0 && <p className="aside">Also called {also.join(' or ')}</p>}
-      </div>
-    </>
-  );
-}
-
+/** Nothing but the lit structure. What it does can be asked for, and then the answer counts as helped. */
 function TestBox({ s, part, send, read }: Box) {
-  const ref = useKeepFocus(s.at), open = new Set(hintable(part.name).slice(0, s.hints)), show = (i: number, c: string) => i === 0 || open.has(i) || !/[\p{L}\p{N}]/u.test(c) || s.revealed;
+  const ref = useKeepFocus(s.at), about = functionOf(part), also = alsoKnown(part), before = s.parts[s.at - 1];
   const key = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') { e.preventDefault(); send({ do: 'submit', ms: read() }); }
     else if (e.key === 'Tab' && !e.shiftKey && !s.revealed) { e.preventDefault(); send({ do: 'reveal' }); }
-    else if (e.key === '?') { e.preventDefault(); send({ do: 'hint', ms: read() }); }
+    else if (e.key === '?') { e.preventDefault(); if (about) send({ do: 'hint' }); }
   };
   const back = (f: () => void) => () => { f(); ref.current?.focus({ preventScroll: true }); };
   return (
     <>
-      <Message s={s} idle={s.revealed ? 'Type it once to fix it in memory, or press Enter to go on.' : 'What is the lit structure called?'} />
-      <p className={`letters blanks ${s.revealed ? 'shown' : ''}`} aria-label={s.revealed ? part.name : `Starts with ${part.name[0]}. ${part.name.split(' ').length} ${part.name.includes(' ') ? 'words' : 'word'}.`}>
-        <Letters text={part.name} className={(i, c) => (show(i, c) ? 'typed' : 'blank')} />
-      </p>
+      <Message s={s} more={s.note?.tone === 'right' && before ? functionOf(before) : undefined} idle={s.revealed ? 'Type it once to fix it in memory, or press Enter to go on.' : 'What is the lit structure called?'} />
+      {s.revealed && <p className="letters find">{part.name}{also.length > 0 && <small>Also called {also.join(' or ')}</small>}</p>}
+      {about && (s.hints > 0 || s.revealed) && <Does text={about} />}
       <div className="entry">
         <input key={s.nudge} className={s.nudge ? 'shake' : ''} ref={ref} autoFocus {...plainInput} aria-label="Name of the lit structure" placeholder="Type the name" value={s.text} onChange={(e) => send({ do: 'text', text: e.target.value, ms: read() })} onKeyDown={key} />
         <Button kind="main" onClick={back(() => send({ do: 'submit', ms: read() }))}>{s.revealed && !s.text ? 'Next' : 'Check'}<kbd>Enter</kbd></Button>
-        <Button disabled={s.revealed} onClick={back(() => send({ do: 'hint', ms: read() }))}>Hint<kbd>?</kbd></Button>
+        {about && <Button disabled={s.revealed || s.hints > 0} title="Counts as helped" onClick={back(() => send({ do: 'hint' }))}>What it does<kbd>?</kbd></Button>}
         <Button disabled={s.revealed} onClick={back(() => send({ do: 'reveal' }))}>Show answer<kbd>Tab</kbd></Button>
       </div>
     </>

@@ -5,12 +5,11 @@ import { useStore } from '../data/store';
 import type { Mode, Part, Unit } from '../data/types';
 import { ask, deckStep, matchStep, pickPairs, quizStep, startDeck, startMatch, startQuiz, type DeckAction, type MatchAction, type QuizAction } from '../logic/functions';
 import { pickRound } from '../logic/rounds';
-import { given } from '../logic/session';
 import { homeDir, homeMeshes, plainLook, practiceLook } from '../scene/looks';
 import { partView } from '../scene/stage';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, Icon } from './bits';
-import { Aside, End, Letters, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving } from './round';
+import { Aside, End, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving } from './round';
 
 interface RoundProps { data: Data; unit: Unit; parts: Part[]; ready: boolean; again: (parts?: Part[]) => void }
 
@@ -72,7 +71,7 @@ function QuizRound({ data, unit, parts, ready, again }: RoundProps) {
   const level = useStore((q) => q.settings.level);
   const [s, send] = useReducer((q: ReturnType<typeof startQuiz>, a: QuizAction) => quizStep(q, a, data.judge), null, () => { const pool = poolFor(data, unit, level, 'quiz'), spare = spareFor(data, unit, level), { stats } = useStore.getState(); return startQuiz(parts.map((p) => ask(p, pool, CARDS, stats, Math.random, spare))); });
   const clock = useClock(s.done), q = s.questions[s.at]!, open = s.picked === null && !s.revealed, before = s.at > 0 ? s.parts[s.at - 1]! : null, { read } = clock;
-  useRoundStage(); useSaving(s, unit); useLit(q.kind === 'what' || !open ? q.part : null, data, unit, ready, s.done);
+  useRoundStage(); useSaving(s, unit); useLit(q.kind === 'what' || !open || s.lit ? q.part : null, data, unit, ready, s.done);
   useEffect(() => {
     if (s.done || q.kind === 'write') return;
     const key = (e: KeyboardEvent) => {
@@ -119,7 +118,7 @@ function WriteBox({ s, send, read }: { s: ReturnType<typeof startQuiz>; send: (a
   const back = (f: () => void) => () => { f(); ref.current?.focus({ preventScroll: true }); };
   return (
     <>
-      <p className={`letters blanks ${s.revealed ? 'shown' : ''}`} aria-label={s.revealed ? name : `First letters: ${name.split(' ').map((w) => w[0]).join(', ')}`}><Letters text={name} className={(i) => (s.revealed || given(name, i) ? 'typed' : 'blank')} /></p>
+      {s.revealed && <p className="letters find">{name}</p>}
       <div className="entry">
         <input key={s.nudge} className={s.nudge ? 'shake' : ''} ref={ref} autoFocus {...plainInput} aria-label="Name of the structure" placeholder="Type the name" value={s.text} onChange={(e) => send({ do: 'text', text: e.target.value, ms: read() })} onKeyDown={key} />
         <Button kind="main" onClick={back(() => send({ do: 'submit', ms: read() }))}>{s.revealed && !s.text ? 'Next' : 'Check'}<kbd>Enter</kbd></Button>

@@ -19,6 +19,8 @@ export const poolFor = (d: Pick<Data, 'atlas'>, unit: Pick<Unit, 'id'>, level: L
 export const spareFor = (d: Pick<Data, 'atlas'>, unit: Pick<Unit, 'id'>, level: Level): Part[] => partsOf(d, unit).filter((p) => p.level > level && quizzable(p, 'quiz')).sort((a, b) => a.level - b.level);
 /** Common names worth showing next to the standard term. Abbreviations are left out. */
 export const alsoKnown = (p: Part) => p.synonyms.filter((s) => !/^[A-Z0-9]{2,4}$/.test(s)).slice(0, 2);
+/** What a part does, in a line that never contains its name. Only from checked cards. */
+export const functionOf = (p: Part): string | undefined => (CARDS[p.id]?.verified ? CARDS[p.id]!.clues?.role.text : undefined);
 const roots = new Map<string, string[]>();
 const BROAD = ['Central nervous system', 'Peripheral nervous system', 'Brain'];
 /** A part's place in the anatomy tree, without the levels that nearly all parts of its unit share and without its own name. */

@@ -1,6 +1,8 @@
 export type Level = 1 | 2 | 3;
 export type LayerId = 'cortex' | 'deep' | 'brainstem' | 'cord' | 'nerves' | 'meninges';
-export type Mode = 'type' | 'cards' | 'find' | 'quiz' | 'test' | 'match';
+export type Mode = 'learn' | 'cards' | 'find' | 'quiz' | 'recall' | 'match';
+/** Two earlier steps gave letters of the name away. Their answers stay in the log and in saved copies, but count toward nothing. */
+export type LoggedMode = Mode | 'type' | 'test';
 export type Vec3 = [number, number, number];
 
 export interface PartCamera { target: Vec3; radius: number; dir: Vec3; fade: string[]; hide?: string[] }
@@ -23,10 +25,10 @@ export const LEVELS: { id: Level; name: string; hint: string }[] = [
   { id: 3, name: 'Advanced', hint: 'med school' },
 ];
 export const MODES: { id: Mode; name: string; line: string; about: 'place' | 'function' }[] = [
-  { id: 'type', name: 'Fill it in', about: 'place', line: 'A region lights up. Fill in its name.' },
+  { id: 'learn', name: 'Learn it', about: 'place', line: 'Meet each part, then name it from memory.' },
   { id: 'cards', name: 'Flashcards', about: 'function', line: 'Learn what each part does.' },
   { id: 'find', name: 'Find it', about: 'place', line: 'You get a name. Click the structure.' },
   { id: 'quiz', name: 'Function quiz', about: 'function', line: 'Choose the answer, later type it.' },
-  { id: 'test', name: 'Test it', about: 'place', line: 'Name it from its first letter.' },
+  { id: 'recall', name: 'Test it', about: 'place', line: 'A part lights up. Name it with no clues.' },
   { id: 'match', name: 'Match', about: 'function', line: 'Pair names and functions, timed.' },
 ];

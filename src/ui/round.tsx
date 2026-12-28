@@ -1,18 +1,18 @@
 // Pieces that every kind of round uses: the clock, the header, saving, feedback, the end screen.
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
-import { CARDS, type Data } from '../data/atlas';
+import { CARDS, partsOf, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import { MODES, type Mode, type Part, type Unit } from '../data/types';
 import { ActiveClock } from '../logic/clock';
 import { summary, type Finished, type Note } from '../logic/session';
-import { practiceLook } from '../scene/looks';
+import { practiceLook, whereFrame, whereLook } from '../scene/looks';
 import { partView } from '../scene/stage';
-import { useStage } from '../scene/Viewer';
+import { useFiles, useStage } from '../scene/Viewer';
 import { Button, clockText, Facing, go, Icon, TopControls } from './bits';
 import { play } from './sound';
 
 const now = () => Date.now();
-const ANSWERS: Record<Mode, string> = { type: 'filled in from memory', cards: 'marked as known', find: 'found first time', quiz: 'right first time', test: 'named from memory', match: 'paired first time' };
+const ANSWERS: Record<Mode, string> = { learn: 'named first time', cards: 'marked as known', find: 'found first time', quiz: 'right first time', recall: 'named from memory', match: 'paired first time' };
 
 /** Time spent on this round. It stops after 60 seconds without input, and while the page is hidden. */
 export function useClock(stopped: boolean) {
@@ -55,7 +55,7 @@ export function RoundTop({ s, clock }: { s: Playing; clock: Clock }) {
     <header className="top play">
       <Button kind="quiet" icon="close" aria-label="Leave this round" title="Leave this round (Esc). Answers so far are saved." onClick={leave} />
       <h1>{MODES.find((m) => m.id === s.mode)!.name}</h1>
-      <ol className="track" aria-label={`Question ${s.at + 1} of ${s.parts.length}`}>{s.parts.map((p, i) => <li key={p.id} className={i === s.at ? 'here' : i > s.at ? '' : s.results[i]?.clean ? 'yes' : 'no'} />)}</ol>
+      <ol className="track" aria-label={s.mode === 'learn' ? `Named ${s.results.length} of ${s.parts.length}` : `Question ${s.at + 1} of ${s.parts.length}`}>{s.parts.map((p, i) => <li key={p.id} className={i === s.at ? 'here' : i > s.at ? '' : s.results[i]?.clean ? 'yes' : 'no'} />)}</ol>
       <dl className="tally">
         <div><dt>Score</dt><dd>{s.score}</dd></div>
         <div><dt>Streak</dt><dd>{s.streak}</dd></div>
@@ -67,10 +67,12 @@ export function RoundTop({ s, clock }: { s: Playing; clock: Clock }) {
 }
 
 /** Feedback line. Right and wrong differ by icon and words, not only by color. */
-export function Message({ s, idle }: { s: { note: Note | null }; idle: string }) {
+export function Message({ s, idle, more }: { s: { note: Note | null }; idle: string; more?: string }) {
   const n = s.note;
-  return <p className={`note ${n?.tone ?? ''}`} role="status">{n ? <><Icon name={n.tone === 'right' ? 'check' : n.tone === 'wrong' ? 'cross' : 'info'} /><span>{n.text}</span></> : <span>{idle}</span>}</p>;
+  return <p className={`note ${n?.tone ?? ''}`} role="status">{n ? <><Icon name={n.tone === 'right' ? 'check' : n.tone === 'wrong' ? 'cross' : 'info'} /><span>{n.text}{more && <span className="more">{more}</span>}</span></> : <span>{idle}</span>}</p>;
 }
+
+export const Does = ({ text }: { text: string }) => <p className="does"><b>What it does</b>{text}</p>;
 
 /** Keeps the cursor in the answer box, so a round never needs the mouse. */
 export function useKeepFocus(key: unknown) {
@@ -84,11 +86,6 @@ export function useKeepFocus(key: unknown) {
 }
 export const plainInput = { autoComplete: 'off', autoCorrect: 'off', autoCapitalize: 'none', spellCheck: false, enterKeyHint: 'next' } as const;
 
-export function Letters({ text, className }: { text: string; className: (i: number, c: string) => string }) {
-  let at = 0;
-  return <>{text.split(/(\s+)/).map((w, k) => { const from = at; at += w.length; return /^\s+$/.test(w) ? <span key={k} className={`gap ${className(from, w)}`}> </span> : <span key={k} className="word">{[...w].map((c, i) => <span key={i} className={className(from + i, c)}>{c}</span>)}</span>; })}</>;
-}
-
 /** A small picture of one structure, lit. */
 export function Snapshot({ part, unit, ready, label }: { part: Part; unit: Unit; ready: boolean; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null), stage = useStage((s) => s.stage), theme = useStore((s) => s.settings.theme);
@@ -98,6 +95,21 @@ export function Snapshot({ part, unit, ready, label }: { part: Part; unit: Unit;
     return () => clearTimeout(t);
   }, [part, unit, stage, ready, theme]);
   return <canvas ref={ref} width={240} height={160} role="img" aria-label={label} />;
+}
+const SHELL_FILE = ['shell'];
+/** The same structure from the same side, but from far enough away to show the whole brain or unit, with a ring around it. Only for parts that the main view shows close up. */
+export function Where({ part, data, unit, ready }: { part: Part; data: Data; unit: Unit; ready: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null), stage = useStage((s) => s.stage), theme = useStore((s) => s.settings.theme), outline = useFiles(SHELL_FILE), frame = useMemo(() => whereFrame(part, unit, partsOf(data, unit)), [part, data, unit]);
+  useEffect(() => {
+    if (!stage || !ready || !outline || !frame) return;
+    const t = setTimeout(() => {
+      const c = ref.current?.getContext('2d'); if (!c) return; const { width, height } = c.canvas, view = { dir: part.camera.dir, target: frame.at, radius: frame.reach, zoom: 1 }, { x, y } = stage.spotIn(view, width, height, part.camera.target);
+      c.putImageData(stage.snapshot(whereLook(part, unit), view, width, height), 0, 0);
+      const r = Math.max(18, (part.camera.radius / frame.reach) * height * 0.55), style = getComputedStyle(c.canvas); for (const [color, line] of [[style.backgroundColor, 10], [style.color, 4]] as const) { c.strokeStyle = color; c.lineWidth = line; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); }
+    }, 60);
+    return () => clearTimeout(t);
+  }, [part, unit, stage, ready, outline, theme, frame]);
+  return frame ? <aside className="next where"><h2>Where it sits</h2><canvas ref={ref} width={360} height={240} role="img" aria-label="Where the lit structure sits" /></aside> : null;
 }
 export const Aside = ({ title, children }: { title: string; children: ReactNode }) => <aside className="next"><h2>{title}</h2>{children}</aside>;
 

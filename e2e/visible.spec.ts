@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { atlas, expect, ready, test } from './app';
 for (const [size, width, height] of [['laptop', 1280, 800], ['phone', 390, 780]] as const) for (const unit of atlas.units) test(`every part of ${unit.id} shows on a ${size}`, async ({ page }) => {
   test.setTimeout(240_000); const parts = atlas.parts.filter((p) => p.unit === unit.id);
-  await page.setViewportSize({ width, height }); await page.goto(`/#/practice/${unit.id}/test`); await ready(page, unit.id); await page.waitForTimeout(500);
+  await page.setViewportSize({ width, height }); await page.goto(`/#/practice/${unit.id}/recall`); await ready(page, unit.id); await page.waitForTimeout(500);
   const rows = await page.evaluate(({ parts, unit }) => { const { stage, ...m } = window.lab, frame = m.frameOf(parts); return parts.map((p) => {
     stage.paint(m.practiceLook(p, unit)); stage.view(m.partView(p.camera), false); const a = stage.measure(p.meshes.filter((x) => !p.camera.hide?.includes(x)));
     stage.paint(m.findLook(p, unit)); stage.view(m.findView(p, frame), false); const b = stage.measure(p.meshes.filter((x) => !p.camera.hide?.includes(x)));

@@ -32,7 +32,7 @@ export function deckStep(s: Deck, a: DeckAction): Deck {
 // ---------- function quiz ----------
 export type Kind = 'what' | 'which' | 'write'; // name → function, function → name, function → type the name
 export interface Question { part: Part; kind: Kind; clue: Clue; options: Part[] }
-export interface Quiz extends Base { mode: 'quiz'; questions: Question[]; picked: string | null; text: string; revealed: boolean; wrong: number }
+export interface Quiz extends Base { mode: 'quiz'; questions: Question[]; picked: string | null; text: string; revealed: boolean; wrong: number; lit: boolean } // lit: several structures fit, so the one that is meant is shown on the model
 export type QuizAction = { do: 'pick'; partId: string; ms: number } | { do: 'text'; text: string; ms: number } | { do: 'submit'; ms: number } | { do: 'reveal' } | { do: 'next'; ms: number };
 
 /** Choosing comes first. Once a structure has been answered right, it moves on to harder kinds, up to typing the name from memory. A small pool borrows wrong options from `spare`. */
@@ -45,12 +45,12 @@ export function ask(part: Part, pool: Part[], cards: Cards, stats: Stats, random
   for (const p of others) if (picked.length < 3 && (kind === 'which' || !picked.some((q) => cards[p.id]!.clues!.role.text === cards[q.id]!.clues!.role.text))) picked.push(p);
   return { part, kind, clue, options: shuffle([part, ...picked], random) };
 }
-export const startQuiz = (questions: Question[]): Quiz => ({ ...base(questions.map((q) => q.part)), mode: 'quiz', questions, picked: null, text: '', revealed: false, wrong: 0 });
+export const startQuiz = (questions: Question[]): Quiz => ({ ...base(questions.map((q) => q.part)), mode: 'quiz', questions, picked: null, text: '', revealed: false, wrong: 0, lit: false });
 
 export function quizStep(s: Quiz, a: QuizAction, judge: Judge): Quiz {
   if (s.done) return s;
   const q = s.questions[s.at]!, open = s.picked === null && !s.revealed;
-  const go = (known: boolean, ms: number, note: Note | null): Quiz => ({ ...record(s, q.part, known, ms, { revealed: s.revealed, wrong: s.wrong }), picked: null, text: '', revealed: false, wrong: 0, note });
+  const go = (known: boolean, ms: number, note: Note | null): Quiz => ({ ...record(s, q.part, known, ms, { revealed: s.revealed, wrong: s.wrong }), picked: null, text: '', revealed: false, wrong: 0, lit: false, note });
   const named = (ms: number, typed: string) => go(!s.revealed && s.wrong === 0, ms, s.revealed ? null : right(typed));
   switch (a.do) {
     case 'pick': {
@@ -70,7 +70,7 @@ export function quizStep(s: Quiz, a: QuizAction, judge: Judge): Quiz {
       if (v.kind === 'right') return named(a.ms, v.typo ? `${v.spelling} (you typed “${s.text.trim()}”)` : q.part.name);
       if (s.revealed) return { ...s, nudge };
       if (v.kind === 'near') return { ...s, nudge, note: { tone: 'info', text: 'Nearly. Check the spelling.' } };
-      if (v.kind === 'other' && q.clue.fits.includes(v.part.id)) return { ...s, text: '', nudge, note: { tone: 'info', text: `The ${lower(v.part.name)} fits too, but another structure is meant. Look at the first letters.` } };
+      if (v.kind === 'other' && q.clue.fits.includes(v.part.id)) return { ...s, text: '', lit: true, note: { tone: 'info', text: `The ${lower(v.part.name)} fits too. The one meant here is now lit.` } };
       return { ...s, text: '', nudge, wrong: s.wrong + 1, streak: 0, note: wrongNote(v.kind === 'other' ? `Not the ${lower(v.part.name)}. Try again.` : 'Not that one. Try again, or show the answer.') };
     }
     case 'reveal': return open ? { ...s, revealed: true, streak: 0, text: '', note: null } : s;

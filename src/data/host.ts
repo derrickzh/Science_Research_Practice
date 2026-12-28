@@ -1,7 +1,7 @@
 // What the page can use when it runs on claude.ai: a private store, file saving and installing. All of it is absent on my own machine.
 import type { Collection } from './sync';
 
-interface Install { state(): Promise<'available' | 'installed' | 'unavailable'>; request(): Promise<string> }
+interface Install { state(): Promise<'available' | 'installed' | 'unavailable'>; request(): Promise<string>; open?(): Promise<string> }
 interface Desktop { install?: Install; app?: { dock: { setIcon(png: string): Promise<unknown> } } }
 interface Known {
   db: { collection(path: string): Collection };

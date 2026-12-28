@@ -2,7 +2,7 @@
 
 A private 3D trainer for the human nervous system. Work in progress: checkpoint 3 of 6. All 13 units, 446 parts, can be explored, searched and practiced.
 
-Six steps per unit, switching between place and function: Fill it in, Flashcards, Find it, Function quiz, Test it, Match.
+Six steps per unit, switching between place and function: Learn it, Flashcards, Find it, Function quiz, Test it, Match. No step gives away letters of a name.
 
 ## Run it
 

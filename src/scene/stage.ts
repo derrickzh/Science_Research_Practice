@@ -212,6 +212,11 @@ export class Stage {
     const img = new ImageData(width, height); for (let y = 0; y < height; y++) img.data.set(px.subarray((height - 1 - y) * width * 4, (height - y) * width * 4), y * width * 4);
     return img;
   }
+  /** Where a point falls in such a picture, in its pixels. */
+  spotIn(view: View, width: number, height: number, point: View['target']) {
+    const cam = new THREE.PerspectiveCamera(FOV, width / height, 0.1, 2000), { target, position } = this.place(view, width / height); cam.position.copy(position); cam.lookAt(target); cam.updateMatrixWorld();
+    const v = new THREE.Vector3(...point).project(cam); return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height };
+  }
   private read2D(cam: THREE.Camera, width: number, height: number, samples: number) {
     const rt = new THREE.WebGLRenderTarget(width, height, { samples, colorSpace: THREE.SRGBColorSpace }), px = new Uint8Array(width * height * 4);
     this.gl.setRenderTarget(rt); this.gl.render(this.scene, cam); this.gl.readRenderTargetPixels(rt, 0, 0, width, height, px); this.gl.setRenderTarget(null); rt.dispose();

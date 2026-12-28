@@ -6,6 +6,7 @@ import { useStage, Viewer } from './scene/Viewer';
 import { Explore } from './ui/Explore';
 import { Home } from './ui/Home';
 import { FunctionRound } from './ui/Functions';
+import { LearnRound } from './ui/LearnRound';
 import { Practice } from './ui/Practice';
 import { UnitScreen } from './ui/UnitScreen';
 
@@ -22,7 +23,7 @@ export function App() {
   if (!data) return <p className="empty">Loading the brain…</p>;
   // #/  ·  #/unit/<unit>  ·  #/explore/<unit>/<part>  ·  #/practice/<unit>/<step>/<part>
   const unit = data.unit.get(route[1] ?? ''), screen = unit && ['unit', 'explore', 'practice'].includes(route[0]!) ? route[0]! : 'home';
-  const mode = MODES.find((m) => m.id === route[2]) ?? MODES[0]!, Round = mode.about === 'function' ? FunctionRound : Practice;
+  const mode = MODES.find((m) => m.id === route[2]) ?? MODES[0]!, Round = mode.about === 'function' ? FunctionRound : mode.id === 'learn' ? LearnRound : Practice;
   return (
     <main className="app" data-screen={screen}>
       <Viewer meshes={data.atlas.meshes} label={`3D model: ${unit?.title ?? 'the nervous system'}`} />

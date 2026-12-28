@@ -75,6 +75,14 @@ export function Levels({ count }: { count: (l: Level) => string }) {
     </fieldset>
   );
 }
+/** Shown on the front page where Claude can make this an app of its own: in the Claude desktop app, until it is installed. */
+export function InstallBar() {
+  const [install, setInstall] = useState<Awaited<ReturnType<typeof installer>>>(null), [note, setNote] = useState('');
+  useEffect(() => { void installer().then(setInstall); }, []);
+  if (!install && !note) return null;
+  const add = () => install!.request().then((r) => { if (r === 'installed') { setInstall(null); setNote('NeuroAtlas is now in your Applications.'); } else if (r !== 'cancelled') setNote('Installing did not work. Try “Install as app” in the menu at the top of this page.'); }, () => setNote('Installing did not work.'));
+  return <div className="install">{install && <><p>Give NeuroAtlas its own window and Dock icon.</p><Button onClick={add}>Install as an app</Button></>}{note && <p role="status">{note}</p>}</div>;
+}
 export const Wordmark = () => <a className="wordmark" href="#/">NeuroAtlas</a>;
 
 /** Says where the camera is, so a rotated brain never leaves me lost. */
