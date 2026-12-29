@@ -12,7 +12,7 @@ import { Button, clockText, Facing, go, Icon, TopControls } from './bits';
 import { play } from './sound';
 
 const now = () => Date.now();
-const ANSWERS: Record<Mode, string> = { learn: 'named first time', cards: 'marked as known', find: 'found first time', quiz: 'right first time', recall: 'named from memory', match: 'paired first time' };
+const ANSWERS: Record<Mode, string> = { learn: 'named first time', cards: 'marked as known', find: 'found first time', quiz: 'right first time', recall: 'named from memory', match: 'paired first time', both: 'named and explained first time' };
 
 /** Time spent on this round. It stops after 60 seconds without input, and while the page is hidden. */
 export function useClock(stopped: boolean) {
@@ -67,12 +67,10 @@ export function RoundTop({ s, clock }: { s: Playing; clock: Clock }) {
 }
 
 /** Feedback line. Right and wrong differ by icon and words, not only by color. */
-export function Message({ s, idle, more }: { s: { note: Note | null }; idle: string; more?: string }) {
+export function Message({ s, idle }: { s: { note: Note | null }; idle: string }) {
   const n = s.note;
-  return <p className={`note ${n?.tone ?? ''}`} role="status">{n ? <><Icon name={n.tone === 'right' ? 'check' : n.tone === 'wrong' ? 'cross' : 'info'} /><span>{n.text}{more && <span className="more">{more}</span>}</span></> : <span>{idle}</span>}</p>;
+  return <p className={`note ${n?.tone ?? ''}`} role="status">{n ? <><Icon name={n.tone === 'right' ? 'check' : n.tone === 'wrong' ? 'cross' : 'info'} /><span>{n.text}</span></> : <span>{idle}</span>}</p>;
 }
-
-export const Does = ({ text }: { text: string }) => <p className="does"><b>What it does</b>{text}</p>;
 
 /** Keeps the cursor in the answer box, so a round never needs the mouse. */
 export function useKeepFocus(key: unknown) {
@@ -145,7 +143,7 @@ export function End({ s, data, unit, again }: { s: Finished; data: Data; unit: U
           <h3>{s.mode === 'cards' ? 'Still learning' : 'Missed'}</h3>
           <ul className="missed">{t.missed.map((p) => <li key={p.id}><button type="button" aria-pressed={p.id === show?.id} onClick={() => setShow(p)}><Icon name="cross" />{p.name}</button></li>)}</ul>
         </>}
-        {show && <p className="aside">Lit on the model: {data.part.get(show.id)!.name}{about === 'function' && <span className="told">{CARDS[show.id]!.does}</span>}</p>}
+        {show && <p className="aside">Lit on the model: {data.part.get(show.id)!.name}{about !== 'place' && <span className="told">{CARDS[show.id]!.does}</span>}</p>}
       </section>
       <div className="over"><Facing /></div>
     </>

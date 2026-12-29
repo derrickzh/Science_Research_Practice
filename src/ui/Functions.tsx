@@ -1,15 +1,15 @@
-// The steps about what each structure does: flashcards, function quiz and match.
+// The steps about what each structure does: flashcards, function quiz, match, and the last step, which joins name and function.
 import { useCallback, useEffect, useReducer, useState } from 'react';
 import { alsoKnown, CARDS, poolFor, spareFor, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import type { Mode, Part, Unit } from '../data/types';
-import { ask, deckStep, matchStep, pickPairs, quizStep, startDeck, startMatch, startQuiz, type DeckAction, type MatchAction, type QuizAction } from '../logic/functions';
+import { ask, bothStep, deckStep, matchStep, pickPairs, quizStep, startBoth, startDeck, startMatch, startQuiz, type DeckAction, type MatchAction, type Question, type QuizAction } from '../logic/functions';
 import { pickRound } from '../logic/rounds';
 import { homeDir, homeMeshes, plainLook, practiceLook } from '../scene/looks';
 import { partView } from '../scene/stage';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, Icon } from './bits';
-import { Aside, End, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving } from './round';
+import { Aside, End, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
 
 interface RoundProps { data: Data; unit: Unit; parts: Part[]; ready: boolean; again: (parts?: Part[]) => void }
 
@@ -22,7 +22,7 @@ export function FunctionRound({ data, unit, mode, focus }: { data: Data; unit: U
     const round = pickRound(pool, stats, mode); return lead.length ? [...lead, ...round.filter((p) => p !== lead[0])].slice(0, Math.max(7, round.length)) : round;
   }, [data, unit, level, mode, first]);
   const [round, setRound] = useState(() => ({ n: 0, parts: pick() }));
-  const Kind = mode === 'cards' ? Flashcards : mode === 'quiz' ? QuizRound : MatchRound;
+  const Kind = mode === 'cards' ? Flashcards : mode === 'quiz' ? QuizRound : mode === 'both' ? BothRound : MatchRound;
   return <Kind key={round.n} data={data} unit={unit} parts={round.parts} ready={ready} again={(parts) => setRound({ n: round.n + 1, parts: pick(parts) })} />;
 }
 
@@ -72,17 +72,7 @@ function QuizRound({ data, unit, parts, ready, again }: RoundProps) {
   const [s, send] = useReducer((q: ReturnType<typeof startQuiz>, a: QuizAction) => quizStep(q, a, data.judge), null, () => { const pool = poolFor(data, unit, level, 'quiz'), spare = spareFor(data, unit, level), { stats } = useStore.getState(); return startQuiz(parts.map((p) => ask(p, pool, CARDS, stats, Math.random, spare))); });
   const clock = useClock(s.done), q = s.questions[s.at]!, open = s.picked === null && !s.revealed, before = s.at > 0 ? s.parts[s.at - 1]! : null, { read } = clock;
   useRoundStage(); useSaving(s, unit); useLit(q.kind === 'what' || !open || s.lit ? q.part : null, data, unit, ready, s.done);
-  useEffect(() => {
-    if (s.done || q.kind === 'write') return;
-    const key = (e: KeyboardEvent) => {
-      if (onButton(e) || e.metaKey || e.ctrlKey || e.altKey) return;
-      const option = q.options[Number(e.key) - 1];
-      if (option && open) { e.preventDefault(); send({ do: 'pick', partId: option.id, ms: read() }); }
-      if (e.key === 'Enter' && !open) { e.preventDefault(); send({ do: 'next', ms: read() }); }
-      if (e.key === 'Tab' && !e.shiftKey && open && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); send({ do: 'reveal' }); }
-    };
-    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
-  }, [s.done, q, open, read]);
+  useOptionKeys(!s.done && q.kind !== 'write', q, open, send, read);
   if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
   const idle = !open ? 'Here is the answer.' : q.kind === 'what' ? 'What does this structure do?' : 'Which structure is this about?';
   return (
@@ -92,15 +82,10 @@ function QuizRound({ data, unit, parts, ready, again }: RoundProps) {
         <div className="ask">
           <Message s={s} idle={idle} />
           <p className={q.kind === 'what' ? 'letters find' : 'clue'}>{q.kind === 'what' ? q.part.name : q.clue.text}</p>
-          {q.kind === 'write' ? <WriteBox key={s.at} s={s} send={send} read={read} /> : (
-            <div className="options">
-              {q.options.map((p, i) => {
-                const mark = open ? '' : p.id === q.part.id ? 'yes' : p.id === s.picked ? 'no' : 'rest';
-                return <button key={p.id} type="button" className={`option ${mark}`} disabled={!open} onClick={(e) => { e.currentTarget.blur(); send({ do: 'pick', partId: p.id, ms: read() }); }}>{mark === 'yes' ? <Icon name="check" /> : mark === 'no' ? <Icon name="cross" /> : <kbd>{i + 1}</kbd>}<span>{q.kind === 'what' ? CARDS[p.id]!.clues!.role.text : p.name}</span></button>;
-              })}
-            </div>
+          {q.kind === 'write' ? <WriteBox key={s.at} s={s} part={q.part} label="Name of the structure" send={send} read={read} /> : (
+            <Options q={q} picked={s.picked} open={open} pick={(partId) => send({ do: 'pick', partId, ms: read() })} />
           )}
-          {q.kind !== 'write' && <div className="entry">{open ? <Button onClick={(e) => { e.currentTarget.blur(); send({ do: 'reveal' }); }}>Show answer<kbd>Tab</kbd></Button> : <Button kind="main" autoFocus onClick={() => send({ do: 'next', ms: read() })}>Next<kbd>Enter</kbd></Button>}</div>}
+          {q.kind !== 'write' && <OpenOrNext open={open} send={send} read={read} />}
         </div>
         {before && <Aside title="Last answer"><Snapshot part={before} unit={unit} ready={ready} label={`Where the ${before.name} is`} /><p>{before.name}</p></Aside>}
       </section>
@@ -109,8 +94,9 @@ function QuizRound({ data, unit, parts, ready, again }: RoundProps) {
   );
 }
 
-function WriteBox({ s, send, read }: { s: ReturnType<typeof startQuiz>; send: (a: QuizAction) => void; read: () => number }) {
-  const ref = useKeepFocus(s.at), { name } = s.questions[s.at]!.part;
+interface Asking { send: (a: QuizAction) => void; read: () => number }
+function WriteBox({ s, part, label, send, read }: Asking & { s: { at: number; text: string; revealed: boolean; nudge: number }; part: Part; label: string }) {
+  const ref = useKeepFocus(s.at), { name } = part;
   const key = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') { e.preventDefault(); send({ do: 'submit', ms: read() }); }
     else if (e.key === 'Tab' && !e.shiftKey && !s.revealed) { e.preventDefault(); send({ do: 'reveal' }); }
@@ -120,10 +106,62 @@ function WriteBox({ s, send, read }: { s: ReturnType<typeof startQuiz>; send: (a
     <>
       {s.revealed && <p className="letters find">{name}</p>}
       <div className="entry">
-        <input key={s.nudge} className={s.nudge ? 'shake' : ''} ref={ref} autoFocus {...plainInput} aria-label="Name of the structure" placeholder="Type the name" value={s.text} onChange={(e) => send({ do: 'text', text: e.target.value, ms: read() })} onKeyDown={key} />
+        <input key={s.nudge} className={s.nudge ? 'shake' : ''} ref={ref} autoFocus {...plainInput} aria-label={label} placeholder="Type the name" value={s.text} onChange={(e) => send({ do: 'text', text: e.target.value, ms: read() })} onKeyDown={key} />
         <Button kind="main" onClick={back(() => send({ do: 'submit', ms: read() }))}>{s.revealed && !s.text ? 'Next' : 'Check'}<kbd>Enter</kbd></Button>
         <Button disabled={s.revealed} onClick={back(() => send({ do: 'reveal' }))}>Show answer<kbd>Tab</kbd></Button>
       </div>
+    </>
+  );
+}
+
+/** Number keys choose, Tab shows the answer, Enter goes on. */
+function useOptionKeys(on: boolean, q: Question, open: boolean, send: Asking['send'], read: Asking['read']) {
+  useEffect(() => {
+    if (!on) return;
+    const key = (e: KeyboardEvent) => {
+      if (onButton(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+      const option = q.options[Number(e.key) - 1];
+      if (option && open) { e.preventDefault(); send({ do: 'pick', partId: option.id, ms: read() }); }
+      if (e.key === 'Enter' && !open) { e.preventDefault(); send({ do: 'next', ms: read() }); }
+      if (e.key === 'Tab' && !e.shiftKey && open && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); send({ do: 'reveal' }); }
+    };
+    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+  }, [on, q, open, send, read]);
+}
+function Options({ q, picked, open, pick }: { q: Question; picked: string | null; open: boolean; pick: (partId: string) => void }) {
+  return (
+    <div className="options">
+      {q.options.map((p, i) => {
+        const mark = open ? '' : p.id === q.part.id ? 'yes' : p.id === picked ? 'no' : 'rest';
+        return <button key={p.id} type="button" className={`option ${mark}`} disabled={!open} onClick={(e) => { e.currentTarget.blur(); pick(p.id); }}>{mark === 'yes' ? <Icon name="check" /> : mark === 'no' ? <Icon name="cross" /> : <kbd>{i + 1}</kbd>}<span>{q.kind === 'what' ? CARDS[p.id]!.clues!.role.text : p.name}</span></button>;
+      })}
+    </div>
+  );
+}
+const OpenOrNext = ({ open, send, read }: Asking & { open: boolean }) => <div className="entry">{open ? <Button onClick={(e) => { e.currentTarget.blur(); send({ do: 'reveal' }); }}>Show answer<kbd>Tab</kbd></Button> : <Button kind="main" autoFocus onClick={() => send({ do: 'next', ms: read() })}>Next<kbd>Enter</kbd></Button>}</div>;
+
+// ---------- put it together ----------
+function BothRound({ data, unit, parts, ready, again }: RoundProps) {
+  const level = useStore((q) => q.settings.level);
+  const [s, send] = useReducer((q: ReturnType<typeof startBoth>, a: QuizAction) => bothStep(q, a, data.judge), null, () => { const pool = poolFor(data, unit, level, 'both'), spare = spareFor(data, unit, level); return startBoth(parts.map((p) => ask(p, pool, CARDS, {}, Math.random, spare, 'what'))); });
+  const clock = useClock(s.done), q = s.questions[s.at]!, name = s.half === 'name', open = s.picked === null && !s.revealed, { read } = clock;
+  useRoundStage(); useSaving(s, unit); useLit(q.part, data, unit, ready, s.done); useOptionKeys(!s.done && !name, q, open, send, read);
+  if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
+  return (
+    <>
+      <RoundTop s={s} clock={clock} />
+      <section className="answer quiz both" aria-label="Your answer">
+        <div className="ask">
+          <Message s={s} idle={name ? (s.revealed ? 'Type it once to fix it in memory, or press Enter to go on.' : 'What is the lit structure called?') : open ? 'Now its function.' : 'Here is the answer.'} />
+          {name ? <WriteBox key={s.at} s={s} part={q.part} label="Name of the lit structure" send={send} read={read} /> : <>
+            <p className="letters find">{q.part.name}<small>What does it do?</small></p>
+            <Options q={q} picked={s.picked} open={open} pick={(partId) => send({ do: 'pick', partId, ms: read() })} />
+            <OpenOrNext open={open} send={send} read={read} />
+          </>}
+        </div>
+        <Where part={q.part} data={data} unit={unit} ready={ready} />
+      </section>
+      <div className="over"><Facing /></div>
     </>
   );
 }

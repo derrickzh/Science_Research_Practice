@@ -32,6 +32,7 @@ export const question = (page: Page) => page.locator('.track').getAttribute('ari
 export const spot = (page: Page, part: Part) => page.evaluate((meshes) => {
   const r = document.querySelector('.view canvas')!.getBoundingClientRect();
   for (const step of [16, 5]) for (let y = r.top + step; y < r.bottom; y += step) for (let x = r.left + step; x < r.right; x += step) { const id = window.lab.stage.pick(x, y); if (id && meshes.includes(id) && window.lab.stage.pick(x + 1, y + 1) === id) return { x, y }; }
+  for (let y = r.top + 2; y < r.bottom; y += 3) for (let x = r.left + 2; x < r.right; x += 3) if (meshes.includes(window.lab.stage.pick(x, y) ?? '')) return { x, y }; // a thin nerve
   return null;
 }, part.meshes);
 /** Waits until the camera has come to rest: no new frames for a quarter of a second. */

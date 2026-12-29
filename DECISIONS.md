@@ -24,9 +24,13 @@
 
 You were getting names right from their first letters, without knowing the structure. So no step shows a letter of a name any more, or how many words or letters it has.
 
-**Learn it replaces Fill it in.** A new part is shown with its name, place and function. It is asked again after other parts have come in between, with only the lit place, its function and an empty box. The order cannot be guessed. A miss shows the answer, and the part comes back later in the round. Three misses leave it for another round. Rounds have seven parts, because each part takes two turns.
+**Learn it replaces Fill it in.** A new part is shown with its name and place. It is asked again after other parts have come in between, with only the lit place and an empty box. The order cannot be guessed. A miss shows the answer, and the part comes back later in the round. Three misses leave it for another round. Rounds have seven parts, because each part takes two turns.
 
-**Test it shows only the lit structure.** The function is hidden until you answer. You asked to see the function while naming. Learn it does that, but in the test it would let you answer from the sentence alone, without looking at the model, which is the same shortcut the letters were. You can ask for it with `?`, and then the answer counts as helped. After a right answer, the function appears next to the name.
+**Test it shows only the lit structure** and an empty box.
+
+**Place and function are learned apart.** For one version, Learn it also showed what a part does, and Test it offered it as help. You found it hard to remember both at once, so the naming steps now say nothing about function. It has its own steps: Flashcards, Function quiz and Match. Progress in Learn it carries over, because those names were still typed without letters.
+
+**Put it together comes last** and joins the two, as you suggested. A part lights up, you name it with no clues, and then choose what it does from four options. It passes only when both were right the first time. The function is asked after the name, so it cannot give the name away. Nothing is locked, but the unit page suggests this step only once the others are done.
 
 **Where it sits.** Small parts are shown close up, which hides where they are. Both naming steps add a small picture of the whole brain, or the whole unit further down the body, with a ring around the part. The preview of the next part stays in Test it, except on a phone when there is no room for both.
 
@@ -60,9 +64,11 @@ You were getting names right from their first letters, without knowing the struc
 
 **Answers are taken as soon as the name is complete.** No Enter needed, except for names under five letters. The results screen ignores Enter for its first 0.9 seconds, so a habitual Enter does not skip it.
 
-**Keys.** `Tab` shows the answer in the answer box, as you asked, so `Shift+Tab` is the way out of the box by keyboard. `?` shows what the part does (Test it). In Find it, the arrow keys step through the structures and Enter picks one.
+**Keys.** `Tab` shows the answer in the answer box, as you asked, so `Shift+Tab` is the way out of the box by keyboard. In Find it, the arrow keys step through the structures and Enter picks one.
 
 **Find it shows the next name, not a picture.** A picture of the next target would give the answer away. Its view is also wider and off-center, so the target is not simply whatever is in the middle.
+
+**Thin nerves forgive a near miss.** In Find it, some nerves are only two or three pixels wide. In the nerve units a click within 5 pixels, or a tap within 12, counts as on the nerve. Elsewhere this only applies when the click hits nothing, so a neighbor is never taken for the right answer.
 
 **Amber means the active structure and nothing else.** Buttons are black or white. Right and wrong always come with an icon and words, and missed questions in the progress track have a dashed outline.
 

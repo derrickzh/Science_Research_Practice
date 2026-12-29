@@ -23,7 +23,7 @@ export function App() {
   if (!data) return <p className="empty">Loading the brain…</p>;
   // #/  ·  #/unit/<unit>  ·  #/explore/<unit>/<part>  ·  #/practice/<unit>/<step>/<part>
   const unit = data.unit.get(route[1] ?? ''), screen = unit && ['unit', 'explore', 'practice'].includes(route[0]!) ? route[0]! : 'home';
-  const mode = MODES.find((m) => m.id === route[2]) ?? MODES[0]!, Round = mode.about === 'function' ? FunctionRound : mode.id === 'learn' ? LearnRound : Practice;
+  const mode = MODES.find((m) => m.id === route[2]) ?? MODES[0]!, Round = mode.about !== 'place' ? FunctionRound : mode.id === 'learn' ? LearnRound : Practice;
   return (
     <main className="app" data-screen={screen}>
       <Viewer meshes={data.atlas.meshes} label={`3D model: ${unit?.title ?? 'the nervous system'}`} />

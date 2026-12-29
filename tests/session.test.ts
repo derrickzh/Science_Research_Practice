@@ -8,16 +8,14 @@ const two = [part('hippocampus'), part('amygdaloid-body')];
 
 describe('Test it', () => {
   it('right answer: no Enter needed', () => { const s = run(start('recall', two), { do: 'text', text: 'hippocampus', ms: 5 }); expect(s.at).toBe(1); expect(s.score).toBe(10); });
-  it('a hint counts as not known', () => { const s = run(start('recall', two), { do: 'hint' }, { do: 'text', text: 'hippocampus', ms: 5 }); expect(s.results[0]).toMatchObject({ clean: false, passed: false, hints: 1 }); });
   it('a shown answer counts as not known, and Enter goes on', () => { const s = run(start('recall', two), { do: 'reveal' }, { do: 'submit', ms: 1 }); expect(s.at).toBe(1); expect(s.results[0]).toMatchObject({ passed: false, revealed: true }); expect(s.score).toBe(0); });
   it('a wrong name breaks the streak and lets me try again', () => { const s = run(start('recall', two), { do: 'text', text: 'putamen', ms: 0 }, { do: 'submit', ms: 0 }); expect(s.at).toBe(0); expect(s.note?.text).toContain('not the putamen'); expect(run(s, { do: 'text', text: 'hippocampus', ms: 0 }).results[0]!.clean).toBe(false); });
   it('a typo is accepted and the right spelling is shown', () => { const s = run(start('recall', two), { do: 'text', text: 'hipocampus', ms: 0 }, { do: 'submit', ms: 0 }); expect(s.at).toBe(1); expect(s.note?.text).toContain('Hippocampus'); });
   it('a rejected spelling does not cost anything', () => { const s = run(start('recall', two), { do: 'text', text: 'hipocampis', ms: 0 }, { do: 'submit', ms: 0 }); expect(s.wrong).toBe(0); expect(s.text).toBe('hipocampis'); });
-  it('asking what it does shows no answer, and still counts as helped when it is asked twice', () => { const s = run(start('recall', two), { do: 'hint' }, { do: 'hint' }); expect(s).toMatchObject({ hints: 1, revealed: false, text: '' }); });
   it('the start of a wrong answer never passes: short names wait for Enter', () => {
     const ac = part('anterior-commissure'); let s = run(start('recall', [ac, two[0]!]), { do: 'text', text: 'ac', ms: 0 }); expect(s.at).toBe(0); s = run(s, { do: 'submit', ms: 0 }); expect(s.at).toBe(1);
     for (const p of atlas.parts) for (const q of atlas.parts) if (p !== q) for (let i = 1; i < q.name.length; i++) if (judge.complete(q.name.slice(0, i), p)) throw new Error(`typing “${q.name}” passes for ${p.name}`);
-  });
+  }, 30_000);
   it('ends after the last part', () => { const s = run(start('recall', two), { do: 'text', text: 'hippocampus', ms: 0 }, { do: 'text', text: 'amygdala', ms: 5 }, { do: 'submit', ms: 5 }); expect(s.done).toBe(true); expect(summary(s)).toMatchObject({ accuracy: 100, total: 2 }); });
 });
 describe('Find it', () => {

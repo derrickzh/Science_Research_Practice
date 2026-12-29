@@ -179,6 +179,13 @@ export class Stage {
   private solid() { return [...this.entries.values()].filter((e) => e.paint && e.paint.kind !== 'ghost').map((e) => { const g = e.mesh.geometry; g.boundsTree ??= new MeshBVH(g); return e.mesh; }); }
   private cast(x: number, y: number) { this.ray.setFromCamera(new THREE.Vector2(x, y), this.camera); return this.ray.intersectObjects(this.solid(), false)[0]; }
   /** Mesh under a point given in client pixels. Faded structures let the click through. */
+  /** Like pick, but forgives a near miss of `slack` pixels, because a nerve can be thinner than a fingertip. Structures in `wanted` win over what is beside them. */
+  pickNear(x: number, y: number, slack: number, wanted: string[] = []): string | null {
+    const hit = this.pick(x, y); if (hit && (!wanted.length || wanted.includes(hit))) return hit;
+    let near: string | null = null;
+    for (let r = slack / 4; r <= slack; r += slack / 4) for (let k = 0; k < 16; k++) { const id = this.pick(x + r * Math.cos((k * Math.PI) / 8), y + r * Math.sin((k * Math.PI) / 8)); if (id && wanted.includes(id)) return id; near ??= id; }
+    return hit ?? near;
+  }
   pick(clientX: number, clientY: number): string | null {
     const r = this.gl.domElement.getBoundingClientRect(); this.scene.updateMatrixWorld();
     return this.cast(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1)?.object.name ?? null;

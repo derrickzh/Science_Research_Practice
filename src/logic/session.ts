@@ -8,7 +8,6 @@ export type Note =
 export interface Session {
   mode: Mode; parts: Part[]; at: number;
   text: string;         // what is typed so far
-  hints: number; // 1 once I asked what it does (Test it)
   wrong: number; revealed: boolean;
   clicked: string | null; // the wrong structure that was clicked (Find it)
   note: Note | null; nudge: number; // nudge changes on every mistake, to replay the shake
@@ -17,20 +16,20 @@ export interface Session {
 export type Action =
   | { do: 'text'; text: string; ms: number }
   | { do: 'submit'; ms: number }
-  | { do: 'hint' } | { do: 'reveal' }
+  | { do: 'reveal' }
   | { do: 'pick'; partId: string | null; name: string; right: boolean; ms: number }
   | { do: 'next'; ms: number };
 
-const fresh = () => ({ text: '', hints: 0, wrong: 0, revealed: false, clicked: null });
+const fresh = () => ({ text: '', wrong: 0, revealed: false, clicked: null });
 export const start = (mode: Mode, parts: Part[]): Session => ({ mode, parts, at: 0, ...fresh(), note: null, nudge: 0, results: [], score: 0, streak: 0, best: 0, startedMs: 0, done: parts.length === 0 });
 
 /** Points for an answer that was right the first time. Grows a little with the streak. */
 export const points = (streak: number) => 10 + Math.min(5, streak - 1);
 
 function finish(s: Session, ms: number, note: Note | null): Session {
-  const part = s.parts[s.at]!, clean = !s.revealed && s.hints === 0 && s.wrong === 0;
+  const part = s.parts[s.at]!, clean = !s.revealed && s.wrong === 0;
   const streak = clean ? s.streak + 1 : 0;
-  const result: Result = { partId: part.id, passed: clean, clean, hints: s.hints, revealed: s.revealed, wrong: s.wrong, ms: Math.max(0, ms - s.startedMs) };
+  const result: Result = { partId: part.id, passed: clean, clean, hints: 0, revealed: s.revealed, wrong: s.wrong, ms: Math.max(0, ms - s.startedMs) };
   const earned = clean ? points(streak) : s.revealed || s.clicked ? 0 : 5;
   const at = s.at + 1, done = at >= s.parts.length;
   return { ...s, ...fresh(), at: done ? s.at : at, done, results: [...s.results, result], score: s.score + earned, streak, best: Math.max(s.best, streak), startedMs: ms, note };
@@ -58,7 +57,6 @@ export function step(s: Session, a: Action, judge: Judge): Session {
       if (v.kind === 'other') return { ...miss(s, `This is not the ${lower(v.part.name)}. Try again.`), text: '' };
       return { ...miss(s, 'Not that one. Try again, or show the answer.'), text: '' };
     }
-    case 'hint': return s.mode === 'recall' && !s.revealed ? { ...s, hints: 1, note: s.note?.tone === 'right' ? null : s.note } : s;
     case 'reveal':
       return s.revealed || s.clicked !== null ? s : { ...s, revealed: true, streak: 0, text: '', note: null };
     case 'pick':

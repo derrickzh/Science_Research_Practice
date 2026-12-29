@@ -1,6 +1,6 @@
-// Learn it: see where a part is and what it does, then name it from the lit place, with no letters to go by.
+// Learn it: see where a part is and what shape it has, then name it from the lit place, with no letters to go by. What it does has its own steps.
 import { useCallback, useEffect, useReducer, useState } from 'react';
-import { alsoKnown, CARDS, functionOf, poolFor, type Data } from '../data/atlas';
+import { alsoKnown, poolFor, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import type { Part, Unit } from '../data/types';
 import { learnStep, startLearn, TRIES, type Learn, type LearnAction } from '../logic/learn';
@@ -9,7 +9,7 @@ import { practiceLook } from '../scene/looks';
 import { partView } from '../scene/stage';
 import { useFiles } from '../scene/Viewer';
 import { Button, Facing } from './bits';
-import { Does, End, Message, plainInput, RoundTop, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
+import { End, Message, plainInput, RoundTop, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
 
 export function LearnRound({ data, unit, focus }: { data: Data; unit: Unit; focus: string | null }) {
   const level = useStore((s) => s.settings.level), ready = useFiles(unit.files), first = focus ? data.part.get(focus) : undefined;
@@ -29,7 +29,7 @@ function Round({ data, unit, parts, ready, again }: { data: Data; unit: Unit; pa
   useEffect(() => { if (stage && ready && !s.done) stage.view(partView(part.camera), turn > 1); }, [stage, ready, part, turn, s.done]);
   if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
 
-  const card = CARDS[part.id], also = alsoKnown(part), about = functionOf(part), told = meet || shown, full = card?.verified ? card : null;
+  const also = alsoKnown(part), told = meet || shown;
   const key = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') { e.preventDefault(); send({ do: 'submit', ms: clock.read() }); }
     else if (e.key === 'Tab' && !e.shiftKey && !told) { e.preventDefault(); send({ do: 'reveal' }); }
@@ -42,8 +42,6 @@ function Round({ data, unit, parts, ready, again }: { data: Data; unit: Unit; pa
         <div className="ask">
           <Message s={s} idle={meet ? 'New. Look at where it sits and what shape it has.' : shown ? (!s.extra && (s.misses[part.id] ?? 0) >= TRIES ? 'This one is left for another round.' : 'This one comes back later in the round.') : 'What is the lit structure called?'} />
           {told && <p className="letters find">{part.name}{also.length > 0 && <small>Also called {also.join(' or ')}</small>}</p>}
-          {told && full && <p className="about">{full.what}</p>}
-          {about ? <Does text={about} /> : told && full ? <Does text={full.does} /> : null}
           <div className="entry">
             <input key={s.nudge} className={s.nudge ? 'shake' : ''} ref={ref} autoFocus {...plainInput} aria-label={told ? `Type ${part.name}, or press Enter to go on` : 'Name of the lit structure'} placeholder={told ? 'Type it once, if you like' : 'Type the name'} value={s.text} onChange={(e) => send({ do: 'text', text: e.target.value, ms: clock.read() })} onKeyDown={key} />
             <Button kind="main" onClick={back(() => send({ do: 'submit', ms: clock.read() }))}>{told && !s.text ? 'Next' : 'Check'}<kbd>Enter</kbd></Button>

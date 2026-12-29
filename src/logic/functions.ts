@@ -1,4 +1,4 @@
-// Learning what each structure does: flashcards, function quiz and match. Pure state machines, like session.ts.
+// Learning what each structure does: flashcards, function quiz, match, and the step that joins name and function. Pure state machines, like session.ts.
 import type { Card, Clue, Part } from '../data/types';
 import type { Judge } from './answers';
 import { shuffle, type Stats } from './rounds';
@@ -36,9 +36,9 @@ export interface Quiz extends Base { mode: 'quiz'; questions: Question[]; picked
 export type QuizAction = { do: 'pick'; partId: string; ms: number } | { do: 'text'; text: string; ms: number } | { do: 'submit'; ms: number } | { do: 'reveal' } | { do: 'next'; ms: number };
 
 /** Choosing comes first. Once a structure has been answered right, it moves on to harder kinds, up to typing the name from memory. A small pool borrows wrong options from `spare`. */
-export function ask(part: Part, pool: Part[], cards: Cards, stats: Stats, random = Math.random, spare: Part[] = []): Question {
+export function ask(part: Part, pool: Part[], cards: Cards, stats: Stats, random = Math.random, spare: Part[] = [], only?: Kind): Question {
   const passed = stats[part.id]?.quiz?.passed ?? 0, { role, harm } = cards[part.id]!.clues!, coin = random() < 0.5;
-  const kind: Kind = passed === 0 ? (coin ? 'what' : 'which') : passed === 1 ? (coin ? 'which' : 'write') : 'write';
+  const kind: Kind = only ?? (passed === 0 ? (coin ? 'what' : 'which') : passed === 1 ? (coin ? 'which' : 'write') : 'write');
   const clue = kind !== 'what' && passed > 0 && harm && random() < 0.5 ? harm : role;
   if (kind === 'write') return { part, kind, clue, options: [] };
   const fair = (list: Part[]) => shuffle(list.filter((p) => p.id !== part.id && !clue.fits.includes(p.id) && !(kind === 'what' && alike(cards, part.id, p.id))), random), others = [...fair(pool), ...fair(spare)], picked: Part[] = [];
@@ -97,4 +97,38 @@ export function matchStep(s: Match, a: MatchAction): Match {
   const part = s.parts.find((p) => p.id === name)!;
   if (name !== fn) return { ...next, name: null, fn: null, missed: [...new Set([...s.missed, name, fn])], streak: 0, nudge: s.nudge + 1, note: wrongNote(`Not a pair. That is not what the ${lower(part.name)} does.`) };
   return { ...record(next, part, !s.missed.includes(name), a.ms), name: null, fn: null, gone: [...s.gone, name], note: right(part.name) };
+}
+
+// ---------- put it together ----------
+/** Two halves per structure: name it from the lit place, then choose what it does. It passes only when both were right the first time. */
+export interface Both extends Base { mode: 'both'; questions: Question[]; half: 'name' | 'does'; helped: boolean; wrong: number; text: string; revealed: boolean; picked: string | null } // revealed: the answer to this half is on screen; helped: an answer was shown in either half
+export const startBoth = (questions: Question[]): Both => ({ ...base(questions.map((q) => q.part)), mode: 'both', questions, half: 'name', helped: false, wrong: 0, text: '', revealed: false, picked: null });
+export function bothStep(s: Both, a: QuizAction, judge: Judge): Both {
+  if (s.done) return s;
+  const q = s.questions[s.at]!, name = s.half === 'name', open = s.picked === null && !s.revealed;
+  const onward = (note: Note | null): Both => ({ ...s, half: 'does', text: '', revealed: false, note });
+  const go = (ms: number, note: Note | null): Both => ({ ...record(s, q.part, !s.helped && s.wrong === 0, ms, { revealed: s.helped, wrong: s.wrong }), half: 'name', helped: false, wrong: 0, text: '', revealed: false, picked: null, note });
+  const slip = (text: string): Both => ({ ...s, text: '', wrong: s.wrong + 1, streak: 0, nudge: s.nudge + 1, note: wrongNote(text) });
+  switch (a.do) {
+    case 'text':
+      if (!name) return s;
+      if (judge.complete(a.text, q.part)) return onward(s.revealed ? null : right('Right. Now its function.'));
+      return { ...s, text: a.text, note: s.note?.tone === 'right' || !a.text ? s.note : null };
+    case 'submit': {
+      if (!name) return s;
+      if (!s.text.trim()) return s.revealed ? onward(null) : s;
+      const v = judge.judge(s.text, q.part);
+      if (v.kind === 'right') return onward(right(v.typo ? `Right, but it is spelled ${v.spelling}.` : 'Right. Now its function.'));
+      if (s.revealed) return { ...s, nudge: s.nudge + 1 };
+      if (v.kind === 'near') return { ...s, nudge: s.nudge + 1, note: { tone: 'info', text: 'Nearly. Check the spelling.' } };
+      return slip(v.kind === 'other' ? `This is not the ${lower(v.part.name)}. Try again.` : 'Not that one. Try again, or show the answer.');
+    }
+    case 'pick': {
+      if (name || !open) return s;
+      const other = q.options.find((p) => p.id === a.partId); if (!other) return s;
+      return other === q.part ? go(a.ms, right(q.part.name)) : { ...slip(`That is what the ${lower(other.name)} does.`), picked: other.id };
+    }
+    case 'reveal': return open ? { ...s, revealed: true, helped: true, streak: 0, text: '', note: null } : s;
+    case 'next': return name || open ? s : go(a.ms, null);
+  }
 }
