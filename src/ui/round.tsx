@@ -12,7 +12,7 @@ import { Button, clockText, Facing, go, Icon, TopControls } from './bits';
 import { play } from './sound';
 
 const now = () => Date.now();
-const ANSWERS: Record<Mode, string> = { learn: 'named first time', cards: 'marked as known', find: 'found first time', quiz: 'right first time', recall: 'named from memory', match: 'paired first time', both: 'named and explained first time' };
+const ANSWERS: Record<Mode, string> = { learn: 'named without a miss', cards: 'marked as known', find: 'found first time', quiz: 'right first time', recall: 'named from memory', match: 'paired first time', both: 'named and explained first time' };
 
 /** Time spent on this round. It stops after 60 seconds without input, and while the page is hidden. */
 export function useClock(stopped: boolean) {

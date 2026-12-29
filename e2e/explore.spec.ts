@@ -20,7 +20,8 @@ test('click selects without moving the camera, double-click goes closer, drag tu
   const at = (await spot(page, part('putamen')))!; await page.mouse.click(at.x, at.y); await expect(page.locator('.card h2')).toHaveText('Putamen'); expect(await eye()).toEqual(before);
   await page.mouse.dblclick(at.x, at.y); await expect.poll(eye).not.toEqual(before); await still(page); const after = await eye();
   await page.mouse.move(500, 400); await page.mouse.down(); await page.mouse.move(600, 420, { steps: 4 }); await page.mouse.up(); expect(await eye()).not.toEqual(after);
-  await page.getByRole('button', { name: 'Practice this' }).click(); await expect(page.getByLabel(/^Type Putamen, or press Enter/)).toBeFocused();
+  await page.getByRole('button', { name: 'Practice this' }).click(); await expect(page.getByLabel('Name of the lit structure')).toBeFocused(); await ready(page);
+  for (let i = 0; i < 2; i++) { expect((await lit(page)).id).not.toBe('putamen'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); } expect((await lit(page)).id).toBe('putamen'); // its card was just open, so two others come first
 });
 
 test('the card shows its sources, and no unverified tag when it is verified', async ({ page }) => {

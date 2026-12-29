@@ -24,7 +24,7 @@
 
 You were getting names right from their first letters, without knowing the structure. So no step shows a letter of a name any more, or how many words or letters it has.
 
-**Learn it replaces Fill it in.** A new part is shown with its name and place. It is asked again after other parts have come in between, with only the lit place and an empty box. The order cannot be guessed. A miss shows the answer, and the part comes back later in the round. Three misses leave it for another round. Rounds have seven parts, because each part takes two turns.
+**Learn it replaces Fill it in.** Every part starts lit with an empty box, new ones too, so you always try before you see a name. For a new part that first guess is free: a miss shows the name and costs nothing, and the part is asked again after others have come in between. If you can already name it, it passes at once. The order cannot be guessed. A miss shows the answer, and the part comes back later in the round. Three misses leave it for another round. Rounds have seven parts, because a part you do not know takes two turns.
 
 **Test it shows only the lit structure** and an empty box.
 

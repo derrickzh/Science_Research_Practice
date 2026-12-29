@@ -25,7 +25,7 @@ export const LEVELS: { id: Level; name: string; hint: string }[] = [
   { id: 3, name: 'Advanced', hint: 'med school' },
 ];
 export const MODES: { id: Mode; name: string; line: string; about: 'place' | 'function' | 'both' }[] = [
-  { id: 'learn', name: 'Learn it', about: 'place', line: 'See each part, then name it.' },
+  { id: 'learn', name: 'Learn it', about: 'place', line: 'Name each part, learn what you miss.' },
   { id: 'cards', name: 'Flashcards', about: 'function', line: 'Learn what each part does.' },
   { id: 'find', name: 'Find it', about: 'place', line: 'You get a name. Click the structure.' },
   { id: 'quiz', name: 'Function quiz', about: 'function', line: 'Choose the answer, later type it.' },

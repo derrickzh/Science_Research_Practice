@@ -16,16 +16,21 @@ async function noGiveaway(page: Page, part: Part) {
 test('Learn it: a full round with the keyboard only, one miss, saved after a reload', async ({ page }) => {
   await page.goto('/#/unit/deep-limbic'); await ready(page);
   await page.getByRole('button', { name: 'Start Learn it' }).focus(); await page.keyboard.press('Enter');
-  const met: string[] = [], asked: string[] = []; let missed = '';
+  const met: string[] = [], asked: string[] = [], seen = new Set<string>(); let missed = '', known = '';
   for (let turn = 0; !(await page.locator('.end').count()); turn++) {
     expect(turn).toBeLessThan(30); const part = await lit(page); await expect(box(page)).toBeFocused();
-    if (await page.locator('.answer .letters').count()) { expect(met).not.toContain(part.id); met.push(part.id); await expect(page.locator('.answer .letters')).toContainText(part.name); await noFunction(page, part); await page.keyboard.press('Enter'); continue; }
-    expect(met).toContain(part.id); expect(asked.at(-1)).not.toBe(part.id); 
-    await noFunction(page, part); asked.push(part.id);
+    await noGiveaway(page, part); await noFunction(page, part); // a new part is asked before its name is shown
+    if (!met.includes(part.id)) {
+      met.push(part.id); if (met.length === 1) { known = part.id; await page.keyboard.type(part.name); await page.waitForTimeout(60); if (await box(page).inputValue()) await page.keyboard.press('Enter'); await expect(page.locator('.track')).toHaveAttribute('aria-label', 'Named 1 of 7'); continue; }
+      if (met.length === 2) { await page.keyboard.type('zebra'); await page.keyboard.press('Enter'); await expect(page.getByRole('status')).toContainText('Not that one'); } else await page.keyboard.press('Tab');
+      await expect(page.locator('.answer .letters')).toContainText(part.name); await noFunction(page, part); await page.keyboard.press('Enter'); await expect(page.locator('.answer .letters')).toHaveCount(0); continue;
+    }
+    expect(asked.at(-1)).not.toBe(part.id); if (part.id !== known) seen.add(part.id);
+    asked.push(part.id);
     if (!missed) { missed = part.name; await page.keyboard.press('Tab'); await expect(page.locator('.answer .letters')).toContainText(part.name); await page.keyboard.press('Enter'); await expect(page.locator('.answer .letters', { hasText: part.name })).toHaveCount(0); continue; }
     const before = await panel(page); await page.keyboard.type(part.name); await page.waitForTimeout(60); if ((await box(page).count()) && (await box(page).inputValue())) await page.keyboard.press('Enter'); await expect.poll(() => page.locator('main').innerText()).not.toContain(before);
   }
-  expect(met).toHaveLength(7); await expect(page.getByRole('heading', { name: '6 of 7 named first time' })).toBeVisible(); await expect(page.locator('.missed li')).toHaveText([missed]);
+  expect(met).toHaveLength(7); expect(seen.size).toBe(6); await expect(page.getByRole('heading', { name: '6 of 7 named without a miss' })).toBeVisible(); await expect(page.locator('.missed li')).toHaveText([missed]);
   await page.goto('/#/unit/deep-limbic'); await page.reload(); await expect(page.getByRole('progressbar', { name: 'Learn it progress' })).toHaveAttribute('aria-valuenow', '7');
 });
 
@@ -78,7 +83,7 @@ for (const [name, width, height] of [['laptop', 1280, 720], ['phone', 390, 780]]
     for (const el of await page.locator('.answer :is(input, button, .letters)').all()) { const b = (await el.boundingBox())!; expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(width); expect(b.y + b.height).toBeLessThanOrEqual(height); }
     expect((await page.locator('.view canvas').first().boundingBox())!.height).toBeGreaterThan(height * 0.4);
   }
-  await page.goto('/#/practice/deep-limbic/learn/pineal-gland'); await ready(page); const small = page.getByRole('img', { name: 'Where the lit structure sits' }); await expect(small).toBeVisible();
+  await page.goto('/#/practice/deep-limbic/learn/pineal-gland'); await ready(page); for (let i = 0; i < 2; i++) { await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); } expect((await lit(page)).id).toBe('pineal-gland'); const small = page.getByRole('img', { name: 'Where the lit structure sits' }); await expect(small).toBeVisible();
   const amber = () => small.evaluate((c: HTMLCanvasElement) => { const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height); let n = 0; for (let i = 0; i < data.length; i += 4) if (data[i]! > 200 && data[i + 1]! > 110 && data[i + 2]! < 110) n++; return n; });
   await expect.poll(amber).toBeGreaterThan(200);
 });
