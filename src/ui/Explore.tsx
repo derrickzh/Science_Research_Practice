@@ -2,8 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { alsoKnown, CARDS, partsOf, placeIn, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import { LEVELS, MODES, type LayerId, type Part, type Unit } from '../data/types';
-import { exploreLook, filesFor, homeDir, homeMeshes, LAYERS, layersFor, legend, partOfMesh, type Layers, type Strength } from '../scene/looks';
-import { partView } from '../scene/stage';
+import { exploreLook, filesFor, homeDir, homeMeshes, type Layers, LAYERS, layersFor, legend, mainView, partOfMesh, type Strength } from '../scene/looks';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, go, Icon, TopControls, Wordmark } from './bits';
 import { Found, SearchBox, useSearch } from './search';
@@ -25,8 +24,8 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
   // Any other way of getting to a part (tree, search, link, back button) goes and looks at it.
   useEffect(() => {
     if (!stage || partId === clicked.current) return; clicked.current = null;
-    if (selected) { setFocused(true); setIsolated(null); setHidden((h) => new Set([...h].filter((m) => !selected.meshes.includes(m)))); stage.view(partView(selected.camera, 0.42)); }
-  }, [stage, partId, selected]);
+    if (selected) { setFocused(true); setIsolated(null); setHidden((h) => new Set([...h].filter((m) => !selected.meshes.includes(m)))); stage.view(mainView(selected)); }
+  }, [stage, partId, selected, own]);
   const whole = useCallback(() => stage?.fit(homeMeshes(data.atlas, unit), homeDir(unit), true, 0.84), [stage, data, unit]);
   useEffect(() => { if (own && !selected) whole(); }, [own, whole]); // eslint-disable-line react-hooks/exhaustive-deps
   // Turning on a layer that reaches far beyond the unit steps back to take it in.
@@ -41,10 +40,10 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
   }, [stage, selected]);
   useEffect(() => () => stage?.inset(0, 0), [stage]);
 
-  const visit = useCallback((p: Part) => { setOpen(''); clicked.current = null; if (p.id === partId && p.unit === unit.id) { setFocused(true); stage?.view(partView(p.camera, 0.42)); } else go(`/explore/${p.unit}/${p.id}`); }, [stage, partId, unit]);
+  const visit = useCallback((p: Part) => { setOpen(''); clicked.current = null; if (p.id === partId && p.unit === unit.id) { setFocused(true); stage?.view(mainView(p)); } else go(`/explore/${p.unit}/${p.id}`); }, [stage, partId, unit]);
   const reset = useCallback(() => { setHidden(new Set()); setIsolated(null); setFocused(false); setApart(0); setPanning(false); go(here()); whole(); }, [whole, here]);
   const hide = useCallback(() => { if (selected) { setHidden((h) => new Set([...h, ...selected.meshes])); setIsolated(null); go(here()); } }, [selected, here]);
-  const isolate = useCallback(() => { if (isolated) setIsolated(null); else if (selected) { setIsolated(selected); stage?.view(partView(selected.camera, 0.42)); } }, [selected, isolated, stage]);
+  const isolate = useCallback(() => { if (isolated) setIsolated(null); else if (selected) { setIsolated(selected); stage?.view(mainView(selected)); } }, [selected, isolated, stage]);
   const setLayer = (id: LayerId, v: Strength) => { setLayers({ ...layers, [id]: v }); if (id !== unit.layer && v !== 'off' && (id === 'nerves' || id === 'cord')) setWide(id); };
 
   useEffect(() => {

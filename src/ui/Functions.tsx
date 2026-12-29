@@ -5,8 +5,7 @@ import { useStore } from '../data/store';
 import type { Mode, Part, Unit } from '../data/types';
 import { ask, bothStep, deckStep, matchStep, pickPairs, quizStep, startBoth, startDeck, startMatch, startQuiz, type DeckAction, type MatchAction, type Question, type QuizAction } from '../logic/functions';
 import { pickRound } from '../logic/rounds';
-import { homeDir, homeMeshes, plainLook, practiceLook } from '../scene/looks';
-import { partView } from '../scene/stage';
+import { homeDir, homeMeshes, mainView, plainLook, practiceLook } from '../scene/looks';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, Icon } from './bits';
 import { Aside, End, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
@@ -30,7 +29,7 @@ export function FunctionRound({ data, unit, mode, focus }: { data: Data; unit: U
 function useLit(part: Part | null, data: Data, unit: Unit, ready: boolean, stop: boolean) {
   const stage = useStage((s) => s.stage), theme = useStore((s) => s.settings.theme);
   useEffect(() => { if (stage && ready && !stop) stage.paint(part ? practiceLook(part, unit) : plainLook(unit)); }, [stage, part, unit, ready, stop, theme]);
-  useEffect(() => { if (stage && ready && !stop) { if (part) stage.view(partView(part.camera)); else stage.fit(homeMeshes(data.atlas, unit), homeDir(unit)); } }, [stage, part, data, unit, ready, stop]);
+  useEffect(() => { if (stage && ready && !stop) { if (part) stage.view(mainView(part)); else stage.fit(homeMeshes(data.atlas, unit), homeDir(unit)); } }, [stage, part, data, unit, ready, stop]);
 }
 const onButton = (e: KeyboardEvent) => e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ');
 

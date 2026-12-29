@@ -24,6 +24,7 @@ npm test                 # unit tests: answers, rounds, active time, cards
 npm run e2e              # plays full rounds in a real browser, tries every unit, and checks every part can be seen
 npm run assets:fetch     # download the source models into raw/ (about 180 MB, only needed to rebuild)
 npm run assets           # rebuild public/assets from raw/ and content/units
+npm run closeness        # after a rebuild: how close must the view go for small parts?
 npm run check:placement  # do the fitted-in parts sit inside the right structures?
 npm run check:visible    # draw every part in a real browser and count its visible pixels
 ```

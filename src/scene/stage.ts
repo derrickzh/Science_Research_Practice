@@ -11,9 +11,10 @@ CameraControls.install({ THREE });
 
 interface Entry { id: string; mesh: THREE.Mesh; pre: THREE.Mesh; center: THREE.Vector3; box: THREE.Box3; file: string; layer: string; paint: Paint | null }
 export type Look = Map<string, Paint>;
-export interface View { dir: [number, number, number]; target: [number, number, number]; radius: number; zoom?: number }
+export interface View { dir: [number, number, number]; target: [number, number, number]; radius: number; zoom?: number | [wide: number, tall: number]; alone?: boolean; secret?: boolean } // alone: frame just this, not the model around it. secret: the place is the answer, so zooming in must not lead there
 export interface Label { id: string; x: number; y: number }
 
+const zoomIn = ({ zoom = 1 }: View, aspect: number) => (typeof zoom === 'number' ? zoom : zoom[aspect < 1 ? 1 : 0]);
 const FOV = 30, BRAIN = new THREE.Vector3(0, 162.5, -0.4);
 export const SHELL = ['shell.l', 'shell.r']; // light outline of the brain
 
@@ -25,7 +26,7 @@ export class Stage {
   readonly controls: CameraControls;
   look: Look = new Map(); private hover: string[] = []; private apart = 0;
   private lights: { hemi: THREE.HemisphereLight; key: THREE.DirectionalLight };
-  private last: ((aspect: number) => View) | null = null; private middles = new Map<string, THREE.Vector3>(); private pad = { right: 0, bottom: 0 }; private moved = false;
+  private last: (() => { target: THREE.Vector3; position: THREE.Vector3 }) | null = null; private focus: View['target'] | null = null; private home = new THREE.Vector3(); private furthest = 900; private grabbed = false; private middles = new Map<string, THREE.Vector3>(); private pad = { right: 0, bottom: 0 }; private moved = false;
   private frameHooks = new Set<() => void>(); private restHooks = new Set<() => void>();
   private ray = new THREE.Raycaster();
   frames = 0; reducedMotion = false;
@@ -38,7 +39,7 @@ export class Stage {
     this.setTool('rotate');
     this.controls.touches.two = CameraControls.ACTION.TOUCH_DOLLY_TRUCK;
     for (const e of ['controlstart', 'control', 'wake', 'transitionstart', 'update'] as const) this.controls.addEventListener(e, () => this.invalidate());
-    this.controls.addEventListener('controlstart', () => { this.moved = true; });
+    this.controls.addEventListener('controlstart', () => { this.moved = this.grabbed = true; });
     this.controls.addEventListener('rest', () => this.restHooks.forEach((f) => f()));
     this.lights = { hemi: new THREE.HemisphereLight(), key: new THREE.DirectionalLight() };
     scene.add(this.lights.hemi, this.lights.key, this.lights.key.target);
@@ -125,29 +126,38 @@ export class Stage {
     this.controls.mouseButtons.left = tool === 'pan' ? A.TRUCK : A.ROTATE;
     this.controls.touches.one = tool === 'pan' ? A.TOUCH_TRUCK : A.TOUCH_ROTATE;
   }
-  private distance({ radius, zoom = 1 }: View, aspect: number) { return radius / Math.sin(THREE.MathUtils.degToRad(FOV / 2)) / zoom / Math.min(1, aspect); }
+  private distance(v: View, aspect: number) { return v.radius / Math.sin(THREE.MathUtils.degToRad(FOV / 2)) / zoomIn(v, aspect) / Math.min(1, aspect); }
   private place(v: View, aspect: number) {
     const d = new THREE.Vector3(...v.dir).normalize(); if (Math.abs(d.y) > 0.98) d.z += 0.02; // keeps "up" steady when looking straight down or up
     const target = new THREE.Vector3(...v.target);
     return { target, position: target.clone().addScaledVector(d.normalize(), this.distance(v, aspect)) };
   }
-  view(v: View, animate = true) { this.go(() => v, animate); }
-  /** Frame these meshes from one side, as large as the picture allows. They must have been loaded. */
-  fit(ids: string[], dir: View['dir'], animate = true, zoom = 0.86) { this.go((aspect) => this.around(ids, dir, aspect, zoom), animate); }
-  private around(ids: string[], dir: View['dir'], aspect: number, zoom: number): View {
-    const cam = new THREE.PerspectiveCamera(), d = new THREE.Vector3(...dir).normalize(), box = new THREE.Box3(), v = new THREE.Vector3();
-    cam.position.copy(d); cam.lookAt(0, 0, 0); const turn = cam.quaternion.clone().invert(); // measured across the line of sight, on the shapes themselves and not on their boxes
-    for (const id of ids) { const e = this.entries.get(id), pos = e?.mesh.geometry.getAttribute('position'); if (!pos) continue; for (let i = 0; i < pos.count; i += Math.max(1, Math.floor(pos.count / 300))) box.expandByPoint(v.fromBufferAttribute(pos, i).applyQuaternion(turn)); }
-    if (box.isEmpty()) return { dir, target: BRAIN.toArray(), radius: 8 };
-    const c = box.getCenter(new THREE.Vector3()), s = box.getSize(v).multiplyScalar(0.5), tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2)), far = Math.max(s.y, s.x / aspect) / tan / zoom + s.z;
-    return { dir, target: c.applyQuaternion(turn.invert()).toArray(), radius: far * Math.sin(THREE.MathUtils.degToRad(FOV / 2)) * Math.min(1, aspect) };
+  /** Look at one structure from its best side. The whole model is shown, in the middle, as long as the structure is at least `zoom` of the picture that way. A smaller one is moved closer to, but the model still fills the picture. */
+  view(v: View, animate = true) { this.go(() => this.frame(v.alone ? [] : [...this.look].filter(([, p]) => p.kind !== 'ghost').map(([id]) => id), v.dir, 0.9, v), animate, v.secret ? null : v.target); }
+  /** Frame these meshes from one side, in the middle and as large as the picture allows. They must have been loaded. */
+  fit(ids: string[], dir: View['dir'], animate = true, fill = 0.88) { this.go(() => this.frame(ids, dir, fill), animate, null); }
+  /** Back to how this was first shown. */
+  recenter() { if (this.last) this.go(this.last, true, this.focus); }
+  private frame(ids: string[], dir: View['dir'], fill: number, near?: View) {
+    const c = this.gl.domElement, w = c.clientWidth || 1, h = c.clientHeight || 1, free = { w: Math.max(80, w - this.pad.right), h: Math.max(80, h - this.pad.bottom) }; // what panels leave free
+    const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2)), ty = (tan * free.h) / h, tx = (tan * free.w) / h, d = new THREE.Vector3(...dir).normalize(); if (Math.abs(d.y) > 0.98) d.z += 0.02; d.normalize(); // keeps "up" steady when looking straight down or up
+    const cam = new THREE.PerspectiveCamera(); cam.position.copy(d); cam.lookAt(0, 0, 0); const turn = cam.quaternion.clone().invert(), back = cam.quaternion, points: THREE.Vector3[] = [], box = new THREE.Box3();
+    for (const id of ids) { const e = this.entries.get(id), pos = e?.mesh.geometry.getAttribute('position'); if (!pos) continue; for (let i = 0; i < pos.count; i += Math.max(1, Math.floor(pos.count / 200))) { const p = new THREE.Vector3().fromBufferAttribute(pos, i).applyQuaternion(turn); points.push(p); box.expandByPoint(p); } }
+    const part = near && new THREE.Vector3(...near.target).applyQuaternion(turn), close = near ? near.radius / zoomIn(near, tx / ty) / Math.min(tx, ty) : Infinity;
+    const at = (box.isEmpty() ? part ?? BRAIN.clone().applyQuaternion(turn) : box.getCenter(new THREE.Vector3())).clone(); let far = box.isEmpty() ? (near ? close : 8 / Math.min(tx, ty)) : box.getSize(new THREE.Vector3()).length();
+    const edges = () => { const e = { l: Infinity, r: -Infinity, b: Infinity, t: -Infinity }; for (const p of points) { const z = Math.max(far * 0.15, far - (p.z - at.z)), x = (p.x - at.x) / z / tx, y = (p.y - at.y) / z / ty; if (x < e.l) e.l = x; if (x > e.r) e.r = x; if (y < e.b) e.b = y; if (y > e.t) e.t = y; } return e; };
+    if (points.length) for (let i = 0; i < 8; i++) { const e = edges(); at.x += ((e.l + e.r) / 2) * far * tx; at.y += ((e.b + e.t) / 2) * far * ty; far *= Math.max(e.r - e.l, e.t - e.b) / 2 / fill; }
+    if (part && points.length && close < far - (part.z - at.z)) {
+      far = close; at.copy(part); // too small in the whole model: go closer, then slide so that no more of the picture is empty than needed
+      const slide = (lo: number, hi: number) => (hi - lo <= 1.8 ? (lo + hi) / 2 : lo > -0.9 ? lo + 0.9 : hi < 0.9 ? hi - 0.9 : 0), keep = (p: number, room: number) => Math.min(room, Math.max(-room, p));
+      const reach = near!.radius / far, most = { x: Math.max(0, Math.min(0.5, 0.85 - reach / tx)), y: Math.max(0, Math.min(0.5, 0.85 - reach / ty)) }; // the structure itself stays well inside
+      for (let i = 0; i < 4; i++) { const e = edges(); at.x += slide(e.l, e.r) * far * tx; at.y += slide(e.b, e.t) * far * ty; at.x = part.x - keep((part.x - at.x) / far / tx, most.x) * far * tx; at.y = part.y - keep((part.y - at.y) / far / ty, most.y) * far * ty; }
+    }
+    const target = at.applyQuaternion(back); return { target, position: target.clone().addScaledVector(d, far) };
   }
-  private go(last: (aspect: number) => View, animate: boolean) {
-    this.last = last; this.moved = false;
-    const c = this.gl.domElement, w = c.clientWidth || 1, h = c.clientHeight || 1, free = { w: Math.max(80, w - this.pad.right), h: Math.max(80, h - this.pad.bottom) }, aspect = this.camera.aspect;
-    // Panels leave less room than the canvas has: step back until the subject fits in what is left.
-    const v = last(aspect), { target: t, position: p } = this.place(v, aspect), size = (v.zoom ?? 1) * Math.min(1, aspect), room = 0.92 * Math.min(free.w, free.h) / h;
-    if ((this.pad.right || this.pad.bottom) && size > room) p.sub(t).multiplyScalar(size / room).add(t);
+  private go(last: NonNullable<Stage['last']>, animate: boolean, focus: View['target'] | null) {
+    this.last = last; this.moved = this.grabbed = false; this.focus = focus;
+    const { target: t, position: p } = last(); this.home = t; this.furthest = p.distanceTo(t) * 4;
     void this.controls.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, animate && !this.reducedMotion);
     if (!animate || this.reducedMotion) { this.controls.update(0); this.lightsFollow(); }
     this.invalidate();
@@ -155,7 +165,7 @@ export class Stage {
   /** Keep the subject clear of a panel that covers the right or bottom of the view (pixels). */
   inset(right: number, bottom: number) {
     const same = this.pad.right === right && this.pad.bottom === bottom; this.pad = { right, bottom }; this.applyInset();
-    if (!same && this.last && !this.moved) this.go(this.last, true);
+    if (!same && this.last && !this.moved) this.go(this.last, true, this.focus);
   }
   private applyInset() {
     const { right, bottom } = this.pad, c = this.gl.domElement, w = c.clientWidth, h = c.clientHeight;
@@ -163,9 +173,14 @@ export class Stage {
     this.invalidate();
   }
   /** After the canvas changes size: frame the same thing again, unless I have moved the camera myself. */
-  refit() { this.applyInset(); if (this.last && !this.moved) this.go(this.last, false); this.invalidate(); }
+  refit() { this.applyInset(); if (this.last && !this.moved) this.go(this.last, false, this.focus); this.invalidate(); }
   turn(azimuth: number, polar: number) { this.moved = true; void this.controls.rotate(azimuth, polar, !this.reducedMotion); this.invalidate(); }
-  zoomBy(f: number) { this.moved = true; void this.controls.dollyTo(this.controls.distance * f, !this.reducedMotion); this.invalidate(); }
+/** Steps closer or back. Closer goes toward the lit structure, back returns to the middle of the model, unless I have moved the view by hand. */
+  zoomBy(f: number) {
+    this.moved = true; const { controls } = this, t = controls.getTarget(new THREE.Vector3()), p = controls.getPosition(new THREE.Vector3()).sub(t), far = p.length(), to = Math.min(this.furthest, Math.max(0.8, far * f)), k = to / far;
+    if (!this.grabbed) { if (k < 1 && this.focus) { const c = new THREE.Vector3(...this.focus); t.sub(c).multiplyScalar(k).add(c); } else if (k > 1) t.sub(this.home).divideScalar(k).add(this.home); }
+    p.multiplyScalar(k).add(t); void controls.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, !this.reducedMotion); this.invalidate();
+  }
   /** Where the camera stands, in words. */
   facing(): string {
     const d = this.camera.position.clone().sub(this.controls.getTarget(new THREE.Vector3())).normalize(), out: string[] = [];
@@ -178,7 +193,6 @@ export class Stage {
   // ---------- pointer ----------
   private solid() { return [...this.entries.values()].filter((e) => e.paint && e.paint.kind !== 'ghost').map((e) => { const g = e.mesh.geometry; g.boundsTree ??= new MeshBVH(g); return e.mesh; }); }
   private cast(x: number, y: number) { this.ray.setFromCamera(new THREE.Vector2(x, y), this.camera); return this.ray.intersectObjects(this.solid(), false)[0]; }
-  /** Mesh under a point given in client pixels. Faded structures let the click through. */
   /** Like pick, but forgives a near miss of `slack` pixels, because a nerve can be thinner than a fingertip. Structures in `wanted` win over what is beside them. */
   pickNear(x: number, y: number, slack: number, wanted: string[] = []): string | null {
     const hit = this.pick(x, y); if (hit && (!wanted.length || wanted.includes(hit))) return hit;
@@ -186,6 +200,7 @@ export class Stage {
     for (let r = slack / 4; r <= slack; r += slack / 4) for (let k = 0; k < 16; k++) { const id = this.pick(x + r * Math.cos((k * Math.PI) / 8), y + r * Math.sin((k * Math.PI) / 8)); if (id && wanted.includes(id)) return id; near ??= id; }
     return hit ?? near;
   }
+  /** Mesh under a point given in client pixels. Faded structures let the click through. */
   pick(clientX: number, clientY: number): string | null {
     const r = this.gl.domElement.getBoundingClientRect(); this.scene.updateMatrixWorld();
     return this.cast(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1)?.object.name ?? null;

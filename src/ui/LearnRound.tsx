@@ -5,8 +5,7 @@ import { useStore } from '../data/store';
 import type { Part, Unit } from '../data/types';
 import { learnStep, startLearn, TRIES, type Learn, type LearnAction } from '../logic/learn';
 import { pickRound } from '../logic/rounds';
-import { practiceLook } from '../scene/looks';
-import { partView } from '../scene/stage';
+import { mainView, practiceLook } from '../scene/looks';
 import { useFiles } from '../scene/Viewer';
 import { Button, Facing } from './bits';
 import { End, Message, plainInput, RoundTop, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
@@ -27,7 +26,7 @@ function Round({ data, unit, parts, ready, again }: { data: Data; unit: Unit; pa
   const stage = useRoundStage(), theme = useStore((q) => q.settings.theme), clock = useClock(s.done), turn = s.seen.length, ref = useKeepFocus(turn), { part, shown } = s, isNew = s.kind === 'try';
   useSaving(s, unit);
   useEffect(() => { if (stage && ready && !s.done) stage.paint(practiceLook(part, unit)); }, [stage, ready, theme, part, unit, s.done]);
-  useEffect(() => { if (stage && ready && !s.done) stage.view(partView(part.camera), turn > 1); }, [stage, ready, part, turn, s.done]);
+  useEffect(() => { if (stage && ready && !s.done) stage.view(mainView(part), turn > 1); }, [stage, ready, part, turn, s.done]);
   if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
 
   const also = alsoKnown(part);

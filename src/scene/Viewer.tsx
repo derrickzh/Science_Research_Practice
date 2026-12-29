@@ -5,8 +5,9 @@ import * as THREE from 'three';
 import { create } from 'zustand';
 import type { MeshInfo } from '../data/types';
 import { useStore } from '../data/store';
-import { findLook, findView, frameOf, practiceLook } from './looks';
-import { partView, Stage } from './stage';
+import { Button } from '../ui/bits';
+import { findLook, findView, frameOf, mainView, practiceLook } from './looks';
+import { Stage } from './stage';
 
 export const useStage = create<{ stage: Stage | null; failed: string | null }>(() => ({ stage: null, failed: null }));
 
@@ -16,7 +17,7 @@ function Rig({ meshes }: { meshes: Record<string, MeshInfo> }) {
     const s = new Stage(gl, scene, camera as THREE.PerspectiveCamera, meshes, useStore.getState().settings.theme, invalidate);
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), set = () => { s.reducedMotion = calm.matches; }; set(); calm.addEventListener('change', set);
     useStage.setState({ stage: s });
-    if (import.meta.env.MODE !== 'production') Object.assign(window, { lab: { stage: s, partView, practiceLook, findLook, findView, frameOf } }); // for the automated checks only
+    if (import.meta.env.MODE !== 'production') Object.assign(window, { lab: { stage: s, mainView, practiceLook, findLook, findView, frameOf } }); // for the automated checks only
     return () => { calm.removeEventListener('change', set); s.dispose(); useStage.setState({ stage: null }); };
   }, [gl, scene, camera, invalidate, meshes]);
   useEffect(() => { stage?.setTheme(theme); }, [stage, theme]);
@@ -33,7 +34,20 @@ export function Viewer({ meshes, children, label }: { meshes: Record<string, Mes
         <Rig meshes={meshes} />
       </Canvas>
       {children}
+      <Zoom />
     </div>
+  );
+}
+
+/** Zoom without a wheel or two fingers. The buttons never take the cursor out of the answer box. */
+function Zoom() {
+  const stage = useStage((s) => s.stage), stay = (e: React.MouseEvent) => e.preventDefault();
+  return (
+    <span className="zoom" role="group" aria-label="Zoom" onMouseDown={stay}>
+      <Button kind="quiet" icon="plus" aria-label="Zoom in" title="Zoom in" onClick={() => stage?.zoomBy(0.75)} />
+      <Button kind="quiet" icon="minus" aria-label="Zoom out" title="Zoom out" onClick={() => stage?.zoomBy(1 / 0.75)} />
+      <Button kind="quiet" icon="center" aria-label="Center the model" title="Center the model" onClick={() => stage?.recenter()} />
+    </span>
   );
 }
 

@@ -11,6 +11,7 @@ const PATHS: Record<string, ReactNode> = {
   isolate: <path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M10 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />, label: <path d="M4 5h12v7H9l-3 3v-3H4z" />, group: <path d="M7 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM14 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 13a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />,
   layers: <path d="M10 3l7 4-7 4-7-4zM3 11l7 4 7-4" />, all: <path d="M3 10s2.5-4.5 7-4.5S17 10 17 10s-2.5 4.5-7 4.5S3 10 3 10zM10 8.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z" />,
   sound: <path d="M4 8v4h2.5L10 15V5L6.5 8zM13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.5 6.5 0 0 1 0 9" />, mute: <path d="M4 8v4h2.5L10 15V5L6.5 8zM13 8l4 4M17 8l-4 4" />, sun: <path d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.3 4.3l1 1M14.7 14.7l1 1M4.3 15.7l1-1M14.7 5.3l1-1" />,
+  plus: <path d="M10 4v12M4 10h12" />, minus: <path d="M4 10h12" />, center: <path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4M10 9.4a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2z" />,
   chevron: <path d="M7.5 5l5 5-5 5" />,
   disk: <path d="M4 4h9l3 3v9H4zM7 4v4h5V4M7 16v-4h6v4" />,
   moon: <path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" />, list: <path d="M4 5.5h12M4 10h12M4 14.5h8" />,

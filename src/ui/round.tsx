@@ -5,7 +5,7 @@ import { useStore } from '../data/store';
 import { MODES, type Mode, type Part, type Unit } from '../data/types';
 import { ActiveClock } from '../logic/clock';
 import { summary, type Finished, type Note } from '../logic/session';
-import { practiceLook, whereFrame, whereLook } from '../scene/looks';
+import { mainView, practiceLook, whereFrame, whereLook } from '../scene/looks';
 import { partView } from '../scene/stage';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, clockText, Facing, go, Icon, TopControls } from './bits';
@@ -121,7 +121,7 @@ export function End({ s, data, unit, again }: { s: Finished; data: Data; unit: U
   const t = summary(s), stage = useStage((q) => q.stage), theme = useStore((q) => q.settings.theme), [show, setShow] = useState<Part | null>(t.missed[0] ?? null);
   const after = MODES[MODES.findIndex((m) => m.id === s.mode) + 1];
   useEffect(() => { if (stage) stage.paint(practiceLook(show ?? s.parts.at(-1)!, unit)); }, [stage, show, unit, theme, s.parts]);
-  useEffect(() => { if (stage) stage.view(partView((show ?? s.parts.at(-1)!).camera, 0.5)); }, [stage, show, s.parts]);
+  useEffect(() => { if (stage) stage.view(mainView((show ?? s.parts.at(-1)!))); }, [stage, show, s.parts]);
   // The name is taken as soon as it is complete, so an Enter out of habit lands here. Let the result be seen first.
   useEffect(() => { const since = performance.now(), stop = (e: KeyboardEvent) => { if (e.key === 'Enter' && performance.now() - since < 900) { e.preventDefault(); e.stopPropagation(); } }; addEventListener('keydown', stop, true); return () => removeEventListener('keydown', stop, true); }, []);
   const about = MODES.find((m) => m.id === s.mode)!.about, best = useBest(s, unit);

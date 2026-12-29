@@ -1,8 +1,9 @@
 // Turns "what is happening" (practice, explore) into a paint for each mesh.
+import closeness from '../../content/closeness.json';
 import groups from '../../content/groups.json';
 import type { Atlas, LayerId, Part, Unit, Vec3 } from '../data/types';
 import { LAYER_TINT, type Theme } from './materials';
-import { SHELL, type Look, type View } from './stage';
+import { partView, SHELL, type Look, type View } from './stage';
 
 
 /** Target lit, everything else dim, whatever covers it faded or gone. */
@@ -45,14 +46,21 @@ const BRAIN: Frame = { at: [0, 163, -1.2], reach: 9 }, HEAD: Frame = { at: [0, 1
 export function whereFrame(part: Part, unit: Unit, parts: Part[]): Frame | null {
   if (unit.view === 'cross-section') return null; // the main view is the whole section
   const f = frameOf(parts), frame = ['brachial-plexus', 'lumbosacral-plexus', 'cord-segments'].includes(unit.id) ? { at: [0, f.at[1], f.at[2]] as Vec3, reach: f.reach } : unit.layer === 'cortex' || unit.layer === 'deep' ? BRAIN : HEAD;
-  return part.camera.radius < frame.reach * 0.4 ? frame : null;
+  return part.camera.radius < frame.reach * 0.33 ? frame : null;
 }
 export const whereLook = (part: Part, unit: Unit): Look => { const look = practiceLook(part, unit); if (unit.layer !== 'cortex') for (const id of SHELL) look.set(id, { kind: 'ghost' }); return look; };
+/** The cut face of the cord is one picture: a tract is shown on the whole of it, unless it is tiny. */
+const FACE = { target: [-0.011, 151.95, -2.469] as Vec3, radius: 0.62, zoom: 0.85, alone: true }, onFace = (part: Part) => part.unit === 'spinal-cord' && !!part.camera.hide?.length;
+const tiny = (part: Part) => onFace(part) && part.camera.radius < 0.3;
+const NEARER = closeness as unknown as Record<string, [number, number]>;
+/** The main view of a part: the whole model with the part lit, as long as the part is then big enough. Parts that need a closer look are listed in content/closeness.json, for a wide and a tall picture (npm run closeness). A 0 there means that something always gets in the way, so the part has a close-up of its own. */
+export const mainView = (part: Part): View => (onFace(part) && !tiny(part) ? { dir: part.camera.dir, ...FACE } : tiny(part) || NEARER[part.id]?.includes(0) ? { ...partView(part.camera), alone: true } : { ...partView(part.camera), zoom: NEARER[part.id] ?? 0.36 });
 /** Same side as the practice view. A large part is asked for on the whole unit, a small one in a wider picture that leans toward the middle, so the target is not simply what is in the center. */
 export function findView(part: Part, { at, reach }: Frame): View {
-  const { dir, target, radius } = part.camera; if (radius > reach * 0.25 && radius >= 1) return { dir, target: [at[0] * 0.4, at[1], at[2]], radius: reach, zoom: 1.25 }; // parts are aimed at on the left; the whole unit has two sides
+  const main = mainView(part); if (onFace(part) && !tiny(part)) return { ...main, secret: true };
+  const { dir, target, radius } = part.camera; if (!main.alone && radius > reach * 0.25 && radius >= 1) return { dir, target, radius: reach * 9, secret: true };
   const far = Math.hypot(...at.map((m, i) => m - target[i]!)), off = Math.min(far * 0.45, radius < 1 ? Math.min(radius, 0.3) : Math.max(2.8, radius * 0.6)), k = far ? off / far : 0;
-  return { dir, target: target.map((t, i) => t + (at[i]! - t) * k) as Vec3, radius: Math.max(radius < 1 ? 0.45 : 2.6, off + radius * 0.8), zoom: 0.9 };
+  return { dir, target: target.map((t, i) => t + (at[i]! - t) * k) as Vec3, radius: Math.max(radius < 1 ? 0.45 : 2.6, off + radius * 0.8), zoom: 0.9, alone: main.alone, secret: true };
 }
 
 export type Strength = 'off' | 'faint' | 'solid';

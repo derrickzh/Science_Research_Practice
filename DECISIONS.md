@@ -68,6 +68,10 @@ You were getting names right from their first letters, without knowing the struc
 
 **Find it shows the next name, not a picture.** A picture of the next target would give the answer away. Its view is also wider and off-center, so the target is not simply whatever is in the middle.
 
+**Models start in the middle.** Every screen first shows the whole model, centered in the space that panels leave free. Before, practice and the cards aimed at the lit part alone, so the rest of the model ended up to one side or cut off. A part that would be too small that way is shown closer, and the picture is then moved so that the model still fills it. How much closer is measured, not guessed: `npm run closeness` tries each part at both screen sizes and writes `content/closeness.json`. Three parts deep in the temporal lobe and the smallest cord tracts have a close-up of their own, because the wider view hides them or makes them too small.
+
+**Zoom buttons.** Plus and minus work on every model, and a third button brings back the first view. Zooming in moves toward the lit part, so it does not slip out of the picture. In Find it, it goes straight ahead, because the place is the answer. The buttons leave the cursor in the answer box.
+
 **Thin nerves forgive a near miss.** In Find it, some nerves are only two or three pixels wide. In the nerve units a click within 5 pixels, or a tap within 12, counts as on the nerve. Elsewhere this only applies when the click hits nothing, so a neighbor is never taken for the right answer.
 
 **Amber means the active structure and nothing else.** Buttons are black or white. Right and wrong always come with an icon and words, and missed questions in the progress track have a dashed outline.
