@@ -72,6 +72,10 @@ You were getting names right from their first letters, without knowing the struc
 
 **Zoom buttons.** Plus and minus work on every model, and a third button brings back the first view. Zooming in moves toward the lit part, so it does not slip out of the picture. In Find it, it goes straight ahead, because the place is the answer. The buttons leave the cursor in the answer box.
 
+**Reading the model directly.** On Home, the unit pages and in Explore, pointing at a part shows its name and function beside the mouse. A click or a tap keeps them open until I close them or choose another part. While one part stays open, the mouse can still read others. A tap that hits nothing, a drag and a pinch change nothing, so a selection is not lost by accident. A finger may miss a thin nerve by 14 pixels, a mouse by 4. On Home the light model has only eight big pieces; their one-line functions are in `content/body.json`, with the OpenStax sections they were checked against.
+
+**No names during questions.** Practice does not show names or functions on pointing or tapping, because that would answer the question.
+
 **Thin nerves forgive a near miss.** In Find it, some nerves are only two or three pixels wide. In the nerve units a click within 5 pixels, or a tap within 12, counts as on the nerve. Elsewhere this only applies when the click hits nothing, so a neighbor is never taken for the right answer.
 
 **Amber means the active structure and nothing else.** Buttons are black or white. Right and wrong always come with an icon and words, and missed questions in the progress track have a dashed outline.

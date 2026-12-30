@@ -1,23 +1,25 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MODES, type Unit } from '../data/types';
 import { partsOf, poolFor, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import { passedIn } from '../logic/rounds';
-import { exploreLook, homeDir, homeMeshes, layersFor } from '../scene/looks';
+import { exploreLook, homeDir, homeMeshes, layersFor, partOfMesh } from '../scene/looks';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, go, Levels, TopControls, Wordmark } from './bits';
+import { awayFrom, Hint, Pin, Pointer, thingOf } from './inspect';
 
 const SHELL_FILE = ['shell'];
 
 export function UnitScreen({ data, unit }: { data: Data; unit: Unit }) {
   const { settings, stats } = useStore(), stage = useStage((s) => s.stage), { theme, level } = settings;
   const loaded = useFiles(unit.files); useFiles(SHELL_FILE);
-  const all = partsOf(data, unit);
+  const all = partsOf(data, unit), [pin, setPin] = useState<{ id: string; side: 'left' | 'right' } | null>(null), pinned = (pin && data.part.get(pin.id)) ?? null, close = useCallback(() => setPin(null), []);
+  useEffect(() => close, [unit, close]);
+  useEffect(() => { stage?.spread(0); stage?.setTool('rotate'); }, [stage]);
   useEffect(() => {
     if (!stage) return;
-    stage.spread(0); stage.setTool('rotate');
-    stage.paint(exploreLook(data.atlas, unit, { layers: layersFor(unit), selected: null, focused: false, hidden: new Set(), isolated: null, byGroup: false }, theme));
-  }, [stage, data, unit, theme]);
+    stage.paint(exploreLook(data.atlas, unit, { layers: layersFor(unit), selected: pinned, focused: false, hidden: new Set(), isolated: null, byGroup: false }, theme));
+  }, [stage, data, unit, theme, pinned]);
   useEffect(() => { if (stage && loaded) stage.fit(homeMeshes(data.atlas, unit), homeDir(unit)); }, [stage, loaded, data, unit]);
   const steps = MODES.map((m) => { const pool = poolFor(data, unit, level, m.id), done = passedIn(pool, stats, m.id), total = pool.length; return { ...m, done, total, verb: done === 0 ? 'Start' : done === total ? 'Repeat' : 'Continue' }; }).filter((m) => m.total > 0), next = steps.find((m) => m.done < m.total);
   return (
@@ -38,6 +40,9 @@ export function UnitScreen({ data, unit }: { data: Data; unit: Unit }) {
         </ol>
         <Button className="wide" onClick={() => go(`/explore/${unit.id}`)}>Explore the model</Button>
       </section>
+      <div className="over">{!pin && <Hint />}</div>
+      {pin && pinned && <Pin thing={thingOf(pinned)} side={pin.side} close={close}><Button kind="main" onClick={() => go(`/explore/${unit.id}/${pinned.id}`)}>See the full card</Button></Pin>}
+      <Pointer at={(mesh) => { const p = partOfMesh(data.atlas, mesh); return p && thingOf(p); }} pinned={pin?.id ?? null} tap={(id, e) => setPin(id ? { id, side: awayFrom(e) } : null)} />
     </>
   );
 }

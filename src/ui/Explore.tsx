@@ -5,6 +5,7 @@ import { LEVELS, MODES, type LayerId, type Part, type Unit } from '../data/types
 import { exploreLook, filesFor, homeDir, homeMeshes, type Layers, LAYERS, layersFor, legend, mainView, partOfMesh, type Strength } from '../scene/looks';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, go, Icon, TopControls, Wordmark } from './bits';
+import { Pointer, thingOf } from './inspect';
 import { Found, SearchBox, useSearch } from './search';
 
 export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId: string | null }) {
@@ -47,13 +48,8 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
   const setLayer = (id: LayerId, v: Strength) => { setLayers({ ...layers, [id]: v }); if (id !== unit.layer && v !== 'off' && (id === 'nerves' || id === 'cord')) setWide(id); };
 
   useEffect(() => {
-    if (!stage) return; const el = document.querySelector<HTMLCanvasElement>('.view canvas')!; let down: [number, number] | null = null;
-    const at = (e: MouseEvent) => { const id = stage.pick(e.clientX, e.clientY); return id ? partOfMesh(data.atlas, id) : null; };
-    const press = (e: PointerEvent) => { down = [e.clientX, e.clientY]; };
-    const lift = (e: PointerEvent) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; down = null; const p = at(e); if (e.timeStamp - aim.current.t < 500 && Math.abs(e.clientX - aim.current.x) < 8) return; aim.current = { part: p, x: e.clientX, t: e.timeStamp }; if (p?.id === selected?.id) return; clicked.current = p?.id ?? null; setFocused(false); go(here(p?.id)); };
+    if (!stage) return; const el = document.querySelector<HTMLCanvasElement>('.view canvas')!;
     const twice = () => { if (aim.current.part) visit(aim.current.part); };
-    const move = (e: PointerEvent) => { if (e.buttons || e.pointerType === 'touch') return; const p = at(e); stage.setHover(p?.meshes ?? []); el.style.cursor = p ? 'pointer' : ''; el.title = p?.name ?? ''; };
-    const leave = () => stage.setHover([]);
     const key = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement && e.target.type !== 'range') return; if (e.metaKey || e.ctrlKey || e.altKey) return;
       const inTree = (e.target as Element).closest?.('.tree'), onSlider = e.target instanceof HTMLInputElement, turn = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] }[e.key] as [number, number] | undefined;
@@ -61,10 +57,13 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
       const act: Record<string, () => void> = { r: reset, h: hide, i: isolate, l: () => setLabels((v) => !v), g: () => setByGroup((v) => !v), p: () => setPanning((v) => !v), '+': () => stage.zoomBy(0.8), '=': () => stage.zoomBy(0.8), '-': () => stage.zoomBy(1.25), Escape: () => (selected || isolated ? (setIsolated(null), setFocused(false), go(here())) : go(`/unit/${unit.id}`)) };
       const f = act[e.key]; if (f) { e.preventDefault(); f(); }
     };
-    el.addEventListener('pointerdown', press); el.addEventListener('pointerup', lift); el.addEventListener('dblclick', twice); el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave); addEventListener('keydown', key);
-    return () => { el.style.cursor = ''; el.title = ''; el.removeEventListener('pointerdown', press); el.removeEventListener('pointerup', lift); el.removeEventListener('dblclick', twice); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); removeEventListener('keydown', key); };
-  }, [stage, data, unit, here, selected, isolated, visit, reset, hide, isolate]);
+    el.addEventListener('dblclick', twice); addEventListener('keydown', key); return () => { el.removeEventListener('dblclick', twice); removeEventListener('keydown', key); };
+  }, [stage, unit, here, selected, isolated, visit, reset, hide, isolate]);
 
+  const tap = (id: string | null, e: PointerEvent) => { // the second click of a double-click is left to `twice`
+    if (e.timeStamp - aim.current.t < 500 && Math.abs(e.clientX - aim.current.x) < 8) return; aim.current = { part: (id && data.part.get(id)) || null, x: e.clientX, t: e.timeStamp };
+    if ((id ?? undefined) === selected?.id) return; clicked.current = id; setFocused(false); go(here(id ?? undefined));
+  };
   const changed = hidden.size > 0 || !!isolated;
   return (
     <>
@@ -79,6 +78,7 @@ export function Explore({ data, unit, partId }: { data: Data; unit: Unit; partId
       </div>
       {labels && <Labels parts={isolated ? [isolated] : data.atlas.parts} look={look} data={data} selected={selected} apart={apart} />}
       {selected && <PartCard part={selected} close={() => { setFocused(false); go(here()); }} open={visit} data={data} inUnit={selected.unit === unit.id} />}
+      <Pointer at={(mesh) => { const p = partOfMesh(data.atlas, mesh); return p && thingOf(p); }} pinned={selected?.id ?? null} tap={tap} />
       {open === 'layers' && (
         <div className="layers" role="group" aria-label="Layers">
           {LAYERS.map((l) => (

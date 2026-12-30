@@ -9,7 +9,7 @@ test('the list: all units, levels, the model and the way back', async ({ page })
   await page.goto('/'); await body(page); await expect(page.locator('.units a')).toHaveCount(atlas.units.length);
   await page.getByText('Advanced', { exact: true }).click(); await expect(page.locator('.units a').first()).toContainText('40 parts'); await still(page);
   const at = await page.evaluate(() => { const r = document.querySelector('.view canvas')!.getBoundingClientRect(); for (let y = r.top; y < r.bottom; y += 4) for (let x = r.left; x < r.right; x += 4) if (window.lab.stage.pick(x, y) === 'body/lower-limb') return { x, y }; return null; });
-  await page.mouse.move(at!.x, at!.y); await expect(page.locator('.units a.on')).toContainText('Lumbosacral'); await page.mouse.click(at!.x, at!.y); await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Lumbosacral/);
+  await page.mouse.move(at!.x, at!.y); await expect(page.locator('.units a.on')).toContainText('Lumbosacral'); await page.mouse.click(at!.x, at!.y); await page.getByRole('button', { name: 'Open the unit' }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Lumbosacral/);
   await page.getByRole('link', { name: 'All units' }).click(); await expect(page.locator('.units')).toBeVisible();
 });
 

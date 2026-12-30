@@ -1,0 +1,10 @@
+{
+  "lobes-gyri": { "name": "Cerebral cortex", "does": "The folded surface of the brain. It gives rise to memory, emotion and consciousness, and sends out movement commands.", "sources": ["13.2", "14.3"] },
+  "cerebellum": { "name": "Cerebellum", "does": "Compares the movement the brain planned with what the body reports back, and corrects it.", "sources": ["13.2"] },
+  "brainstem": { "name": "Brainstem", "does": "Controls the head and neck through the cranial nerves, and sets heart and breathing rates.", "sources": ["13.2"] },
+  "cord-segments": { "name": "Spinal cord", "does": "Carries signals between the brain and the body, and coordinates reflexes.", "sources": ["13.2"] },
+  "cranial-nerves": { "name": "Cranial nerves", "does": "Give the brain feeling and movement for the head and neck, including most of the special senses.", "sources": ["13.2"] },
+  "brachial-plexus": { "name": "Nerves of the arm", "does": "Move and feel the arm and hand. They come from the brachial plexus.", "sources": ["13.4"] },
+  "lumbosacral-plexus": { "name": "Nerves of the leg", "does": "Move and feel the leg and foot. The lumbar plexus supplies the front, the sacral plexus the back.", "sources": ["13.4"] },
+  "spinal-cord": { "name": "Nerves of the trunk", "does": "Move the muscles between the ribs, feel the skin of the chest and belly, and spread “fight or flight” signals.", "sources": ["13.4", "15.1", "22.3"] }
+}
