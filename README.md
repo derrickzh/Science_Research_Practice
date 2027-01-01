@@ -2,7 +2,7 @@
 
 A private 3D trainer for the human nervous system. Work in progress: checkpoint 4 of 6. All 13 units, 446 parts, can be explored, searched and practiced, with a daily plan, spaced repetition, a Daily 10, streaks and mastery.
 
-Seven steps per unit. Six switch between place and function, one at a time: Learn it, Flashcards, Find it, Function quiz, Test it, Match. The last, Put it together, asks for both. No step gives away letters of a name.
+Eight steps per unit. Six switch between place and function, one at a time: Learn it, Flashcards, Find it, Function quiz, Test it, Match. Two join them: Put it together goes from the lit place to the name to the function, and Track it down goes from the function to the place to the name. No step gives away letters of a name.
 
 ## Run it
 

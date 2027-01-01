@@ -61,11 +61,13 @@ function Round({ data, unit, mode, parts, ready, again }: { data: Data; unit: Un
 export function findChoices(data: Data, target: Part, unit: Unit): Part[] {
   const seen = new Set<Part>(); for (const [id, p] of findLook(target, unit)) { const q = p.kind === 'base' && partOfMesh(data.atlas, id); if (q) seen.add(q); } return [...seen];
 }
-interface Finding { on: boolean; data: Data; unit: Unit; target: Part; reveal: boolean; choices: Part[]; cursor: number; setCursor: (f: (c: number) => number) => void; send: (a: Action) => void; read: () => number }
+const NONE: Part[] = [];
+/** `fits`: other parts that the question could describe as well. */
+interface Finding { on: boolean; data: Data; unit: Unit; target: Part; reveal: boolean; choices: Part[]; fits?: Part[]; cursor: number; setCursor: (f: (c: number) => number) => void; send: (a: Action) => void; read: () => number }
 /** Find it: hover, click, or arrow keys and Enter. */
-export function useFindInput({ on, data, unit, target, reveal, choices, cursor, setCursor, send, read }: Finding) {
+export function useFindInput({ on, data, unit, target, reveal, choices, fits = NONE, cursor, setCursor, send, read }: Finding) {
   const stage = useStage((q) => q.stage);
-  const choose = useCallback((part: Part | null, hit: boolean) => send({ do: 'pick', partId: part?.id ?? null, name: part?.name ?? '', right: hit, ms: read() }), [send, read]);
+  const choose = useCallback((part: Part | null, hit: boolean) => { const other = part && !hit ? fits.find((f) => part.meshes.every((m) => f.meshes.includes(m))) : undefined; send({ do: 'pick', partId: part?.id ?? null, name: (other ?? part)?.name ?? '', right: hit, fits: !!other, ms: read() }); }, [send, read, fits]);
   useEffect(() => {
     if (!on || !stage) return;
     const el = document.querySelector<HTMLCanvasElement>('.view canvas')!; let down: [number, number] | null = null;

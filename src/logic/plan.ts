@@ -8,7 +8,7 @@ interface PlanInput { units: readonly Unit[]; modes: readonly Mode[]; pool: (u: 
 
 /** Units with fewer parts than this join their neighbor, so that a sitting is worth opening the app for. */
 export const SMALL = 7;
-/** All steps in order: the units that matter most first, and within a unit all seven steps in turn. Small units that follow each other take their steps together. */
+/** All steps in order: the units that matter most first, and within a unit all steps in turn. Small units that follow each other take their steps together. */
 export function planSteps({ units, modes, pool, passed, focus, only, speed }: PlanInput): PlanStep[] {
   const first = focus.map((id) => units.find((u) => u.id === id)).filter((u): u is Unit => !!u), rest = only && first.length ? [] : units.filter((u) => !first.includes(u)), blocks: Unit[][] = [];
   for (const list of [first, rest]) for (let i = 0, block: Unit[] = []; i < list.length; i++) {
@@ -21,7 +21,7 @@ export const progressOf = (steps: readonly PlanStep[]) => { const all = steps.re
 
 // ---------- my own speed ----------
 export type Speed = (m: Mode) => number; // milliseconds to get one part through a step, with the repeats that misses cause
-const GUESS: Record<Mode, number> = { learn: 24_000, cards: 16_000, find: 9_000, quiz: 13_000, recall: 11_000, match: 7_000, both: 20_000 }, ENOUGH = 15, RECENT = 60;
+const GUESS: Record<Mode, number> = { learn: 24_000, cards: 16_000, find: 9_000, quiz: 13_000, recall: 11_000, match: 7_000, both: 20_000, trace: 22_000 }, ENOUGH = 15, RECENT = 60;
 export function speedOf(log: readonly { mode: LoggedMode; ms: number; passed: boolean }[]): Speed {
   const mine = new Map<LoggedMode, { ms: number; passed: boolean }[]>();
   for (const a of log) if (a.ms > 0) { const l = mine.get(a.mode) ?? []; l.push(a); mine.set(a.mode, l); }

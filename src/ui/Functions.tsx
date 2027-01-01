@@ -1,13 +1,15 @@
-// The steps about what each structure does: flashcards, function quiz, match, and the last step, which joins name and function.
-import { useCallback, useEffect, useReducer, useState } from 'react';
-import { alsoKnown, CARDS, poolFor, spareFor, type Data } from '../data/atlas';
+// The steps about what each structure does: flashcards, function quiz, match, and the last two steps, which join function with name and place.
+import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
+import { alsoKnown, CARDS, partsOf, poolFor, spareFor, type Data } from '../data/atlas';
 import { useStore } from '../data/store';
 import type { Mode, Part, Unit } from '../data/types';
-import { ask, bothStep, deckStep, matchStep, pickPairs, quizStep, startBoth, startDeck, startMatch, startQuiz, type DeckAction, type MatchAction, type Question, type QuizAction } from '../logic/functions';
+import { ask, bothStep, deckStep, matchStep, pickPairs, quizStep, startBoth, startDeck, startMatch, startQuiz, startTrace, traceStep, type DeckAction, type MatchAction, type Question, type QuizAction } from '../logic/functions';
 import { pickRound } from '../logic/rounds';
-import { homeDir, homeMeshes, mainView, plainLook, practiceLook } from '../scene/looks';
+import type { Action } from '../logic/session';
+import { findLook, findView, frameOf, homeDir, homeMeshes, mainView, plainLook, practiceLook } from '../scene/looks';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing, Icon } from './bits';
+import { findChoices, useFindInput } from './Practice';
 import { Aside, End, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
 
 interface RoundProps { data: Data; unit: Unit; parts: Part[]; ready: boolean; again: (parts?: Part[]) => void }
@@ -21,7 +23,7 @@ export function FunctionRound({ data, unit, mode, focus }: { data: Data; unit: U
     const round = pickRound(pool, stats, mode); return lead.length ? [...lead, ...round.filter((p) => p !== lead[0])].slice(0, Math.max(7, round.length)) : round;
   }, [data, unit, level, mode, first]);
   const [round, setRound] = useState(() => ({ n: 0, parts: pick() }));
-  const Kind = mode === 'cards' ? Flashcards : mode === 'quiz' ? QuizRound : mode === 'both' ? BothRound : MatchRound;
+  const Kind = mode === 'cards' ? Flashcards : mode === 'quiz' ? QuizRound : mode === 'both' ? BothRound : mode === 'trace' ? TraceRound : MatchRound;
   return <Kind key={round.n} data={data} unit={unit} parts={round.parts} ready={ready} again={(parts) => setRound({ n: round.n + 1, parts: pick(parts) })} />;
 }
 
@@ -159,6 +161,37 @@ function BothRound({ data, unit, parts, ready, again }: RoundProps) {
           </>}
         </div>
         <Where part={q.part} data={data} unit={unit} ready={ready} />
+      </section>
+      <div className="over"><Facing /></div>
+    </>
+  );
+}
+
+// ---------- track it down ----------
+function TraceRound({ data, unit, parts, ready, again }: RoundProps) {
+  const level = useStore((q) => q.settings.level), theme = useStore((q) => q.settings.theme);
+  const [s, send] = useReducer((q: ReturnType<typeof startTrace>, a: Action | QuizAction) => traceStep(q, a, data.judge), null, () => { const pool = poolFor(data, unit, level, 'trace'), { stats } = useStore.getState(); return startTrace(parts.map((p) => ask(p, pool, CARDS, stats, Math.random, [], 'write'))); });
+  const clock = useClock(s.done), { part, clue } = s.questions[s.at]!, place = s.half === 'place', { read } = clock, stage = useRoundStage(), [cursor, setCursor] = useState(-1), wide = place || s.clicked !== null; // after a wrong click the picture stays, so both places can be seen
+  const choices = useMemo(() => findChoices(data, part, unit), [data, part, unit]), fits = useMemo(() => clue.fits.flatMap((id) => data.part.get(id) ?? []), [clue, data]);
+  useSaving(s, unit); useEffect(() => setCursor(-1), [s.at]);
+  useEffect(() => { if (stage && ready && !s.done) stage.paint(wide ? findLook(part, unit, { target: !place, wrong: s.clicked ? data.part.get(s.clicked) : null, cursor: place ? choices[cursor] : null }) : practiceLook(part, unit)); }, [stage, ready, theme, s.done, part, unit, wide, place, s.clicked, choices, cursor, data]);
+  useEffect(() => { if (stage && ready && !s.done) stage.view(wide ? findView(part, frameOf(partsOf(data, unit))) : mainView(part)); }, [stage, ready, s.done, s.at, part, unit, wide, data]);
+  useFindInput({ on: place && ready && !s.done, data, unit, target: part, reveal: false, choices, fits, cursor, setCursor, send, read });
+  if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
+  const touch = matchMedia('(hover: none)').matches;
+  return (
+    <>
+      <RoundTop s={s} clock={clock} />
+      <section className="answer trace" aria-label="Your answer">
+        <div className="ask">
+          <Message s={s} idle={place ? `${touch ? 'Tap' : 'Click'} the part this describes.` : s.revealed ? 'Type it once to fix it in memory, or press Enter to go on.' : 'What is it called?'} />
+          <p className="clue">{clue.text}</p>
+          {place ? <div className="entry">
+            <Button onClick={(e) => { e.currentTarget.blur(); send({ do: 'reveal' }); }}>Show me<kbd>Tab</kbd></Button>
+            <p className="aside" aria-live="polite">{cursor >= 0 ? `Structure ${cursor + 1} of ${choices.length}. Press Enter to choose it.` : touch ? '' : 'Or use the arrow keys, then Enter.'}</p>
+          </div> : <WriteBox key={s.at} s={s} part={part} label="Name of the lit structure" send={send} read={read} />}
+        </div>
+        {!place && <Where part={part} data={data} unit={unit} ready={ready} />}
       </section>
       <div className="over"><Facing /></div>
     </>

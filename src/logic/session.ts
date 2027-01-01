@@ -2,7 +2,7 @@
 import type { Mode, Part } from '../data/types';
 import type { Judge } from './answers';
 
-export interface Result { partId: string; passed: boolean; clean: boolean; hints: number; revealed: boolean; wrong: number; ms: number; named?: boolean; told?: boolean } // named, told: the two halves of Put it together
+export interface Result { partId: string; passed: boolean; clean: boolean; hints: number; revealed: boolean; wrong: number; ms: number; named?: boolean; told?: boolean; found?: boolean } // the halves of Put it together (named, told) and Track it down (found, named)
 export type Note =
   | { tone: 'right'; text: string } | { tone: 'wrong'; text: string } | { tone: 'info'; text: string };
 export interface Session {
@@ -17,7 +17,7 @@ export type Action =
   | { do: 'text'; text: string; ms: number }
   | { do: 'submit'; ms: number }
   | { do: 'reveal' }
-  | { do: 'pick'; partId: string | null; name: string; right: boolean; ms: number }
+  | { do: 'pick'; partId: string | null; name: string; right: boolean; fits?: boolean; ms: number } // fits: not the one meant, but the question could describe it too
   | { do: 'next'; ms: number };
 
 const fresh = () => ({ text: '', wrong: 0, revealed: false, clicked: null });

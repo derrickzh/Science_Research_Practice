@@ -1,6 +1,6 @@
 export type Level = 1 | 2 | 3;
 export type LayerId = 'cortex' | 'deep' | 'brainstem' | 'cord' | 'nerves' | 'meninges';
-export type Mode = 'learn' | 'cards' | 'find' | 'quiz' | 'recall' | 'match' | 'both';
+export type Mode = 'learn' | 'cards' | 'find' | 'quiz' | 'recall' | 'match' | 'both' | 'trace';
 /** `review` and `daily` are rounds that mix units; their answers are logged under the step they belong to. Two earlier steps, `type` and `test`, gave letters of the name away. Their answers stay in the log and in saved copies, but count toward nothing. */
 export type LoggedMode = Mode | 'review' | 'daily' | 'type' | 'test';
 export type Vec3 = [number, number, number];
@@ -32,4 +32,5 @@ export const MODES: { id: Mode; name: string; line: string; about: 'place' | 'fu
   { id: 'recall', name: 'Test it', about: 'place', line: 'Name the lit part, with no clues.' },
   { id: 'match', name: 'Match', about: 'function', line: 'Pair names and functions, timed.' },
   { id: 'both', name: 'Put it together', about: 'both', line: 'Name it, then say what it does.' },
+  { id: 'trace', name: 'Track it down', about: 'both', line: 'Read a function, click the part, name it.' },
 ];

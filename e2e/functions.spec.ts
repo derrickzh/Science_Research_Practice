@@ -1,6 +1,6 @@
 import cards from '../content/cards/deep-limbic.json' with { type: 'json' };
 import type { Card } from '../src/data/types';
-import { deep, expect, lit, question, ready, test } from './app';
+import { deep, expect, lit, question, ready, spot, still, test } from './app';
 const all = cards as Record<string, Card>, name = (id: string) => deep.find((p) => p.id === id)!.name;
 const byRole = (text: string) => Object.keys(all).find((id) => all[id]!.clues?.role.text === text)!, byClue = (text: string) => Object.keys(all).find((id) => Object.values(all[id]!.clues ?? {}).some((c) => c.text === text))!;
 const litCount = (page: Parameters<typeof lit>[0]) => page.evaluate(() => [...window.lab.stage.look].filter(([, p]) => p.kind === 'lit').length);
@@ -71,6 +71,25 @@ for (const how of ['keys', 'mouse'] as const) test(`Put it together: a full roun
   }
   await expect(page.locator('.end h2')).toContainText('8 of 10 named and explained first time'); await expect(page.locator('.missed li')).toHaveCount(2);
   await page.goto('/#/unit/deep-limbic'); await expect(page.getByRole('progressbar', { name: 'Put it together progress' })).toHaveAttribute('aria-valuenow', '8');
+});
+
+for (const how of ['keys', 'mouse', 'touch'] as const) test.describe(how, () => {
+  if (how === 'touch') test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 780 } });
+  test(`Track it down: a full round by ${how}, from function to place to name`, async ({ page }) => {
+    test.setTimeout(120_000); await page.goto('/#/practice/deep-limbic/trace'); await ready(page); const box = page.getByLabel('Name of the lit structure'), press = (at: { x: number; y: number }) => (how === 'touch' ? page.touchscreen.tap(at.x, at.y) : page.mouse.click(at.x, at.y));
+    for (let i = 1; i <= 10; i++) {
+      await expect(page.locator('.track')).toHaveAttribute('aria-label', `Question ${i} of 10`); await expect(box).toHaveCount(0); expect(await litCount(page)).toBe(0);
+      const clue = await page.locator('.clue').innerText(), p = deep.find((q) => q.id === byClue(clue))!; expect(await page.locator('.answer').innerText()).not.toContain(p.name); await still(page);
+      if (i === 2) { if (how === 'keys') await page.keyboard.press('Tab'); else await page.getByRole('button', { name: 'Show me' }).click(); }
+      else if (i === 3) { const fits = Object.values(all[p.id]!.clues!).flatMap((c) => c.fits), others = deep.filter((q) => q.meshes.length < 3 && !fits.includes(q.id) && !q.meshes.some((m) => p.meshes.includes(m))); let at = null; for (const q of others) { at = await spot(page, q); if (at) break; } await press(at!); await expect(page.getByRole('status')).toContainText('You clicked the'); await expect(page.getByRole('status')).not.toContainText(p.name); }
+      else if (how === 'keys') { for (let k = 0; k < 60; k++) { await page.keyboard.press('ArrowRight'); const on = await page.evaluate(() => new Promise<string[]>((r) => setTimeout(() => r([...window.lab.stage.look].filter(([, q]) => q.kind === 'miss').map(([id]) => id)), 30))); if (on.length && on.every((m) => p.meshes.includes(m))) break; } await page.keyboard.press('Enter'); }
+      else { const at = await spot(page, p); expect(at, p.name).not.toBeNull(); await press(at!); }
+      await expect(box).toBeFocused(); expect(await litCount(page)).toBeGreaterThan(0); await expect(page.locator('.clue')).toHaveText(clue); await page.waitForTimeout(how === 'touch' ? 400 : 0); await expect(box).toBeFocused(); // a tap must not take the cursor out again
+      if (i === 4) { await page.keyboard.press('Tab'); await expect(page.locator('.answer .letters')).toContainText(p.name); await page.keyboard.press('Enter'); } else { await page.keyboard.type(p.name); await page.waitForTimeout(60); if ((await box.count()) && (await question(page)) === i) await page.keyboard.press('Enter'); }
+    }
+    await expect(page.locator('.end h2')).toContainText('7 of 10 found and named first time'); await expect(page.locator('.missed li')).toHaveCount(3);
+    await page.goto('/#/unit/deep-limbic'); await expect(page.getByRole('progressbar', { name: 'Track it down progress' })).toHaveAttribute('aria-valuenow', '7');
+  });
 });
 
 for (const [what, size] of [['laptop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 780 }]] as const) test(`function steps fit on a ${what}`, async ({ page }) => {

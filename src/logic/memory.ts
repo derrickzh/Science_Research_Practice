@@ -6,7 +6,7 @@ import { addDays, dayIn, dayOf, daysTo, noonOf, type Day } from './days';
 export type Track = 'name' | 'place' | 'function';
 export const TRACKS: { id: Track; mode: Mode }[] = [{ id: 'name', mode: 'recall' }, { id: 'place', mode: 'find' }, { id: 'function', mode: 'quiz' }]; // mode: how it is asked in a review
 /** The fields of an answer that this file reads. */
-export interface Logged { partId: string; mode: LoggedMode; passed: boolean; clean: boolean; ms: number; at: number; day?: Day; named?: boolean; told?: boolean }
+export interface Logged { partId: string; mode: LoggedMode; passed: boolean; clean: boolean; ms: number; at: number; day?: Day; named?: boolean; told?: boolean; found?: boolean }
 
 /** What one answer says about each memory: known or not. */
 function saysAbout(a: Logged): [Track, boolean][] {
@@ -15,6 +15,7 @@ function saysAbout(a: Logged): [Track, boolean][] {
     case 'find': return [['place', a.clean]];
     case 'cards': case 'quiz': case 'match': return [['function', a.clean]];
     case 'both': return a.clean ? [['name', true], ['function', true]] : a.named === undefined ? [] : [['name', a.named], ['function', !!a.told]];
+    case 'trace': return a.clean ? [['name', true], ['place', true], ['function', true]] : a.named === undefined ? [] : [['name', a.named], ...(a.found ? [['place', true], ['function', true]] : [['function', false]]) as [Track, boolean][]]; // a wrong click cannot tell which of the two was missing. The question was about the function, so that one comes back
     default: return []; // steps that gave letters away
   }
 }

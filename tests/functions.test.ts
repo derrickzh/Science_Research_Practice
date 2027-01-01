@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { CARDS, poolFor, spareFor } from '../src/data/atlas';
 import type { Level } from '../src/data/types';
 import { makeJudge } from '../src/logic/answers';
-import { alike, ask, bothStep, deckStep, matchStep, PAIRS, pickPairs, quizStep, startBoth, startDeck, startMatch, startQuiz, type Both, type Cards, type Question, type Quiz, type QuizAction } from '../src/logic/functions';
+import { alike, ask, bothStep, deckStep, matchStep, PAIRS, pickPairs, quizStep, startBoth, startDeck, startMatch, startQuiz, startTrace, traceStep, type Both, type Cards, type Question, type Quiz, type QuizAction, type Trace } from '../src/logic/functions';
+import type { Action } from '../src/logic/session';
 import type { Stats } from '../src/logic/rounds';
 import { atlas, deep, part, seeded } from './helpers';
 const cards: Cards = CARDS, judge = makeJudge(atlas.parts), pools = [1, 2, 3].map((l) => deep.filter((p) => p.level <= l && cards[p.id]!.clues));
@@ -62,6 +63,21 @@ describe('put it together', () => {
     expect(run(begin(), ...type('hippocampus'), { do: 'reveal' }, { do: 'next', ms: 1 }).results).toMatchObject([{ passed: false, revealed: true }]);
   });
   it('always has four functions to choose from', () => { for (const { pool, spare } of everywhere) for (const p of pool) { const q = ask(p, pool, cards, {}, seeded(5), spare, 'what'); expect(q.kind).toBe('what'); expect(q.options).toHaveLength(4); } });
+});
+
+describe('track it down', () => {
+  const run = (s: Trace, ...list: Action[]) => list.reduce((q, a) => traceStep(q, a, judge), s), begin = () => startTrace(['hippocampus', 'putamen'].map((id) => ask(part(id), pools[0]!, cards, {}, seeded(3), [], 'write')));
+  const click = (id: string, more: { right?: boolean; fits?: boolean } = {}): Action => ({ do: 'pick', partId: id, name: part(id).name, right: false, ms: 5, ...more }), type = (text: string): Action[] => [{ do: 'text', text, ms: 9 }, { do: 'submit', ms: 9 }], there = click('hippocampus', { right: true });
+  it('asks for the place first, then the name, and passes when both are right', () => { const s = run(begin(), there); expect(s).toMatchObject({ at: 0, half: 'name', found: true, results: [] }); expect(run(s, ...type('hippocampus'))).toMatchObject({ at: 1, half: 'place', streak: 1, results: [{ passed: true, found: true, named: true, ms: 9 }] }); });
+  it('cannot be named before the place is settled', () => { const s = begin(); expect(run(s, ...type('hippocampus'), { do: 'next', ms: 1 })).toBe(s); });
+  it('never says the name before it is typed', () => { for (const a of [there, click('putamen'), { do: 'reveal' } as Action]) expect(run(begin(), a).note!.text.toLowerCase()).not.toContain('hippocampus'); });
+  it('a wrong click lights the right place and still asks for the name, but does not pass', () => { const s = run(begin(), click('putamen')); expect(s).toMatchObject({ half: 'name', clicked: 'putamen', found: false }); expect(run(s, ...type('hippocampus')).results).toMatchObject([{ passed: false, found: false, named: true, wrong: 1 }]); });
+  it('a part that also does this costs nothing', () => { const s = run(begin(), click('putamen', { fits: true })); expect(s).toMatchObject({ half: 'place', wrong: 0, streak: 0, nudge: 0 }); expect(run(s, there, ...type('hippocampus')).results[0]!.passed).toBe(true); });
+  it('help in either half does not pass', () => {
+    expect(run(begin(), { do: 'reveal' }, ...type('hippocampus')).results).toMatchObject([{ passed: false, revealed: true, found: false, named: true }]);
+    expect(run(begin(), there, { do: 'reveal' }, { do: 'submit', ms: 9 }).results).toMatchObject([{ passed: false, revealed: true, found: true, named: false }]);
+    expect(run(begin(), there, ...type('putamen'), ...type('hippocampus')).results).toMatchObject([{ passed: false, wrong: 1, found: true, named: false }]);
+  });
 });
 
 describe('match', () => {

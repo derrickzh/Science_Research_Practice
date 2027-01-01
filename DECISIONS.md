@@ -1,8 +1,20 @@
 # Decisions
 
+## Track it down: function, place, name
+
+**It is the last step of every unit, after Put it together.** It gives the least help of all: a line about a function, a plain model and an empty box. Place and function are still learned apart first.
+
+**A miss at the place does not end the question.** The right part lights up and its name is still asked, because finding and naming are different things to know. The part passes only when both were right the first time.
+
+**A part that also fits the line costs nothing.** Some functions are shared. The app says that the part fits too and asks to keep looking.
+
+**What a wrong click says to the reviews.** It cannot show whether the function or the place was missing. The function comes back, because that was the question. The place keeps its own record.
+
+**The view is the one from Find it.** Buried parts need their cover removed to be clickable at all, so an opened-up view does hint at the area.
+
 ## Checkpoint 4: front page, plan, memory, motivation
 
-**All seven steps are in the plan, unit by unit.** Units with fewer than seven parts at your level take turns step by step, so a two-question round leads straight into the next one. The units you pick in Setup come first.
+**All steps are in the plan, unit by unit.** Units with fewer than seven parts at your level take turns step by step, so a two-question round leads straight into the next one. The units you pick in Setup come first.
 
 **Only time spent on questions counts as study time.** It is added up from the answers, and a question stops counting after 60 seconds without input. Browsing in Explore does not count, because looking around is not the same as recalling.
 

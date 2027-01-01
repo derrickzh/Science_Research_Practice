@@ -1,8 +1,8 @@
-// Learning what each structure does: flashcards, function quiz, match, and the step that joins name and function. Pure state machines, like session.ts.
+// Learning what each structure does: flashcards, function quiz, match, and the two steps that join function with name and place. Pure state machines, like session.ts.
 import type { Card, Clue, Part } from '../data/types';
 import type { Judge } from './answers';
 import { shuffle, type Stats } from './rounds';
-import { lower, points, type Note, type Result } from './session';
+import { lower, points, type Action, type Note, type Result } from './session';
 
 export type Cards = Record<string, Card>;
 interface Base { parts: Part[]; at: number; results: Result[]; score: number; streak: number; best: number; startedMs: number; done: boolean; note: Note | null; nudge: number }
@@ -130,5 +130,42 @@ export function bothStep(s: Both, a: QuizAction, judge: Judge): Both {
     }
     case 'reveal': return open ? { ...s, revealed: true, helped: true, streak: 0, text: '', note: null } : s;
     case 'next': return name || open ? s : go(a.ms, null);
+  }
+}
+
+// ---------- track it down ----------
+/** From the function to the place, and from the place to the name. It passes only when both were right the first time. */
+export interface Trace extends Base { mode: 'trace'; questions: Question[]; half: 'place' | 'name'; found: boolean; clicked: string | null; wrong: number; text: string; revealed: boolean } // found: the first click was right. clicked: the wrong structure that was clicked. revealed: the name is on screen
+export const startTrace = (questions: Question[]): Trace => ({ ...base(questions.map((q) => q.part)), mode: 'trace', questions, half: 'place', found: false, clicked: null, wrong: 0, text: '', revealed: false });
+export function traceStep(s: Trace, a: Action | QuizAction, judge: Judge): Trace {
+  if (s.done) return s;
+  const { part } = s.questions[s.at]!, place = s.half === 'place';
+  const go = (ms: number, note: Note | null): Trace => { const named = !s.revealed && s.wrong === (s.clicked ? 1 : 0); return { ...record(s, part, s.found && named, ms, { revealed: s.revealed || (!s.found && !s.clicked), wrong: s.wrong, found: s.found, named }), half: 'place', found: false, clicked: null, wrong: 0, text: '', revealed: false, note }; };
+  const slip = (text: string): Trace => ({ ...s, text: '', wrong: s.wrong + 1, streak: 0, nudge: s.nudge + 1, note: wrongNote(text) });
+  switch (a.do) {
+    case 'pick': {
+      if (!place || !('right' in a)) return s;
+      if (a.right) return { ...s, half: 'name', found: true, note: right('That is the place. Now name it.') };
+      if (!a.partId) return s;
+      if (a.fits) return { ...s, note: { tone: 'info', text: `The ${lower(a.name)} fits too, but another part is meant. Keep looking.` } };
+      return { ...slip(`You clicked the ${lower(a.name)}. The right part is lit now. Name it.`), half: 'name', clicked: a.partId };
+    }
+    case 'reveal':
+      if (place) return { ...s, half: 'name', streak: 0, note: { tone: 'info', text: 'Here it is. Now name it.' } };
+      return s.revealed ? s : { ...s, revealed: true, streak: 0, text: '', note: null };
+    case 'text':
+      if (place) return s;
+      if (judge.complete(a.text, part)) return go(a.ms, s.revealed ? null : right(part.name));
+      return { ...s, text: a.text, note: s.note?.tone === 'right' ? s.note : a.text ? null : s.note };
+    case 'submit': {
+      if (place) return s;
+      if (!s.text.trim()) return s.revealed ? go(a.ms, null) : s;
+      const v = judge.judge(s.text, part);
+      if (v.kind === 'right') return go(a.ms, right(v.typo ? `${v.spelling} (you typed “${s.text.trim()}”)` : part.name));
+      if (s.revealed) return { ...s, nudge: s.nudge + 1 };
+      if (v.kind === 'near') return { ...s, nudge: s.nudge + 1, note: { tone: 'info', text: 'Nearly. Check the spelling.' } };
+      return slip(v.kind === 'other' ? `This is not the ${lower(v.part.name)}. Try again.` : 'Not that one. Try again, or show the answer.');
+    }
+    case 'next': return s;
   }
 }
