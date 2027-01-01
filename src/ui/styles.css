@@ -52,6 +52,9 @@ kbd { font: 500 0.75rem/1 var(--mono); border: 1px solid currentColor; border-ra
 .sheet .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.6rem; }
 .sheet [role='status']:empty { display: none; }
 
+.sheet.long { width: min(36rem, calc(100vw - 2rem)); } .credits { display: grid; gap: 0.9rem; } .credits li { padding-top: 0.8rem; border-top: 1px solid var(--line); line-height: 1.4; } .credits li > a { font-weight: 650; } .credits p { font-size: 0.9375rem; }
+.link { align-self: flex-start; background: none; border: 0; padding: 0.5rem 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .link:hover { color: var(--ink); }
+
 /* ---- unit ---- */
 .unit { display: flex; flex-direction: column; gap: 1rem; padding-block: 1.1rem; }
 .unit h1 { font-size: 1.5rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }

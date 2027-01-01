@@ -1,5 +1,13 @@
 # Decisions
 
+## Sharing by link
+
+**No picture formats the host cannot review.** claude.ai refused to share the page because three.js carries a tiny AVIF test image in its loader. The models have no pictures, so the build removes that test, and `npm run page` stops if such a format ever comes back.
+
+**Credits are in the app after all.** The brief said none were needed, because the app was private. Once others can open it, the CC BY, CC BY-SA and Allen Institute licenses ask for visible credit, and two sources allow non-commercial use only. So the front page has a small Credits link (`content/credits.json`).
+
+**Visitors see the app, never my progress.** Progress sits under each signed-in person's own id. Someone who is not signed in gets a fresh start, saved in their own browser.
+
 ## Checkpoint 3: all units
 
 - **Start screen:** a list of the 13 units beside a light model of the whole body. This is a plain list for now. Home with the daily plan comes in checkpoint 4.

@@ -8,6 +8,7 @@ import { passedIn } from '../logic/rounds';
 import { BODY, bodyLook } from '../scene/looks';
 import { useFiles, useStage } from '../scene/Viewer';
 import { Button, go, InstallBar, Levels, TopControls, Wordmark } from './bits';
+import { Credits } from './credits';
 import { awayFrom, Hint, Pin, Pointer, type Thing } from './inspect';
 import { Found, SearchBox, useSearch } from './search';
 
@@ -44,6 +45,7 @@ export function Home({ data }: { data: Data }) {
           <InstallBar />
           <Levels count={(l) => `${data.atlas.parts.filter((p) => p.level <= l).length} parts`} />
           <ol className="units">{data.atlas.units.filter((u) => partsOf(data, u).length).map(line)}</ol>
+          <Credits />
         </>}
       </section>
       <div className="over">{!pin && <Hint />}</div>
