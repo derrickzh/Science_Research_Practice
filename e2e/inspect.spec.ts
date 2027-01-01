@@ -7,7 +7,7 @@ const does = (id: string) => (cards as Record<string, { does: string }>)[id]!.do
 const [one, two] = [get('putamen'), get('amygdaloid-body')];
 const inside = async (page: Page, sel: string) => { const b = (await page.locator(sel).boundingBox())!, v = page.viewportSize()!; expect(b.x).toBeGreaterThanOrEqual(0); expect(b.y).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(v.width); expect(b.y + b.height).toBeLessThanOrEqual(v.height); };
 const piece = (page: Page, mesh: string) => page.evaluate((mesh) => { const r = document.querySelector('.view canvas')!.getBoundingClientRect(); for (let y = r.top + 2; y < r.bottom; y += 3) for (let x = r.left + 2; x < r.right; x += 3) if (window.lab.stage.pick(x, y) === mesh && document.elementFromPoint(x, y)?.tagName === 'CANVAS') return { x, y }; throw new Error(mesh); }, mesh);
-const home = async (page: Page) => { await page.goto('/'); await page.waitForFunction(() => window.lab?.stage.has('body/cerebellum')); await still(page); };
+const home = async (page: Page) => { await page.goto('/#/units'); await page.waitForFunction(() => window.lab?.stage.has('body/cerebellum')); await still(page); };
 const nothing = (page: Page) => page.evaluate(() => { const r = document.querySelector('.view canvas')!.getBoundingClientRect(); for (let x = r.left + 20; x < r.right; x += 10) for (let y = r.bottom - 130; y > r.top; y -= 10) if (!window.lab.stage.pickNear(x, y, 20) && document.elementFromPoint(x, y)?.tagName === 'CANVAS') return { x, y }; throw new Error('no empty place'); });
 
 test.describe('mouse', () => {

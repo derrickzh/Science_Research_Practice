@@ -24,7 +24,7 @@ export function UnitScreen({ data, unit }: { data: Data; unit: Unit }) {
   const steps = MODES.map((m) => { const pool = poolFor(data, unit, level, m.id), done = passedIn(pool, stats, m.id), total = pool.length; return { ...m, done, total, verb: done === 0 ? 'Start' : done === total ? 'Repeat' : 'Continue' }; }).filter((m) => m.total > 0), next = steps.find((m) => m.done < m.total);
   return (
     <>
-      <header className="top"><Wordmark /><nav className="crumbs" aria-label="Where this is"><a className="stay" href="#/">All units</a><b aria-current="page">{unit.title}</b></nav><TopControls /></header>
+      <header className="top"><Wordmark /><nav className="crumbs" aria-label="Where this is"><a href="#/">Today</a><a className="stay" href="#/units">All units</a><b aria-current="page">{unit.title}</b></nav><TopControls /></header>
       <section className="side unit" aria-labelledby="unit-title">
         <h1 id="unit-title">{unit.title}</h1>
         <Levels count={(l) => `${all.filter((p) => p.level <= l).length} parts`} />

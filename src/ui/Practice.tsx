@@ -5,7 +5,7 @@ import type { Mode, Part, Unit } from '../data/types';
 import { pickRound } from '../logic/rounds';
 import { start, step, type Action, type Session } from '../logic/session';
 import { findLook, findView, frameOf, mainView, partOfMesh, practiceLook } from '../scene/looks';
-import { useFiles } from '../scene/Viewer';
+import { useFiles, useStage } from '../scene/Viewer';
 import { Button, Facing } from './bits';
 import { Aside, End, Message, plainInput, RoundTop, Snapshot, useClock, useKeepFocus, useRoundStage, useSaving, Where } from './round';
 
@@ -31,39 +31,14 @@ function Round({ data, unit, mode, parts, ready, again }: { data: Data; unit: Un
   useEffect(() => setCursor(-1), [s.at]);
 
   // What the 3D view shows.
-  const choices = useMemo(() => {
-    if (mode !== 'find') return []; const seen = new Set<Part>();
-    for (const [id, p] of findLook(target, unit)) { const q = p.kind === 'base' && partOfMesh(data.atlas, id); if (q) seen.add(q); }
-    return [...seen];
-  }, [mode, target, unit, data]);
+  const choices = useMemo(() => (mode === 'find' ? findChoices(data, target, unit) : []), [mode, target, unit, data]);
   useEffect(() => {
     if (!stage || !ready || s.done) return;
     stage.paint(mode === 'find' ? findLook(target, unit, { target: reveal, wrong: s.clicked ? data.part.get(s.clicked) : null, cursor: choices[cursor] }) : practiceLook(target, unit));
   }, [stage, ready, theme, target, s.done, reveal, s.clicked, cursor, choices, mode, unit, data]);
   useEffect(() => { if (stage && ready && !s.done) stage.view(mode === 'find' ? findView(target, frameOf(partsOf(data, unit))) : mainView(target), s.at > 0); }, [stage, ready, target, s.done, s.at, mode, data, unit]);
 
-  // Find it: hover, click, or arrow keys and Enter.
-  const choose = useCallback((part: Part | null, hit: boolean) => send({ do: 'pick', partId: part?.id ?? null, name: part?.name ?? '', right: hit, ms: clock.read() }), [clock]);
-  useEffect(() => {
-    if (mode !== 'find' || !stage || !ready || s.done) return;
-    const el = document.querySelector<HTMLCanvasElement>('.view canvas')!; let down: [number, number] | null = null;
-    const press = (e: PointerEvent) => { down = [e.clientX, e.clientY]; };
-    const lift = (e: PointerEvent) => {
-      if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; down = null; stage.setHover([]);
-      if (reveal) return send({ do: 'next', ms: clock.read() });
-      const id = stage.pickNear(e.clientX, e.clientY, e.pointerType === 'touch' ? 12 : 5, unit.layer === 'nerves' ? target.meshes : []); choose(id ? partOfMesh(data.atlas, id) : null, !!id && target.meshes.includes(id));
-    };
-    const move = (e: PointerEvent) => { if (e.buttons || e.pointerType === 'touch' || reveal) return; const id = stage.pick(e.clientX, e.clientY); stage.setHover(id ? partOfMesh(data.atlas, id)?.meshes ?? [id] : []); el.style.cursor = id ? 'pointer' : ''; };
-    const key = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ')) return;
-      if (e.key === 'Enter') { e.preventDefault(); if (reveal) send({ do: 'next', ms: clock.read() }); else { const c = choices[cursor]; if (c) choose(c, c.meshes.every((m) => target.meshes.includes(m))); } }
-      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (d && !reveal) { e.preventDefault(); setCursor((c) => (c < 0 ? (d > 0 ? 0 : choices.length - 1) : (c + d + choices.length) % choices.length)); }
-      if (e.key === 'Tab' && !e.shiftKey && !reveal && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); send({ do: 'reveal' }); }
-    };
-    el.addEventListener('pointerdown', press); el.addEventListener('pointerup', lift); el.addEventListener('pointermove', move); addEventListener('keydown', key);
-    return () => { el.style.cursor = ''; el.removeEventListener('pointerdown', press); el.removeEventListener('pointerup', lift); el.removeEventListener('pointermove', move); removeEventListener('keydown', key); };
-  }, [mode, stage, ready, s.done, reveal, target, unit, choices, cursor, choose, data, clock]);
+  useFindInput({ on: mode === 'find' && ready && !s.done, data, unit, target, reveal, choices, cursor, setCursor, send, read: clock.read });
 
   if (s.done) return <End s={s} data={data} unit={unit} again={again} />;
   return (
@@ -82,10 +57,41 @@ function Round({ data, unit, mode, parts, ready, again }: { data: Data; unit: Un
   );
 }
 
-type Box = { s: Session; part: Part; send: (a: Action) => void; read: () => number };
+/** Everything on the model that could be meant, for the arrow keys. */
+export function findChoices(data: Data, target: Part, unit: Unit): Part[] {
+  const seen = new Set<Part>(); for (const [id, p] of findLook(target, unit)) { const q = p.kind === 'base' && partOfMesh(data.atlas, id); if (q) seen.add(q); } return [...seen];
+}
+interface Finding { on: boolean; data: Data; unit: Unit; target: Part; reveal: boolean; choices: Part[]; cursor: number; setCursor: (f: (c: number) => number) => void; send: (a: Action) => void; read: () => number }
+/** Find it: hover, click, or arrow keys and Enter. */
+export function useFindInput({ on, data, unit, target, reveal, choices, cursor, setCursor, send, read }: Finding) {
+  const stage = useStage((q) => q.stage);
+  const choose = useCallback((part: Part | null, hit: boolean) => send({ do: 'pick', partId: part?.id ?? null, name: part?.name ?? '', right: hit, ms: read() }), [send, read]);
+  useEffect(() => {
+    if (!on || !stage) return;
+    const el = document.querySelector<HTMLCanvasElement>('.view canvas')!; let down: [number, number] | null = null;
+    const press = (e: PointerEvent) => { down = [e.clientX, e.clientY]; };
+    const lift = (e: PointerEvent) => {
+      if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; down = null; stage.setHover([]);
+      if (reveal) return send({ do: 'next', ms: read() });
+      const id = stage.pickNear(e.clientX, e.clientY, e.pointerType === 'touch' ? 12 : 5, unit.layer === 'nerves' ? target.meshes : []); choose(id ? partOfMesh(data.atlas, id) : null, !!id && target.meshes.includes(id));
+    };
+    const move = (e: PointerEvent) => { if (e.buttons || e.pointerType === 'touch' || reveal) return; const id = stage.pick(e.clientX, e.clientY); stage.setHover(id ? partOfMesh(data.atlas, id)?.meshes ?? [id] : []); el.style.cursor = id ? 'pointer' : ''; };
+    const key = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ')) return;
+      if (e.key === 'Enter') { e.preventDefault(); if (reveal) send({ do: 'next', ms: read() }); else { const c = choices[cursor]; if (c) choose(c, c.meshes.every((m) => target.meshes.includes(m))); } }
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d && !reveal) { e.preventDefault(); setCursor((c) => (c < 0 ? (d > 0 ? 0 : choices.length - 1) : (c + d + choices.length) % choices.length)); }
+      if (e.key === 'Tab' && !e.shiftKey && !reveal && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); send({ do: 'reveal' }); }
+    };
+    el.addEventListener('pointerdown', press); el.addEventListener('pointerup', lift); el.addEventListener('pointermove', move); addEventListener('keydown', key);
+    return () => { el.style.cursor = ''; el.removeEventListener('pointerdown', press); el.removeEventListener('pointerup', lift); el.removeEventListener('pointermove', move); removeEventListener('keydown', key); };
+  }, [on, stage, reveal, target, unit, choices, cursor, choose, data, send, read, setCursor]);
+}
+
+export type Box = { s: Session; part: Part; send: (a: Action) => void; read: () => number };
 
 /** Nothing but the lit structure. */
-function TestBox({ s, part, send, read }: Box) {
+export function TestBox({ s, part, send, read }: Box) {
   const ref = useKeepFocus(s.at), also = alsoKnown(part);
   const key = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') { e.preventDefault(); send({ do: 'submit', ms: read() }); }
@@ -105,7 +111,7 @@ function TestBox({ s, part, send, read }: Box) {
   );
 }
 
-function FindBox({ s, part, send, read, cursor, total }: Box & { cursor: number; total: number }) {
+export function FindBox({ s, part, send, read, cursor, total }: Box & { cursor: number; total: number }) {
   const reveal = s.clicked !== null || s.revealed, also = alsoKnown(part);
   return (
     <>
@@ -114,7 +120,7 @@ function FindBox({ s, part, send, read, cursor, total }: Box & { cursor: number;
       <div className="entry">
         {reveal ? <Button kind="main" autoFocus onClick={() => send({ do: 'next', ms: read() })}>Next<kbd>Enter</kbd></Button>
           : <Button onClick={(e) => { e.currentTarget.blur(); send({ do: 'reveal' }); }}>Show me<kbd>Tab</kbd></Button>}
-        <p className="aside" aria-live="polite">{cursor >= 0 && !reveal ? `Structure ${cursor + 1} of ${total}. Press Enter to choose it.` : also.length ? `Also called ${also.join(' or ')}` : reveal ? '' : 'Or use the arrow keys, then Enter.'}</p>
+        <p className="aside" aria-live="polite">{cursor >= 0 && !reveal ? `Structure ${cursor + 1} of ${total}. Press Enter to choose it.` : also.length ? `Also called ${also.join(' or ')}` : reveal || matchMedia('(hover: none)').matches ? '' : 'Or use the arrow keys, then Enter.'}</p>
       </div>
     </>
   );

@@ -5,8 +5,8 @@ import type { Result } from '../logic/session';
 import type { Stat, Stats } from '../logic/rounds';
 import type { Entries, Values } from './sync';
 
-export interface Answer extends Omit<Result, never> { id?: number; mode: LoggedMode; unit: string; at: number }
-export interface Round { id?: number; mode: LoggedMode; unit: string; at: number; ms: number; clean: number; total: number; score: number }
+export interface Answer extends Omit<Result, never> { id?: number; mode: LoggedMode; unit: string; at: number; day?: string; from?: 'review' | 'daily' } // day: my local date then. from: the mixed round it belongs to
+export interface Round { id?: number; mode: LoggedMode; unit: string; at: number; ms: number; clean: number; total: number; score: number; day?: string }
 export interface Setting { key: string; value: unknown; at?: number }
 
 export class Database extends Dexie {
@@ -22,7 +22,7 @@ export function addAnswer(stats: Stats, a: Pick<Answer, 'partId' | 'mode' | 'pas
 
 // ---------- a copy in a file ----------
 export const toFile = (e: Entries, at = Date.now()) => JSON.stringify({ app: 'NeuroAtlas', version: 1, savedAt: at, ...e, answers: e.answers.map(({ id: _, ...a }) => a), rounds: e.rounds.map(({ id: _, ...r }) => r) });
-const modes = new Set<unknown>([...MODES.map((m) => m.id), 'type', 'test']), num = (v: unknown) => typeof v === 'number' && Number.isFinite(v), row = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+const modes = new Set<unknown>([...MODES.map((m) => m.id), 'review', 'daily', 'type', 'test']), num = (v: unknown) => typeof v === 'number' && Number.isFinite(v), row = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
 const isAnswer = (v: unknown): v is Answer => row(v) && typeof v.partId === 'string' && modes.has(v.mode) && typeof v.passed === 'boolean' && num(v.at);
 const isRound = (v: unknown): v is Round => row(v) && typeof v.unit === 'string' && modes.has(v.mode) && num(v.at) && num(v.total);
 /** Reads a saved copy. Throws a message for me when the file is something else. */

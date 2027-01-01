@@ -101,13 +101,13 @@ export function matchStep(s: Match, a: MatchAction): Match {
 
 // ---------- put it together ----------
 /** Two halves per structure: name it from the lit place, then choose what it does. It passes only when both were right the first time. */
-export interface Both extends Base { mode: 'both'; questions: Question[]; half: 'name' | 'does'; helped: boolean; wrong: number; text: string; revealed: boolean; picked: string | null } // revealed: the answer to this half is on screen; helped: an answer was shown in either half
-export const startBoth = (questions: Question[]): Both => ({ ...base(questions.map((q) => q.part)), mode: 'both', questions, half: 'name', helped: false, wrong: 0, text: '', revealed: false, picked: null });
+export interface Both extends Base { mode: 'both'; questions: Question[]; half: 'name' | 'does'; helped: boolean; named: boolean; wrong: number; text: string; revealed: boolean; picked: string | null } // named: the first half went right, without help. revealed: the answer to this half is on screen; helped: an answer was shown in either half
+export const startBoth = (questions: Question[]): Both => ({ ...base(questions.map((q) => q.part)), mode: 'both', questions, half: 'name', helped: false, named: false, wrong: 0, text: '', revealed: false, picked: null });
 export function bothStep(s: Both, a: QuizAction, judge: Judge): Both {
   if (s.done) return s;
   const q = s.questions[s.at]!, name = s.half === 'name', open = s.picked === null && !s.revealed;
-  const onward = (note: Note | null): Both => ({ ...s, half: 'does', text: '', revealed: false, note });
-  const go = (ms: number, note: Note | null): Both => ({ ...record(s, q.part, !s.helped && s.wrong === 0, ms, { revealed: s.helped, wrong: s.wrong }), half: 'name', helped: false, wrong: 0, text: '', revealed: false, picked: null, note });
+  const onward = (note: Note | null): Both => ({ ...s, half: 'does', named: !s.helped && s.wrong === 0, text: '', revealed: false, note });
+  const go = (ms: number, note: Note | null): Both => ({ ...record(s, q.part, !s.helped && s.wrong === 0, ms, { revealed: s.helped, wrong: s.wrong, named: s.named, told: !s.revealed && s.picked === null }), half: 'name', helped: false, named: false, wrong: 0, text: '', revealed: false, picked: null, note });
   const slip = (text: string): Both => ({ ...s, text: '', wrong: s.wrong + 1, streak: 0, nudge: s.nudge + 1, note: wrongNote(text) });
   switch (a.do) {
     case 'text':

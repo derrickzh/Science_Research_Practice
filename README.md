@@ -1,6 +1,6 @@
 # NeuroAtlas
 
-A private 3D trainer for the human nervous system. Work in progress: checkpoint 3 of 6. All 13 units, 446 parts, can be explored, searched and practiced.
+A private 3D trainer for the human nervous system. Work in progress: checkpoint 4 of 6. All 13 units, 446 parts, can be explored, searched and practiced, with a daily plan, spaced repetition, a Daily 10, streaks and mastery.
 
 Seven steps per unit. Six switch between place and function, one at a time: Learn it, Flashcards, Find it, Function quiz, Test it, Match. The last, Put it together, asks for both. No step gives away letters of a name.
 
@@ -11,16 +11,16 @@ npm install
 npm start
 ```
 
-This opens the app in your browser. The models are already in the repository, so it needs no internet after `npm install`. Your progress is saved in that browser. The disk button at the top saves a copy to a file and loads one back.
+This opens the app in your browser. The models are already in the repository, so it needs no internet after `npm install`. Your progress is saved in that browser. Settings (the gear at the top) saves a copy to a file and loads one back.
 
 `npm run page` builds the version that runs as a private page on claude.ai, into `dist-page`, and lists its files. There, progress is also kept in your Claude account, so it follows you between devices.
 
-![Explore](docs/checkpoints/3/5-explore-groups.png)
+![Today](docs/checkpoints/4/3-today.png)
 
 ## Commands
 
 ```
-npm test                 # unit tests: answers, rounds, active time, cards
+npm test                 # unit tests: answers, rounds, memory, plan, streaks, Daily 10, cards
 npm run e2e              # plays full rounds in a real browser, tries every unit, and checks every part can be seen
 npm run assets:fetch     # download the source models into raw/ (about 180 MB, only needed to rebuild)
 npm run assets           # rebuild public/assets from raw/ and content/units
@@ -30,6 +30,10 @@ npm run check:visible    # draw every part in a real browser and count its visib
 ```
 
 `node scripts/build-assets.mjs --sizes` is a quick triangle and size check that leaves `public/assets` alone.
+
+## How progress works
+
+Every answer is stored with its day, and everything else is worked out from those answers each time: review dates (`src/logic/memory.ts`, with `ts-fsrs`), the plan (`plan.ts`), streaks and minutes (`streak.ts`), the Daily 10 (`daily.ts`), mastery, XP and achievements (`mastery.ts`). Changing a setting or a rule never touches the answers.
 
 ## Add or change a unit
 

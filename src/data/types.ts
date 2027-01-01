@@ -1,8 +1,8 @@
 export type Level = 1 | 2 | 3;
 export type LayerId = 'cortex' | 'deep' | 'brainstem' | 'cord' | 'nerves' | 'meninges';
 export type Mode = 'learn' | 'cards' | 'find' | 'quiz' | 'recall' | 'match' | 'both';
-/** Two earlier steps gave letters of the name away. Their answers stay in the log and in saved copies, but count toward nothing. */
-export type LoggedMode = Mode | 'type' | 'test';
+/** `review` and `daily` are rounds that mix units; their answers are logged under the step they belong to. Two earlier steps, `type` and `test`, gave letters of the name away. Their answers stay in the log and in saved copies, but count toward nothing. */
+export type LoggedMode = Mode | 'review' | 'daily' | 'type' | 'test';
 export type Vec3 = [number, number, number];
 
 export interface PartCamera { target: Vec3; radius: number; dir: Vec3; fade: string[]; hide?: string[] }

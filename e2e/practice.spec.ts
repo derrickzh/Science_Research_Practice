@@ -89,7 +89,7 @@ for (const [name, width, height] of [['laptop', 1280, 720], ['phone', 390, 780]]
 });
 
 test('installing: offered on the front page where Claude can do it, and gone once it is done', async ({ page }) => {
-  await page.goto('/'); await expect(page.locator('.units')).toBeVisible(); await expect(page.locator('.install')).toHaveCount(0);
+  await page.goto('/#/units'); await expect(page.locator('.units')).toBeVisible(); await expect(page.locator('.install')).toHaveCount(0);
   await page.addInitScript(() => { Object.assign(window, { claude: { use: async (n: string) => (n === 'desktop' ? { install: { state: async () => localStorage.getItem('mock') ?? 'available', request: async () => { localStorage.setItem('mock', 'installed'); return 'installed'; } } } : null) } }); });
   await page.reload(); await page.getByRole('button', { name: 'Install as an app' }).click(); await expect(page.locator('.install')).toHaveText('NeuroAtlas is now in your Applications.'); await page.reload(); await expect(page.locator('.units')).toBeVisible(); await expect(page.locator('.install')).toHaveCount(0);
 });

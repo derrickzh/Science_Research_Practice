@@ -2,7 +2,7 @@
 import type { Mode, Part } from '../data/types';
 import type { Judge } from './answers';
 
-export interface Result { partId: string; passed: boolean; clean: boolean; hints: number; revealed: boolean; wrong: number; ms: number }
+export interface Result { partId: string; passed: boolean; clean: boolean; hints: number; revealed: boolean; wrong: number; ms: number; named?: boolean; told?: boolean } // named, told: the two halves of Put it together
 export type Note =
   | { tone: 'right'; text: string } | { tone: 'wrong'; text: string } | { tone: 'info'; text: string };
 export interface Session {
@@ -73,7 +73,7 @@ export function step(s: Session, a: Action, judge: Judge): Session {
 export const lower = (name: string) => (/^[A-Z][a-z]/.test(name) ? name[0]!.toLowerCase() + name.slice(1) : name);
 
 /** What the end screen needs, from any kind of round. */
-export type Finished = Pick<Session, 'mode' | 'parts' | 'results' | 'score' | 'best'>;
+export type Finished = Pick<Session, 'parts' | 'results' | 'score' | 'best'> & { mode: Mode | 'review' | 'daily' };
 export function summary(s: Finished) {
   const clean = s.results.filter((r) => r.clean).length, total = s.results.length;
   return { clean, total, accuracy: total ? Math.round((100 * clean) / total) : 0, ms: s.results.reduce((t, r) => t + r.ms, 0), missed: s.results.filter((r) => !r.clean).map((r) => s.parts.find((p) => p.id === r.partId)!) };

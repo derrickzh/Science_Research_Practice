@@ -1,6 +1,7 @@
 // Pieces that every kind of round uses: the clock, the header, saving, feedback, the end screen.
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { CARDS, partsOf, type Data } from '../data/atlas';
+import { nextUp, useProgress, wonSince } from '../data/progress';
 import { useStore } from '../data/store';
 import { MODES, type Mode, type Part, type Unit } from '../data/types';
 import { ActiveClock } from '../logic/clock';
@@ -12,7 +13,7 @@ import { Button, clockText, Facing, go, Icon, TopControls } from './bits';
 import { play } from './sound';
 
 const now = () => Date.now();
-const ANSWERS: Record<Mode, string> = { learn: 'named without a miss', cards: 'marked as known', find: 'found first time', quiz: 'right first time', recall: 'named from memory', match: 'paired first time', both: 'named and explained first time' };
+const ANSWERS: Record<Finished['mode'], string> = { review: 'still known', daily: 'right first time', learn: 'named without a miss', cards: 'marked as known', find: 'found first time', quiz: 'right first time', recall: 'named from memory', match: 'paired first time', both: 'named and explained first time' };
 
 /** Time spent on this round. It stops after 60 seconds without input, and while the page is hidden. */
 export function useClock(stopped: boolean) {
@@ -28,14 +29,18 @@ export function useClock(stopped: boolean) {
 
 export type Clock = ReturnType<typeof useClock>;
 
+/** The name of a step, or of a round that mixes units. */
+export const titleOf = (mode: Finished['mode']) => (mode === 'review' ? 'Reviews' : mode === 'daily' ? 'Daily 10' : MODES.find((m) => m.id === mode)!.name);
 type Playing = Finished & { at: number; streak: number; done: boolean; nudge: number };
+/** Where the answers of a mixed round belong. `daily`: the numbers of the whole Daily 10, or null for a repeat, which is not kept as a result. */
+export interface Booking { items: { part: Part; mode: Mode }[]; from?: 'review' | 'daily'; round: (t: { clean: number; total: number; ms: number }) => { clean: number; total: number; ms: number } | null }
 /** Saves each answer as soon as it is given, and the round at the end. Plays the sounds. */
-export function useSaving(s: Playing, unit: Unit) {
+export function useSaving(s: Playing, unit: Unit | null, booking?: Booking) {
   const { answer, round } = useStore(), saved = useRef(0), { mode } = s;
   useEffect(() => {
     const { muted } = useStore.getState().settings;
-    for (; saved.current < s.results.length; saved.current++) { const r = s.results[saved.current]!; answer({ ...r, mode, unit: unit.id, at: now() }); if (!s.done && r.clean) play('right', muted, s.streak); }
-    if (s.done && s.parts.length) { const t = summary(s); round({ mode, unit: unit.id, at: now(), ms: t.ms, clean: t.clean, total: t.total, score: s.score }); play('end', muted); }
+    for (; saved.current < s.results.length; saved.current++) { const r = s.results[saved.current]!, item = booking?.items[saved.current]; answer({ ...r, mode: item?.mode ?? (mode as Mode), unit: item?.part.unit ?? unit!.id, at: now(), ...(booking?.from && { from: booking.from }) }); if (!s.done && r.clean) play('right', muted, s.streak); }
+    if (s.done && s.parts.length) { const t = booking ? booking.round(summary(s)) : summary(s); if (t) round({ mode, unit: unit?.id ?? 'mixed', at: now(), ms: t.ms, clean: t.clean, total: t.total, score: s.score }); play('end', muted); }
   }, [s.results.length]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (s.nudge) play('wrong', useStore.getState().settings.muted); }, [s.nudge]);
 }
@@ -47,15 +52,15 @@ export function useRoundStage() {
   return stage;
 }
 
-/** Back to the unit this round belongs to: #/practice/<unit>/<step>. */
-const leave = () => go(`/unit/${location.hash.split('/')[2]}`);
+/** Back to the unit this round belongs to, #/practice/<unit>/<step>, or to Today from a mixed round. */
+const leave = () => { const [, screen, unit] = location.hash.split('/'); go(screen === 'practice' ? `/unit/${unit}` : '/'); };
 
 export function RoundTop({ s, clock }: { s: Playing; clock: Clock }) {
   return (
     <header className="top play">
       <Button kind="quiet" icon="close" aria-label="Leave this round" title="Leave this round (Esc). Answers so far are saved." onClick={leave} />
-      <h1>{MODES.find((m) => m.id === s.mode)!.name}</h1>
-      <ol className="track" aria-label={s.mode === 'learn' ? `Named ${s.results.length} of ${s.parts.length}` : `Question ${s.at + 1} of ${s.parts.length}`}>{s.parts.map((p, i) => <li key={p.id} className={i === s.at ? 'here' : i > s.at ? '' : s.results[i]?.clean ? 'yes' : 'no'} />)}</ol>
+      <h1>{titleOf(s.mode)}</h1>
+      <ol className="track" aria-label={s.mode === 'learn' ? `Named ${s.results.length} of ${s.parts.length}` : `Question ${s.at + 1} of ${s.parts.length}`}>{s.parts.map((_p, i) => <li key={i} className={i === s.at ? 'here' : i > s.at ? '' : s.results[i]?.clean ? 'yes' : 'no'} />)}</ol>
       <dl className="tally">
         <div><dt>Score</dt><dd>{s.score}</dd></div>
         <div><dt>Streak</dt><dd>{s.streak}</dd></div>
@@ -112,38 +117,44 @@ export function Where({ part, data, unit, ready }: { part: Part; data: Data; uni
 export const Aside = ({ title, children }: { title: string; children: ReactNode }) => <aside className="next"><h2>{title}</h2>{children}</aside>;
 
 /** Fastest finished match with this many pairs, this one included. */
-function useBest(s: Finished, unit: Unit) {
+function useBest(s: Finished, unit: Unit | null) {
   const rounds = useStore((q) => q.rounds), mine = summary(s);
-  return Math.min(mine.ms, ...rounds.filter((r) => r.mode === s.mode && r.unit === unit.id && r.total === mine.total).map((r) => r.ms));
+  return Math.min(mine.ms, ...rounds.filter((r) => r.mode === s.mode && r.unit === unit?.id && r.total === mine.total).map((r) => r.ms));
 }
 
-export function End({ s, data, unit, again }: { s: Finished; data: Data; unit: Unit; again: (parts?: Part[]) => void }) {
-  const t = summary(s), stage = useStage((q) => q.stage), theme = useStore((q) => q.settings.theme), [show, setShow] = useState<Part | null>(t.missed[0] ?? null);
-  const after = MODES[MODES.findIndex((m) => m.id === s.mode) + 1];
-  useEffect(() => { if (stage) stage.paint(practiceLook(show ?? s.parts.at(-1)!, unit)); }, [stage, show, unit, theme, s.parts]);
-  useEffect(() => { if (stage) stage.view(mainView((show ?? s.parts.at(-1)!))); }, [stage, show, s.parts]);
+/** `again` starts another round of the same kind. Null where there is none left. `unit` is null for a round that mixes units. */
+export function End({ s, data, unit, again }: { s: Finished; data: Data; unit: Unit | null; again: ((parts?: Part[]) => void) | null }) {
+  const t = summary(s), stage = useStage((q) => q.stage), theme = useStore((q) => q.settings.theme), [show, setShow] = useState<Part | null>(t.missed[0] ?? null), lit = show ?? s.parts.at(-1)!, home = data.unit.get(lit.unit)!, loaded = useFiles(home.files);
+  const progress = useProgress(data), log = useStore((q) => q.log), since = log[log.length - s.results.length]?.at ?? 0, won = useMemo(() => wonSince(data, since), [data, since, log]), goalMet = progress.left === 0;
+  useEffect(() => { if (stage && loaded) { stage.paint(practiceLook(lit, home)); } }, [stage, loaded, lit, home, theme]);
+  useEffect(() => { if (stage && loaded) stage.view(mainView(lit)); }, [stage, loaded, lit]);
   // The name is taken as soon as it is complete, so an Enter out of habit lands here. Let the result be seen first.
   useEffect(() => { const since = performance.now(), stop = (e: KeyboardEvent) => { if (e.key === 'Enter' && performance.now() - since < 900) { e.preventDefault(); e.stopPropagation(); } }; addEventListener('keydown', stop, true); return () => removeEventListener('keydown', stop, true); }, []);
-  const about = MODES.find((m) => m.id === s.mode)!.about, best = useBest(s, unit);
+  const mode = MODES.find((m) => m.id === s.mode), best = useBest(s, unit), after = MODES[MODES.findIndex((m) => m.id === s.mode) + 1];
+  // Follow the plan from here, unless this unit is not its turn yet: then the next step of the same unit makes more sense.
+  const inPlan = !unit || progress.next.kind !== 'step' || progress.next.step.unit.id === unit.id || !progress.open.some((q) => q.unit.id === unit.id), plan = nextUp(progress), up = inPlan ? (s.mode === 'daily' && plan.to === '/daily' ? undefined : plan) : after && { text: after.name, to: `/practice/${unit.id}/${after.id}` }, missed = t.missed.length > 0;
+  const onward = () => { if (!up) return; if (location.hash === `#${up.to}`) again?.(); else go(up.to); }, repeat = up && location.hash === `#${up.to}`;
   return (
     <>
-      <header className="top play"><Button kind="quiet" icon="close" aria-label="Back to the unit" onClick={leave} /><h1>{MODES.find((m) => m.id === s.mode)!.name}</h1><TopControls /></header>
+      <header className="top play"><Button kind="quiet" icon="close" aria-label={unit ? 'Back to the unit' : 'Back to Today'} onClick={leave} /><h1>{titleOf(s.mode)}</h1><TopControls /></header>
       <section className="side end" aria-labelledby="end-title">
         <h2 id="end-title" tabIndex={-1}><strong>{t.clean} of {t.total}</strong> {ANSWERS[s.mode]}</h2>
+        {won.length > 0 && <ul className="won" role="status">{won.map((a) => <li key={a.id}><Icon name="star" /><b>{a.name}</b><span>{a.line}</span></li>)}</ul>}
         <dl className="facts">
           <div><dt>Accuracy</dt><dd>{t.accuracy}%</dd></div><div><dt>Time</dt><dd>{clockText(t.ms)}</dd></div><div><dt>Score</dt><dd>{s.score}</dd></div>{s.mode === 'match' ? <div><dt>Best time, {t.total} pairs</dt><dd>{clockText(best)}</dd></div> : <div><dt>Best streak</dt><dd>{s.best}</dd></div>}
         </dl>
+        <p className={`goal ${goalMet ? 'met' : ''}`}>{goalMet ? <><Icon name="check" />Today’s goal is reached: {Math.floor(progress.spent / 60_000)} minutes.</> : `${Math.floor(progress.spent / 60_000)} of ${progress.goal} minutes today`}</p>
         <div className="actions">
-          {t.missed.length > 0 && <Button kind="main" autoFocus onClick={() => again(t.missed)}>{s.mode === 'cards' ? 'Go over these again' : 'Retry misses'}</Button>}
-          {!t.missed.length && after && <Button kind="main" autoFocus onClick={() => go(`/practice/${unit.id}/${after.id}`)}>Go to {after.name}</Button>}
-          <Button autoFocus={!t.missed.length && !after} onClick={() => again()}>Another round</Button>
-          <Button onClick={leave}>Back to the unit</Button>
+          {missed && again && <Button kind="main" autoFocus onClick={() => again([...new Set(t.missed)])}>{s.mode === 'cards' ? 'Go over these again' : 'Retry misses'}</Button>}
+          {up && (!repeat || again) && <Button kind={missed && again ? 'plain' : 'main'} autoFocus={!(missed && again)} onClick={onward}>{repeat ? 'Another round' : `Next: ${up.text}`}</Button>}
+          {!repeat && again && unit && <Button onClick={() => again()}>Another round</Button>}
+          <Button onClick={leave}>{unit ? 'Back to the unit' : 'Back to Today'}</Button>
         </div>
-        {t.missed.length > 0 && <>
+        {missed && <>
           <h3>{s.mode === 'cards' ? 'Still learning' : 'Missed'}</h3>
-          <ul className="missed">{t.missed.map((p) => <li key={p.id}><button type="button" aria-pressed={p.id === show?.id} onClick={() => setShow(p)}><Icon name="cross" />{p.name}</button></li>)}</ul>
+          <ul className="missed">{[...new Set(t.missed)].map((p) => <li key={p.id}><button type="button" aria-pressed={p.id === show?.id} onClick={() => setShow(p)}><Icon name="cross" />{p.name}</button></li>)}</ul>
         </>}
-        {show && <p className="aside">Lit on the model: {data.part.get(show.id)!.name}{about !== 'place' && <span className="told">{CARDS[show.id]!.does}</span>}</p>}
+        {show && <p className="aside">Lit on the model: {data.part.get(show.id)!.name}{mode?.about !== 'place' && <span className="told">{CARDS[show.id]!.does}</span>}</p>}
       </section>
       <div className="over"><Facing /></div>
     </>

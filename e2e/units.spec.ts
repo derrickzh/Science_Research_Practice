@@ -6,7 +6,7 @@ const cards = Object.assign({}, ...fs.readdirSync('content/cards').map((f) => JS
 const body = (page: Parameters<typeof lit>[0]) => page.waitForFunction(() => window.lab?.stage.has('body/cerebellum'));
 
 test('the list: all units, levels, the model and the way back', async ({ page }) => {
-  await page.goto('/'); await body(page); await expect(page.locator('.units a')).toHaveCount(atlas.units.length);
+  await page.goto('/#/units'); await body(page); await expect(page.locator('.units a')).toHaveCount(atlas.units.length);
   await page.getByText('Advanced', { exact: true }).click(); await expect(page.locator('.units a').first()).toContainText('40 parts'); await still(page);
   const at = await page.evaluate(() => { const r = document.querySelector('.view canvas')!.getBoundingClientRect(); for (let y = r.top; y < r.bottom; y += 4) for (let x = r.left; x < r.right; x += 4) if (window.lab.stage.pick(x, y) === 'body/lower-limb') return { x, y }; return null; });
   await page.mouse.move(at!.x, at!.y); await expect(page.locator('.units a.on')).toContainText('Lumbosacral'); await page.mouse.click(at!.x, at!.y); await page.getByRole('button', { name: 'Open the unit' }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Lumbosacral/);
@@ -14,7 +14,7 @@ test('the list: all units, levels, the model and the way back', async ({ page })
 });
 
 test('search reaches every unit, from the list and from Explore', async ({ page }) => {
-  await page.goto('/'); await body(page); await page.keyboard.press('/'); await page.keyboard.type('locus coeruleus'); await expect(page.locator('.flat li')).toHaveCount(1); await page.keyboard.press('Enter');
+  await page.goto('/#/units'); await body(page); await page.keyboard.press('/'); await page.keyboard.type('locus coeruleus'); await expect(page.locator('.flat li')).toHaveCount(1); await page.keyboard.press('Enter');
   await expect(page.locator('.card h2')).toHaveText('Caerulean nucleus'); await ready(page, 'brainstem'); expect((await lit(page, 'brainstem')).id).toBe('caerulean-nucleus');
   await page.keyboard.press('/'); await page.keyboard.type('sciatic'); await page.keyboard.press('Enter'); await expect(page.locator('.card h2')).toHaveText('Sciatic nerve'); await expect(page.locator('.crumbs')).toContainText('Lumbosacral'); await ready(page, 'lumbosacral-plexus');
   await page.keyboard.press('/'); await page.keyboard.type('zzzz'); await expect(page.locator('.tree [role=status]')).toContainText('No part matches');

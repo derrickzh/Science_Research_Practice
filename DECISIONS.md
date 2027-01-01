@@ -1,5 +1,27 @@
 # Decisions
 
+## Checkpoint 4: front page, plan, memory, motivation
+
+**All seven steps are in the plan, unit by unit.** Units with fewer than seven parts at your level take turns step by step, so a two-question round leads straight into the next one. The units you pick in Setup come first.
+
+**Only time spent on questions counts as study time.** It is added up from the answers, and a question stops counting after 60 seconds without input. Browsing in Explore does not count, because looking around is not the same as recalling.
+
+**Memory keeps three records per part:** name, place and function. Each has its own review date from `ts-fsrs`. If a part comes up more than once in a day, the worst answer counts, because a right answer seconds after seeing the name proves little. A hint or a shown answer counts as not known.
+
+**Reviews come ten at a time**, due ones before new steps. When more are due than fit into the day, the rest move to the following days. Nothing piles up on one day.
+
+**Mastered means named in Test it on two different days.** Naming a part in a review or in the Daily 10 counts too, since it is the same question. Mastery does not lapse. Forgetting shows up as a review instead.
+
+**The Daily 10 is fixed at your first look of the day** and built from what you knew before that day. Only the first time through counts. A repeat is for practice.
+
+**Streak.** A day counts at the minutes goal or a finished Daily 10. One missed day per week, Monday to Sunday, is covered by the freeze without asking. Changing the goal does not change past days.
+
+**Target date.** The last days before it are kept for review. If the minutes are not enough, Today says so and offers the number that would be. If no number would do, it says that.
+
+**The front page and Setup show once, also for someone who already has progress.** The logo leads back to the front page. Everything can be skipped and changed later.
+
+**"Your brain so far" has two pictures**, one from outside and one seen through the cortex, since the deep parts would never show on one. Each piece shows the smallest part it belongs to at your level. The numbers stand below, so color is never the only sign.
+
 ## Sharing by link
 
 **No picture formats the host cannot review.** claude.ai refused to share the page because three.js carries a tiny AVIF test image in its loader. The models have no pictures, so the build removes that test, and `npm run page` stops if such a format ever comes back.

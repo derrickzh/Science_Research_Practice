@@ -13,6 +13,9 @@ export const LAYER_TINT: Record<Theme, Record<string, string>> = {
   light: { cortex: '#b08f94', deep: '#8197b8', brainstem: '#6fa08e', cord: '#9584c0', nerves: '#879e7a', meninges: '#5f96a8' },
 };
 
+/** How far a part is learned, for the small brain that fills in. */
+export const MASTERY_TINT: Record<Theme, { mastered: string; learned: string }> = { dark: { mastered: '#3ecf9a', learned: '#86b3a3' }, light: { mastered: '#128a5d', learned: '#7db39f' } };
+
 /** Push thin nerves out along their normals, so they never drop below a pixel or two on screen. */
 const thicken = (m: THREE.Material, k: number) => {
   m.onBeforeCompile = (s) => {

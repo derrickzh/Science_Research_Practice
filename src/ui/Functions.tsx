@@ -94,7 +94,7 @@ function QuizRound({ data, unit, parts, ready, again }: RoundProps) {
 }
 
 interface Asking { send: (a: QuizAction) => void; read: () => number }
-function WriteBox({ s, part, label, send, read }: Asking & { s: { at: number; text: string; revealed: boolean; nudge: number }; part: Part; label: string }) {
+export function WriteBox({ s, part, label, send, read }: Asking & { s: { at: number; text: string; revealed: boolean; nudge: number }; part: Part; label: string }) {
   const ref = useKeepFocus(s.at), { name } = part;
   const key = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') { e.preventDefault(); send({ do: 'submit', ms: read() }); }
@@ -114,7 +114,7 @@ function WriteBox({ s, part, label, send, read }: Asking & { s: { at: number; te
 }
 
 /** Number keys choose, Tab shows the answer, Enter goes on. */
-function useOptionKeys(on: boolean, q: Question, open: boolean, send: Asking['send'], read: Asking['read']) {
+export function useOptionKeys(on: boolean, q: Question, open: boolean, send: Asking['send'], read: Asking['read']) {
   useEffect(() => {
     if (!on) return;
     const key = (e: KeyboardEvent) => {
@@ -127,7 +127,7 @@ function useOptionKeys(on: boolean, q: Question, open: boolean, send: Asking['se
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, [on, q, open, send, read]);
 }
-function Options({ q, picked, open, pick }: { q: Question; picked: string | null; open: boolean; pick: (partId: string) => void }) {
+export function Options({ q, picked, open, pick }: { q: Question; picked: string | null; open: boolean; pick: (partId: string) => void }) {
   return (
     <div className="options">
       {q.options.map((p, i) => {
@@ -137,7 +137,7 @@ function Options({ q, picked, open, pick }: { q: Question; picked: string | null
     </div>
   );
 }
-const OpenOrNext = ({ open, send, read }: Asking & { open: boolean }) => <div className="entry">{open ? <Button onClick={(e) => { e.currentTarget.blur(); send({ do: 'reveal' }); }}>Show answer<kbd>Tab</kbd></Button> : <Button kind="main" autoFocus onClick={() => send({ do: 'next', ms: read() })}>Next<kbd>Enter</kbd></Button>}</div>;
+export const OpenOrNext = ({ open, send, read }: Asking & { open: boolean }) => <div className="entry">{open ? <Button onClick={(e) => { e.currentTarget.blur(); send({ do: 'reveal' }); }}>Show answer<kbd>Tab</kbd></Button> : <Button kind="main" autoFocus onClick={() => send({ do: 'next', ms: read() })}>Next<kbd>Enter</kbd></Button>}</div>;
 
 // ---------- put it together ----------
 function BothRound({ data, unit, parts, ready, again }: RoundProps) {
